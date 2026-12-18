@@ -121,6 +121,14 @@ textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,
 .chk{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);margin:0;color:var(--ink);font-size:.95rem;cursor:pointer}
 .chk input{width:20px;height:20px;flex:none;margin-top:3px}
 .warnTxt{color:var(--warn)}
+.cand{border:1px solid var(--sky);border-top:4px solid var(--sky)}
+.ck{list-style:none;padding:0;margin:10px 0 0}
+.ck li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;margin-bottom:6px;background:var(--bg);font-size:.92rem}
+.ck .y{color:#1a7f4b;font-weight:800;flex:none}.ck .n{color:var(--warn);font-weight:800;flex:none}
+.sw{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700;cursor:pointer}
+.sw input{width:22px;height:22px}
+.row2{display:flex;gap:8px}.row2>div{flex:1}
+.relwarn{background:var(--warn2);color:var(--warn);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.86rem}
 footer{text-align:center;padding:18px 16px 28px;color:var(--muted);font-size:.85rem}
 footer .line{width:120px;height:2px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,var(--sky),transparent)}
 footer b{color:var(--acc);font-weight:700}
@@ -173,6 +181,7 @@ footer b{color:var(--acc);font-weight:700}
   </div>
 
   <div id="view" class="hidden">
+    <div id="candBox"></div>
     <div id="meCard"></div>
     <div class="sec">أفراد الأسرة المرتبطون بكم</div>
     <div class="hint" id="relHint" style="margin-bottom:10px"></div>
@@ -227,6 +236,7 @@ footer b{color:var(--acc);font-weight:700}
         <button class="tab" data-t="search" onclick="tab('search')">بحث</button>
         <button class="tab" data-t="stats" onclick="tab('stats')">الإحصائيات</button>
         <button class="tab" data-t="notes" onclick="tab('notes')">الملاحظات <span class="badge" id="cNotes">0</span></button>
+        <button class="tab" data-t="cands" onclick="tab('cands')">المترشحون <span class="badge" id="cCand">0</span></button>
       </div>
       <button class="link" onclick="adminLogout()">تسجيل خروج اللجنة</button>
     </div>
@@ -260,6 +270,10 @@ footer b{color:var(--acc);font-weight:700}
       <div class="toolbar"><span class="hint">الملاحظات المرسلة من أفراد العائلة. غيّر الحالة واكتب ما تم، ليعرف بقية الأعضاء.</span>
         <button class="dl" onclick="dlNotes()">تنزيل Excel</button></div>
       <div id="notesList"></div>
+    </div>
+
+    <div class="panel hidden" id="p-cands">
+      <div id="candsBox"></div>
     </div>
 
     <div class="panel hidden" id="p-stats">
@@ -395,6 +409,7 @@ function card(q,isMe){
 function openEdit(id){finTry=0;$("doneErr").textContent="";$("eb"+id).classList.add("hidden");$("ebox"+id).classList.remove("hidden")}
 function render(){
   if(!PL){loadPlaces(()=>render());}
+  renderCand();
   $("meCard").innerHTML=card(V.me,true);
   if(V.me.editable&&V.me.missing)openEdit(V.me.id);
   $("rel").innerHTML=V.rels.map(q=>card(q)).join("")||'<div class="hint">لا يوجد أفراد مرتبطون.</div>';
@@ -488,11 +503,12 @@ let ADDS=[],LOG=[],STATS=null;
 function tab(t,pre){
   const ss=getSess(); if(ss&&ss.t=="a"){ss.tab=t;saveSess(ss)}
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t==t));
-  ["adds","log","search","stats","notes"].forEach(x=>$("p-"+x).classList.toggle("hidden",x!=t));
+  ["adds","log","search","stats","notes","cands"].forEach(x=>$("p-"+x).classList.toggle("hidden",x!=t));
   if(t=="adds"){if(pre)renderAdmin(pre);else call("adminList",[adminToken],null,null,renderAdmin);}
   if(t=="log"){$("logList").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminLog",[adminToken],null,null,renderLog);}
   if(t=="stats"){$("statsBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminStats",[adminToken],null,null,renderStats);}
   if(t=="search")setTimeout(()=>$("q").focus(),50);
+  if(t=="cands"){$("candsBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminCands",[adminToken],null,null,renderCands);}
   if(t=="notes"){$("notesList").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminNotes",[adminToken],null,null,renderNotes);}
 }
 function renderLog(list){
@@ -615,6 +631,104 @@ function renderNotes(list){
 function updNote(btn,num){call("adminNoteUpdate",[adminToken,num,$("ns"+num).value,$("nr"+num).value],btn,$("ne"+num),renderNotes)}
 function dlNotes(){dl("mortaja-notes",["رقم الملاحظة","الوقت","الاسم","رقم الهوية","رقم الجوال","النوع","التفاصيل","الحالة","تابعها","ما تم","وقت آخر تحديث","تاريخ الميلاد"],
   NOTES.map(n=>[n.num,n.at,n.name,tx(n.id),tx(n.phone),n.type,n.text,n.status,n.by,n.reply,n.upd,n.dob]))}
+
+// ===== الترشح لعضوية لجنة الانتخابات (الفرد) =====
+let candMode="";
+const dmy=d=>d?d.split("-").reverse().join("-"):"";
+const CST={"قيد المراجعة":"pend","مقبول":"","مرفوض":"no","مسحوب":"edit"};
+const ctag=s=>`<span class="tag ${CST[s]||""}">${esc(s)}</span>`;
+function renderCand(){
+  const c=V.cand,b=$("candBox");
+  if(!c){b.innerHTML="";return}
+  const head='<div class="card-title">الترشح لعضوية لجنة الانتخابات</div>';
+  const per=c.start&&c.end?`<div class="hint">باب الترشح ${c.open?"مفتوح":"مغلق"}${c.open?` من <b>${dmy(c.start)}</b> حتى <b>${dmy(c.end)}</b>`:""}.</div>`:"";
+  const a=c.app;
+  if(a&&a.status!="مسحوب"){
+    b.innerHTML=`<div class="card cand">${head}
+     <div class="grid" style="margin-top:8px"><div class="f"><small>حالة الطلب</small><b>${ctag(a.status)}</b></div>${fld("تاريخ التقديم",dmy(a.at.slice(0,10)))}
+     ${fld("المؤهل العلمي",a.qual)}${fld("المهنة الحالية",a.job)}</div>
+     ${c.open?`<div class="hint" style="margin-top:10px">يمكنك سحب طلبك حتى موعد إغلاق باب الترشح في ${dmy(c.end)}.</div>
+     <button class="sec2" id="cwBtn" onclick="candWithdraw()">سحب طلب الترشح</button>`:""}<div class="err" id="cwErr"></div></div>`;
+    return}
+  if(!c.open){b.innerHTML=a?`<div class="card cand">${head}<div class="grid" style="margin-top:8px"><div class="f"><small>حالة الطلب</small><b>${ctag(a.status)}</b></div></div>${per}</div>`:"";return}
+  const fails=c.checks.filter(x=>!x.ok);
+  if(candMode=="check"&&fails.length){
+    b.innerHTML=`<div class="card cand"><div class="card-title">لا يمكن التقدّم بطلب الترشح حالياً</div>
+     <div class="hint">يُرجى استكمال الشروط التالية أولاً:</div>
+     <ul class="ck">${c.checks.map(x=>`<li><span>${esc(x.k)}</span>${x.ok?'<span class="y">✓</span>':`<span class="n">✗ ${esc(x.miss||"غير متحقق")}</span>`}</li>`).join("")}</ul>
+     ${V.me.editable?`<button onclick="candFix()">إكمال بياناتي الآن</button>`:""}
+     <button class="link" onclick="candMode='';renderCand()">رجوع</button></div>`;return}
+  if(candMode=="form"&&!fails.length){
+    b.innerHTML=`<div class="card cand"><div class="card-title">نموذج الترشح لعضوية لجنة الانتخابات</div>
+     <div class="f" style="margin-top:6px"><small>المترشح</small><b>${esc(V.me.n)} — ${esc(V.me.id)}</b></div>
+     <label>المؤهل العلمي <span class="req">*</span></label>
+     <select id="cQual"><option value="">— اختر —</option>${c.quals.map(q=>`<option>${esc(q)}</option>`).join("")}</select>
+     <label>المهنة الحالية <span class="req">*</span></label><input id="cJob" maxlength="100" placeholder="مثال: مهندس، معلم، محاسب">
+     <label>الخبرة السابقة في اللجان أو العمل المجتمعي <span class="hint">(اختياري)</span></label>
+     <textarea id="cExp" rows="3" maxlength="500" placeholder="اذكر باختصار أي لجان أو أعمال مجتمعية شاركت فيها"></textarea>
+     <label>نبذة قصيرة عن سبب رغبتك في الانضمام للجنة <span class="hint">(اختياري)</span></label>
+     <textarea id="cBio" rows="3" maxlength="300" placeholder="بحد أقصى 300 حرف"></textarea>
+     <label style="margin-top:16px">التعهدات <span class="req">*</span></label>
+     <label class="chk"><input type="checkbox" id="cP1">أتعهد بعدم الترشح لمجلس العائلة في الدورة التي تشرف عليها لجنة الانتخابات.</label>
+     <label class="chk"><input type="checkbox" id="cP2">أتعهد بالحياد التام والمحافظة على السرية.</label>
+     <button class="done" id="caBtn" onclick="candApply()">إرسال طلب الترشح</button>
+     <div class="err" id="caErr"></div>
+     <button class="link" onclick="candMode='';renderCand()">إلغاء</button></div>`;return}
+  b.innerHTML=`<div class="card cand">${head}${per}
+   ${a?'<div class="hint">سبق أن سحبت طلبك، ويمكنك التقدّم مرة أخرى قبل موعد الإغلاق.</div>':""}
+   <div class="note">يحق لكل من استوفى الشروط الترشح، ولا يجتمع في اللجنة عضوان بينهما قرابة من الدرجة الأولى.</div>
+   <button onclick="candStart()">التقدّم بطلب الترشح</button></div>`;
+}
+function candStart(){candMode=V.cand.checks.some(x=>!x.ok)?"check":"form";renderCand();$("candBox").scrollIntoView({behavior:"smooth"})}
+function candFix(){candMode="";renderCand();if(V.me.editable){openEdit(V.me.id);$("ebox"+V.me.id).scrollIntoView({behavior:"smooth",block:"center"})}}
+function candApply(){
+  const d={qual:$("cQual").value,job:$("cJob").value.trim(),exp:$("cExp").value.trim(),bio:$("cBio").value.trim(),p1:$("cP1").checked,p2:$("cP2").checked},e=$("caErr");
+  if(!d.qual){e.textContent="يُرجى اختيار المؤهل العلمي.";return}
+  if(d.job.length<2){e.textContent="يُرجى كتابة المهنة الحالية.";return}
+  if(!d.p1||!d.p2){e.textContent="يُرجى الموافقة على التعهدين.";return}
+  call("candApply",[token,d],$("caBtn"),e,r=>{candMode="";V=r.view;render();$("candBox").scrollIntoView({behavior:"smooth"})});
+}
+function candWithdraw(){
+  const b=$("cwBtn");
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط مرة أخرى لتأكيد سحب الطلب";return}
+  call("candWithdraw",[token],b,$("cwErr"),r=>{V=r.view;render()});
+}
+
+// ===== المترشحون (لوحة اللجنة) =====
+let CANDS=null;
+function renderCands(r){
+  CANDS=r;const s=r.set,L=r.list,cnt=x=>L.filter(a=>a.status==x).length,ok=cnt("مقبول");
+  $("cCand").textContent=cnt("قيد المراجعة");
+  const one=a=>`<div class="card"><div class="phead"><div class="av">${esc((a.n||"؟").trim()[0])}</div>
+    <div><div>${ctag(a.status)}</div><div class="name">${esc(a.n)}</div></div></div>
+    <div class="grid">${fld("رقم الهوية",a.id)}${fld("العمر",a.age)}${fld("المؤهل العلمي",a.qual)}${fld("المهنة الحالية",a.job)}
+    ${fld("رقم الجوال",a.phone)}${fld("مكان الإقامة",a.res)}${fld("الحالة الاجتماعية",a.st)}${fld("وقت التقديم",a.at)}</div>
+    ${a.exp||a.bio?`<div class="note-txt">${a.exp?"<b>الخبرة:</b> "+esc(a.exp):""}${a.exp&&a.bio?"<br>":""}${a.bio?"<b>النبذة:</b> "+esc(a.bio):""}</div>`:""}
+    ${a.rels.length&&a.status!="مسحوب"?`<div class="relwarn">⚠ قريب من الدرجة الأولى لمترشح آخر: ${a.rels.map(x=>esc(x.n)+" ("+esc(x.status)+")").join("، ")}. لا يجوز أن يجتمعا في اللجنة.</div>`:""}
+    ${a.by?`<div class="hint" style="margin-top:8px">${a.status=="مقبول"?"قبله":"رفضه"}: <b>${esc(a.by)}</b> — ${esc(a.decAt)}</div>`:""}
+    ${a.status=="قيد المراجعة"?`<div class="btns"><button onclick="candDecide(this,'${esc(a.id)}','مقبول')">قبول</button><button class="sec2" onclick="candDecide(this,'${esc(a.id)}','مرفوض')">رفض</button></div>`
+     :a.status!="مسحوب"?`<button class="edit-btn" onclick="candDecide(this,'${esc(a.id)}','قيد المراجعة')">إرجاع للمراجعة</button>`:""}
+    <div class="err" id="cd${esc(a.id)}"></div></div>`;
+  $("candsBox").innerHTML=`<div class="card"><div class="card-title">إعدادات الترشح لعضوية لجنة الانتخابات</div>
+    <div class="hint">باب الترشح حالياً: <b>${r.open?"مفتوح":"مغلق"}</b>. يظهر زر الترشح للأفراد عند التفعيل وبين التاريخين فقط.</div>
+    <label class="sw"><span>تفعيل باب الترشح</span><input type="checkbox" id="csOn"${s.on?" checked":""}></label>
+    <div class="row2"><div><label>تاريخ فتح الترشح</label><input type="date" id="csStart" value="${esc(s.start)}"></div><div><label>تاريخ إغلاق الترشح</label><input type="date" id="csEnd" value="${esc(s.end)}"></div></div>
+    <div class="row2"><div><label>الحد الأدنى للعمر</label><input id="csAge" inputmode="numeric" maxlength="2" value="${esc(s.minAge)}"></div>
+    <div><label>عدد أعضاء اللجنة</label><select id="csSeats">${[3,5,7,9].map(n=>`<option${n==s.seats?" selected":""}>${n}</option>`).join("")}</select></div></div>
+    <button class="edit-btn" id="csBtn" onclick="candSettings()">حفظ الإعدادات</button><div class="err" id="csErr"></div></div>
+   <div class="stats"><div class="stat"><b>${L.filter(a=>a.status!="مسحوب").length}</b><small>إجمالي الطلبات</small></div><div class="stat"><b>${cnt("قيد المراجعة")}</b><small>قيد المراجعة</small></div><div class="stat"><b>${ok} / ${s.seats}</b><small>مقبول</small></div></div>
+   <div class="toolbar"><span class="hint">تختار اللجنة الأعضاء من بين المترشحين. لا يُقبل أكثر من ${s.seats}، ولا يُقبل قريبان من الدرجة الأولى معاً.</span>
+    <button class="dl" onclick="dlCands()">تنزيل Excel</button></div>
+   ${L.map(one).join("")||'<div class="empty">لا توجد طلبات ترشح بعد.</div>'}`;
+}
+function candDecide(btn,id,st){call("adminCandDecide",[adminToken,id,st],btn,$("cd"+id),renderCands)}
+function candSettings(){
+  const d={on:$("csOn").checked,start:$("csStart").value,end:$("csEnd").value,minAge:$("csAge").value.trim(),seats:$("csSeats").value};
+  if(!d.start||!d.end){$("csErr").textContent="يُرجى إدخال تاريخ فتح الترشح وتاريخ إغلاقه.";return}
+  call("adminCandSettings",[adminToken,d],$("csBtn"),$("csErr"),renderCands);
+}
+function dlCands(){dl("mortaja-candidates",["الاسم","رقم الهوية","العمر","رقم الجوال","مكان الإقامة","الحالة الاجتماعية","المؤهل العلمي","المهنة الحالية","الخبرة السابقة","النبذة","وقت التقديم","الحالة","القرار بواسطة","وقت القرار","أقارب درجة أولى مترشحون"],
+  CANDS.list.map(a=>[a.n,tx(a.id),a.age,tx(a.phone),a.res,a.st,a.qual,a.job,a.exp,a.bio,a.at,a.status,a.by,a.decAt,a.rels.map(x=>x.n).join("، ")]))}
 
 // استرجاع الجلسة بعد إعادة تحميل الصفحة
 (function(){
