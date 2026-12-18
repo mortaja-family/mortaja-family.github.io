@@ -697,7 +697,7 @@ function candWithdraw(){
 // ===== المترشحون (لوحة اللجنة) =====
 let CANDS=null;
 function renderCands(r){
-  CANDS=r;const s=r.set,L=r.list,cnt=x=>L.filter(a=>a.status==x).length,ok=cnt("مقبول");
+  CANDS=r;const s=r.set,L=r.list,cd=r.canDecide,cnt=x=>L.filter(a=>a.status==x).length,ok=cnt("مقبول");
   $("cCand").textContent=cnt("قيد المراجعة");
   const one=a=>`<div class="card"><div class="phead"><div class="av">${esc((a.n||"؟").trim()[0])}</div>
     <div><div>${ctag(a.status)}</div><div class="name">${esc(a.n)}</div></div></div>
@@ -706,16 +706,18 @@ function renderCands(r){
     ${a.exp||a.bio?`<div class="note-txt">${a.exp?"<b>الخبرة:</b> "+esc(a.exp):""}${a.exp&&a.bio?"<br>":""}${a.bio?"<b>النبذة:</b> "+esc(a.bio):""}</div>`:""}
     ${a.rels.length&&a.status!="مسحوب"?`<div class="relwarn">⚠ قريب من الدرجة الأولى لمترشح آخر: ${a.rels.map(x=>esc(x.n)+" ("+esc(x.status)+")").join("، ")}. لا يجوز أن يجتمعا في اللجنة.</div>`:""}
     ${a.by?`<div class="hint" style="margin-top:8px">${a.status=="مقبول"?"قبله":"رفضه"}: <b>${esc(a.by)}</b> — ${esc(a.decAt)}</div>`:""}
-    ${a.status=="قيد المراجعة"?`<div class="btns"><button onclick="candDecide(this,'${esc(a.id)}','مقبول')">قبول</button><button class="sec2" onclick="candDecide(this,'${esc(a.id)}','مرفوض')">رفض</button></div>`
+    ${!cd?"":a.status=="قيد المراجعة"?`<div class="btns"><button onclick="candDecide(this,'${esc(a.id)}','مقبول')">قبول</button><button class="sec2" onclick="candDecide(this,'${esc(a.id)}','مرفوض')">رفض</button></div>`
      :a.status!="مسحوب"?`<button class="edit-btn" onclick="candDecide(this,'${esc(a.id)}','قيد المراجعة')">إرجاع للمراجعة</button>`:""}
     <div class="err" id="cd${esc(a.id)}"></div></div>`;
-  $("candsBox").innerHTML=`<div class="card"><div class="card-title">إعدادات الترشح لعضوية لجنة الانتخابات</div>
+  $("candsBox").innerHTML=(cd?`<div class="card"><div class="card-title">إعدادات الترشح لعضوية لجنة الانتخابات</div>
     <div class="hint">باب الترشح حالياً: <b>${r.open?"مفتوح":"مغلق"}</b>. يظهر زر الترشح للأفراد عند التفعيل وبين التاريخين فقط.</div>
     <label class="sw"><span>تفعيل باب الترشح</span><input type="checkbox" id="csOn"${s.on?" checked":""}></label>
     <div class="row2"><div><label>تاريخ فتح الترشح</label><input type="date" id="csStart" value="${esc(s.start)}"></div><div><label>تاريخ إغلاق الترشح</label><input type="date" id="csEnd" value="${esc(s.end)}"></div></div>
     <div class="row2"><div><label>الحد الأدنى للعمر</label><input id="csAge" inputmode="numeric" maxlength="2" value="${esc(s.minAge)}"></div>
     <div><label>عدد أعضاء اللجنة</label><select id="csSeats">${[3,5,7,9].map(n=>`<option${n==s.seats?" selected":""}>${n}</option>`).join("")}</select></div></div>
-    <button class="edit-btn" id="csBtn" onclick="candSettings()">حفظ الإعدادات</button><div class="err" id="csErr"></div></div>
+    <button class="edit-btn" id="csBtn" onclick="candSettings()">حفظ الإعدادات</button><div class="err" id="csErr"></div></div>`:`<div class="card"><div class="card-title">إعدادات الترشح لعضوية لجنة الانتخابات</div>
+    <div class="hint">باب الترشح حالياً: <b>${r.open?"مفتوح":"مغلق"}</b>${s.start&&s.end?` — من ${dmy(s.start)} حتى ${dmy(s.end)}`:""}. الحد الأدنى للعمر ${s.minAge} سنة، وعدد أعضاء اللجنة ${s.seats}.</div>
+    <div class="note">يمكنكم الاطلاع على الطلبات والاتفاق على الأسماء، ويتم الاعتماد والإعدادات من حساب مخوّل فقط.</div></div>`)+`
    <div class="stats"><div class="stat"><b>${L.filter(a=>a.status!="مسحوب").length}</b><small>إجمالي الطلبات</small></div><div class="stat"><b>${cnt("قيد المراجعة")}</b><small>قيد المراجعة</small></div><div class="stat"><b>${ok} / ${s.seats}</b><small>مقبول</small></div></div>
    <div class="toolbar"><span class="hint">تختار اللجنة الأعضاء من بين المترشحين. لا يُقبل أكثر من ${s.seats}، ولا يُقبل قريبان من الدرجة الأولى معاً.</span>
     <button class="dl" onclick="dlCands()">تنزيل Excel</button></div>
