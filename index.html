@@ -128,7 +128,6 @@ textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,
 .sw{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700;cursor:pointer}
 .sw input{width:22px;height:22px}
 .row2{display:flex;gap:8px}.row2>div{flex:1}
-.relwarn{background:var(--warn2);color:var(--warn);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.86rem}
 footer{text-align:center;padding:18px 16px 28px;color:var(--muted);font-size:.85rem}
 footer .line{width:120px;height:2px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,var(--sky),transparent)}
 footer b{color:var(--acc);font-weight:700}
@@ -676,7 +675,6 @@ function renderCand(){
      <button class="link" onclick="candMode='';renderCand()">إلغاء</button></div>`;return}
   b.innerHTML=`<div class="card cand">${head}${per}
    ${a?'<div class="hint">سبق أن سحبت طلبك، ويمكنك التقدّم مرة أخرى قبل موعد الإغلاق.</div>':""}
-   <div class="note">يحق لكل من استوفى الشروط الترشح، ولا يجتمع في اللجنة عضوان بينهما قرابة من الدرجة الأولى.</div>
    <button onclick="candStart()">التقدّم بطلب الترشح</button></div>`;
 }
 function candStart(){candMode=V.cand.checks.some(x=>!x.ok)?"check":"form";renderCand();$("candBox").scrollIntoView({behavior:"smooth"})}
@@ -704,7 +702,6 @@ function renderCands(r){
     <div class="grid">${fld("رقم الهوية",a.id)}${fld("العمر",a.age)}${fld("المؤهل العلمي",a.qual)}${fld("المهنة الحالية",a.job)}
     ${fld("رقم الجوال",a.phone)}${fld("مكان الإقامة",a.res)}${fld("الحالة الاجتماعية",a.st)}${fld("وقت التقديم",a.at)}</div>
     ${a.exp||a.bio?`<div class="note-txt">${a.exp?"<b>الخبرة:</b> "+esc(a.exp):""}${a.exp&&a.bio?"<br>":""}${a.bio?"<b>النبذة:</b> "+esc(a.bio):""}</div>`:""}
-    ${a.rels.length&&a.status!="مسحوب"?`<div class="relwarn">⚠ قريب من الدرجة الأولى لمترشح آخر: ${a.rels.map(x=>esc(x.n)+" ("+esc(x.status)+")").join("، ")}. لا يجوز أن يجتمعا في اللجنة.</div>`:""}
     ${a.by?`<div class="hint" style="margin-top:8px">${a.status=="مقبول"?"قبله":"رفضه"}: <b>${esc(a.by)}</b> — ${esc(a.decAt)}</div>`:""}
     ${!cd?"":a.status=="قيد المراجعة"?`<div class="btns"><button onclick="candDecide(this,'${esc(a.id)}','مقبول')">قبول</button><button class="sec2" onclick="candDecide(this,'${esc(a.id)}','مرفوض')">رفض</button></div>`
      :a.status!="مسحوب"?`<button class="edit-btn" onclick="candDecide(this,'${esc(a.id)}','قيد المراجعة')">إرجاع للمراجعة</button>`:""}
@@ -715,29 +712,28 @@ function renderCands(r){
     <div class="row2"><div><label>تاريخ فتح الترشح</label><input type="date" id="csStart" value="${esc(s.start)}"></div><div><label>تاريخ إغلاق الترشح</label><input type="date" id="csEnd" value="${esc(s.end)}"></div></div>
     <div class="row2"><div><label>الحد الأدنى للعمر</label><input id="csAge" inputmode="numeric" maxlength="2" value="${esc(s.minAge)}"></div>
     <div><label>عدد أعضاء اللجنة</label><select id="csSeats">${[3,5,7,9].map(n=>`<option${n==s.seats?" selected":""}>${n}</option>`).join("")}</select></div></div>
-    <label class="sw"><span>وضع تجريبي <small class="hint">(تظهر البطاقة لهويات التجربة فقط)</small></span><input type="checkbox" id="csTest"${s.test?" checked":""}></label>
-    <label>هويات التجربة <span class="hint">(أرقام هويات مفصولة بفاصلة)</span></label><input id="csIds" dir="ltr" value="${esc(s.testIds.join(", "))}">
+    <label class="sw"><span>وضع تجريبي <small class="hint">(تظهر البطاقة لأعضاء اللجنة فقط)</small></span><input type="checkbox" id="csTest"${s.test?" checked":""}></label>
+    <div class="hint">هويات التجربة تؤخذ من عمود «رقم الهوية» في ورقة «اللجنة»، والمسجّل حالياً: <b>${s.testIds.length}</b>.</div>
     <button class="edit-btn" id="csBtn" onclick="candSettings()">حفظ الإعدادات</button><div class="err" id="csErr"></div>
     ${s.test?`<button class="sec2" id="crBtn" onclick="candReset()">مسح كل طلبات الترشح وإيقاف الباب</button><div class="err" id="crErr"></div>`:""}</div>`:`<div class="card"><div class="card-title">إعدادات الترشح لعضوية لجنة الانتخابات</div>
     <div class="hint">باب الترشح حالياً: <b>${r.open?"مفتوح":"مغلق"}</b>${s.test?' <span class="tag pend">وضع تجريبي</span>':''}${s.start&&s.end?` — من ${dmy(s.start)} حتى ${dmy(s.end)}`:""}. الحد الأدنى للعمر ${s.minAge} سنة، وعدد أعضاء اللجنة ${s.seats}.</div>
     <div class="note">يمكنكم الاطلاع على الطلبات والاتفاق على الأسماء، ويتم الاعتماد والإعدادات من حساب مخوّل فقط.</div></div>`)+`
    <div class="stats"><div class="stat"><b>${L.filter(a=>a.status!="مسحوب").length}</b><small>إجمالي الطلبات</small></div><div class="stat"><b>${cnt("قيد المراجعة")}</b><small>قيد المراجعة</small></div><div class="stat"><b>${ok} / ${s.seats}</b><small>مقبول</small></div></div>
-   <div class="toolbar"><span class="hint">تختار اللجنة الأعضاء من بين المترشحين. لا يُقبل أكثر من ${s.seats}، ولا يُقبل قريبان من الدرجة الأولى معاً.</span>
+   <div class="toolbar"><span class="hint">لا يُقبل أكثر من ${s.seats} أعضاء.</span>
     <button class="dl" onclick="dlCands()">تنزيل Excel</button></div>
    ${L.map(one).join("")||'<div class="empty">لا توجد طلبات ترشح بعد.</div>'}`;
 }
 function candDecide(btn,id,st){call("adminCandDecide",[adminToken,id,st],btn,$("cd"+id),renderCands)}
 function candSettings(){
-  const d={on:$("csOn").checked,start:$("csStart").value,end:$("csEnd").value,minAge:$("csAge").value.trim(),seats:$("csSeats").value,test:$("csTest").checked,testIds:$("csIds").value};
-  if(d.test&&!/\d/.test(d.testIds)){$("csErr").textContent="يُرجى إدخال هوية واحدة على الأقل للوضع التجريبي.";return}
+  const d={on:$("csOn").checked,start:$("csStart").value,end:$("csEnd").value,minAge:$("csAge").value.trim(),seats:$("csSeats").value,test:$("csTest").checked};
   if(!d.start||!d.end){$("csErr").textContent="يُرجى إدخال تاريخ فتح الترشح وتاريخ إغلاقه.";return}
   call("adminCandSettings",[adminToken,d],$("csBtn"),$("csErr"),renderCands);
 }
 function candReset(){const b=$("crBtn");
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط مرة أخرى لتأكيد مسح كل الطلبات";return}
   call("adminCandReset",[adminToken],b,$("crErr"),renderCands)}
-function dlCands(){dl("mortaja-candidates",["الاسم","رقم الهوية","العمر","رقم الجوال","مكان الإقامة","الحالة الاجتماعية","المؤهل العلمي","المهنة الحالية","الخبرة السابقة","النبذة","وقت التقديم","الحالة","القرار بواسطة","وقت القرار","أقارب درجة أولى مترشحون"],
-  CANDS.list.map(a=>[a.n,tx(a.id),a.age,tx(a.phone),a.res,a.st,a.qual,a.job,a.exp,a.bio,a.at,a.status,a.by,a.decAt,a.rels.map(x=>x.n).join("، ")]))}
+function dlCands(){dl("mortaja-candidates",["الاسم","رقم الهوية","العمر","رقم الجوال","مكان الإقامة","الحالة الاجتماعية","المؤهل العلمي","المهنة الحالية","الخبرة السابقة","النبذة","وقت التقديم","الحالة","القرار بواسطة","وقت القرار"],
+  CANDS.list.map(a=>[a.n,tx(a.id),a.age,tx(a.phone),a.res,a.st,a.qual,a.job,a.exp,a.bio,a.at,a.status,a.by,a.decAt]))}
 
 // استرجاع الجلسة بعد إعادة تحميل الصفحة
 (function(){
