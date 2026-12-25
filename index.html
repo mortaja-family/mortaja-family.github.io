@@ -128,6 +128,9 @@ textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,
 .sw{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700;cursor:pointer}
 .sw input{width:22px;height:22px}
 .row2{display:flex;gap:8px}.row2>div{flex:1}
+.pw{position:relative}.pw input{padding-left:76px}
+button.eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:6px 10px;font-size:.85rem;background:var(--acc2);color:var(--acc);box-shadow:none;border-radius:9px}
+button.eye:hover{box-shadow:none}button.eye:active{transform:translateY(-50%)}
 footer{text-align:center;padding:18px 16px 28px;color:var(--muted);font-size:.85rem}
 footer .line{width:120px;height:2px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,var(--sky),transparent)}
 footer b{color:var(--acc);font-weight:700}
@@ -220,7 +223,7 @@ footer b{color:var(--acc);font-weight:700}
   <div id="adminLogin" class="card main hidden">
     <div class="card-title">دخول أعضاء اللجان</div>
     <label>اسم المستخدم</label><input id="aUser" autocomplete="username">
-    <label>كلمة المرور</label><input id="aPass" type="password" autocomplete="current-password">
+    <label>كلمة المرور</label><div class="pw"><input id="aPass" type="password" autocomplete="current-password"><button type="button" class="eye" onclick="eye(this)" aria-label="إظهار كلمة المرور">إظهار</button></div>
     <button id="adBtn" onclick="adminLogin()">تسجيل الدخول</button>
     <div class="err" id="adErr"></div>
     <button class="link" onclick="show('login')">رجوع</button>
@@ -230,8 +233,8 @@ footer b{color:var(--acc);font-weight:700}
     <div class="card-title">إنشاء كلمة المرور</div>
     <div class="hint">مرحباً، <b id="spName"></b>. هذا أول دخول لك، يُرجى إنشاء كلمة مرور خاصة بك لا يعرفها أحد غيرك.</div>
     <div class="note">10 خانات أو أكثر، تحتوي على حروف وأرقام، وبدون رقم الهوية أو رقم الجوال أو اسم المستخدم.</div>
-    <label>كلمة المرور الجديدة</label><input id="sp1" type="password" autocomplete="new-password">
-    <label>تأكيد كلمة المرور</label><input id="sp2" type="password" autocomplete="new-password">
+    <label>كلمة المرور الجديدة</label><div class="pw"><input id="sp1" type="password" autocomplete="new-password"><button type="button" class="eye" onclick="eye(this)" aria-label="إظهار كلمة المرور">إظهار</button></div>
+    <label>تأكيد كلمة المرور</label><div class="pw"><input id="sp2" type="password" autocomplete="new-password"><button type="button" class="eye" onclick="eye(this)" aria-label="إظهار كلمة المرور">إظهار</button></div>
     <button id="spBtn" onclick="setPass()">حفظ والدخول</button>
     <div class="err" id="spErr"></div>
     <button class="link" onclick="spToken=null;show('adminLogin')">رجوع</button>
@@ -524,10 +527,14 @@ function addMember(){
 }
 
 // لوحة اللجنة
+// إظهار كلمة المرور وإخفاؤها
+function eye(b,off){const i=b.previousElementSibling,on=!off&&i.type=="password";
+  i.type=on?"text":"password";b.textContent=on?"إخفاء":"إظهار";b.setAttribute("aria-label",(on?"إخفاء":"إظهار")+" كلمة المرور");if(!off)i.focus()}
+const eyesOff=()=>document.querySelectorAll(".eye").forEach(b=>eye(b,true));
 let ME=null, spToken=null;
 function adminLogin(){
   call("adminLogin",[$("aUser").value.trim(),$("aPass").value],$("adBtn"),$("adErr"),r=>{
-    $("aPass").value="";
+    $("aPass").value="";eyesOff();
     if(r.mustChange){spToken=r.token;$("spName").textContent=r.name;$("sp1").value=$("sp2").value="";$("spErr").textContent="";show("setPass");$("sp1").focus();return}
     enterAdmin(r)});
 }
@@ -536,7 +543,7 @@ function setPass(){
   if(p.length<10){e.textContent="كلمة المرور يجب ألا تقل عن 10 خانات.";return}
   if(!/\p{L}/u.test(p)||!/\p{N}/u.test(p)){e.textContent="كلمة المرور يجب أن تحتوي على حروف وأرقام.";return}
   if(p!=$("sp2").value.trim()){e.textContent="كلمتا المرور غير متطابقتين.";return}
-  call("adminSetPass",[spToken,p],$("spBtn"),e,r=>{spToken=null;$("sp1").value=$("sp2").value="";enterAdmin(r)});
+  call("adminSetPass",[spToken,p],$("spBtn"),e,r=>{spToken=null;eyesOff();$("sp1").value=$("sp2").value="";enterAdmin(r)});
 }
 // صفحات اللوحة المتاحة لصاحب الحساب (الخادم يفحص الصلاحية في كل طلب أيضاً)
 const TAB_KEYS=["adds","log","search","stats","notes","cands"], SUP_TABS=["coms","sys"];
