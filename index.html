@@ -151,7 +151,7 @@ footer b{color:var(--acc);font-weight:700}
     <input id="yr" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="مثال: 1985">
     <button id="loginBtn" onclick="login()">تسجيل الدخول</button>
     <div class="err" id="err"></div>
-    <button class="link" onclick="show('adminLogin')">دخول أعضاء اللجنة</button>
+    <button class="link" onclick="show('adminLogin')">دخول أعضاء اللجان</button>
   </div>
 
   <div id="contactBox" class="card contact">
@@ -180,6 +180,7 @@ footer b{color:var(--acc);font-weight:700}
   </div>
 
   <div id="view" class="hidden">
+    <div id="frozenBox" class="note hidden" style="margin:0 0 14px"><b>تحديث البيانات متوقف مؤقتاً</b> خلال فترة الانتخابات. يمكنكم الاطلاع على بياناتكم فقط.</div>
     <div id="candBox"></div>
     <div id="meCard"></div>
     <div class="sec">أفراد الأسرة المرتبطون بكم</div>
@@ -187,7 +188,7 @@ footer b{color:var(--acc);font-weight:700}
     <div id="rel"></div>
     <div id="sibBox" class="hidden">
       <div class="sec">الإخوة (بصفتكم الأخ الأكبر)</div>
-      <div class="hint" style="margin-bottom:10px">نظراً لوفاة الوالد، يمكنكم تعديل الحالة الاجتماعية ورقم الجوال لأخواتكم وإخوتكم غير المتزوجين.</div>
+      <div class="hint" id="sibHint" style="margin-bottom:10px">نظراً لوفاة الوالد، يمكنكم تعديل الحالة الاجتماعية ورقم الجوال لأخواتكم وإخوتكم غير المتزوجين.</div>
       <div id="sib"></div>
     </div>
     <div id="addBox" class="hidden">
@@ -217,7 +218,7 @@ footer b{color:var(--acc);font-weight:700}
   </div>
 
   <div id="adminLogin" class="card main hidden">
-    <div class="card-title">دخول أعضاء لجنة النسب</div>
+    <div class="card-title">دخول أعضاء اللجان</div>
     <label>اسم المستخدم</label><input id="aUser" autocomplete="username">
     <label>كلمة المرور</label><input id="aPass" type="password" autocomplete="current-password">
     <button id="adBtn" onclick="adminLogin()">تسجيل الدخول</button>
@@ -225,9 +226,20 @@ footer b{color:var(--acc);font-weight:700}
     <button class="link" onclick="show('login')">رجوع</button>
   </div>
 
+  <div id="setPass" class="card main hidden">
+    <div class="card-title">إنشاء كلمة المرور</div>
+    <div class="hint">مرحباً، <b id="spName"></b>. هذا أول دخول لك، يُرجى إنشاء كلمة مرور خاصة بك لا يعرفها أحد غيرك.</div>
+    <div class="note">10 خانات أو أكثر، تحتوي على حروف وأرقام، وبدون رقم الهوية أو رقم الجوال أو اسم المستخدم.</div>
+    <label>كلمة المرور الجديدة</label><input id="sp1" type="password" autocomplete="new-password">
+    <label>تأكيد كلمة المرور</label><input id="sp2" type="password" autocomplete="new-password">
+    <button id="spBtn" onclick="setPass()">حفظ والدخول</button>
+    <div class="err" id="spErr"></div>
+    <button class="link" onclick="spToken=null;show('adminLogin')">رجوع</button>
+  </div>
+
   <div id="admin" class="hidden">
     <div class="card main">
-      <div class="card-title">لوحة لجنة النسب</div>
+      <div class="card-title" id="adminCom">لوحة اللجنة</div>
       <div class="hint">مرحباً، <b id="adminTitle"></b>.</div>
       <div class="tabs">
         <button class="tab on" data-t="adds" onclick="tab('adds')">الإضافات <span class="badge" id="cPend">0</span></button>
@@ -236,12 +248,14 @@ footer b{color:var(--acc);font-weight:700}
         <button class="tab" data-t="stats" onclick="tab('stats')">الإحصائيات</button>
         <button class="tab" data-t="notes" onclick="tab('notes')">الملاحظات <span class="badge" id="cNotes">0</span></button>
         <button class="tab" data-t="cands" onclick="tab('cands')">المترشحون <span class="badge" id="cCand">0</span></button>
+        <button class="tab" data-t="coms" onclick="tab('coms')">اللجان</button>
+        <button class="tab" data-t="sys" onclick="tab('sys')">الإعدادات</button>
       </div>
-      <button class="link" onclick="adminLogout()">تسجيل خروج اللجنة</button>
+      <button class="link" onclick="adminLogout()">تسجيل الخروج</button>
     </div>
 
     <div class="panel" id="p-adds">
-      <div class="toolbar"><span class="hint">إضافات أرباب الأسر. يمكن لأي عضو اعتمادها أو رفضها.</span>
+      <div class="toolbar"><span class="hint">إضافات أرباب الأسر بانتظار اعتمادها أو رفضها.</span>
         <button class="dl" onclick="dlAdds()">تنزيل Excel</button></div>
       <div class="sec">بانتظار المراجعة</div>
       <div id="pending"></div>
@@ -275,6 +289,18 @@ footer b{color:var(--acc);font-weight:700}
       <div id="candsBox"></div>
     </div>
 
+    <div class="panel hidden" id="p-coms">
+      <div id="comsBox"></div>
+    </div>
+
+    <div class="panel hidden" id="p-sys">
+      <div id="sysBox"></div>
+    </div>
+
+    <div class="panel hidden" id="p-none">
+      <div class="empty" style="margin-top:14px">لا توجد صفحات متاحة لكم حالياً.</div>
+    </div>
+
     <div class="panel hidden" id="p-stats">
       <div id="statsBox"></div>
     </div>
@@ -289,7 +315,7 @@ footer b{color:var(--acc);font-weight:700}
 let token=null, adminToken=null, V=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const show=(...ids)=>{["login","view","adminLogin","admin","note"].forEach(x=>$(x).classList.toggle("hidden",!ids.includes(x)));$("contactBox").classList.toggle("hidden",!ids.includes("login"));window.scrollTo(0,0)};
+const show=(...ids)=>{["login","view","adminLogin","setPass","admin","note"].forEach(x=>$(x).classList.toggle("hidden",!ids.includes(x)));$("contactBox").classList.toggle("hidden",!ids.includes("login"));window.scrollTo(0,0)};
 ["id","aId","yr"].forEach(x=>$(x).addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"")));
 function validId(s){if(!/^\d{9}$/.test(s))return false;let t=0;for(let i=0;i<9;i++){let d=+s[i]*(i%2?2:1);t+=d>9?d-9:d}return t%10==0}
 function idMsg(s){if(!/^\d{9}$/.test(s))return"يجب أن يتكون رقم الهوية من 9 أرقام فقط.";if(!validId(s))return"رقم الهوية غير صحيح، يُرجى التأكد منه.";return""}
@@ -304,7 +330,8 @@ function call(fn,args,btn,errEl,onOk,onFail){
   const fail=m=>{busy(btn,false);loader(false);
     m=String(m||"حدث خطأ، يُرجى المحاولة مرة أخرى.").replace(/^(Error|خطأ):\s*/,"");
     if(/انتهت الجلسة|غير مصرح/.test(m)){clearSess();token=adminToken=null;show("login");$("err").textContent=m;return}
-    if(onFail)onFail(m); else if(errEl)errEl.textContent=m;};
+    if(onFail)onFail(m); else if(errEl)errEl.textContent=m;
+    else document.querySelectorAll(".panel:not(.hidden) .empty").forEach(x=>{if(x.textContent.startsWith("جاري"))x.textContent=m});};
   // text/plain حتى لا يرسل المتصفح طلب تحقق مسبق (CORS preflight)
   fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args}),credentials:"omit"})
     .then(r=>r.json())
@@ -326,7 +353,7 @@ function login(){
   if(!/^\d{4}$/.test(yr)){$("err").textContent="يُرجى إدخال سنة الميلاد بأربعة أرقام.";return}
   call("login",[id,yr],$("loginBtn"),$("err"),r=>{token=r.token;V=r.view;saveSess({t:"u",token});show("view");render()});
 }
-function logout(){clearSess();token=null;V=null;$("id").value="";$("yr").value="";$("doneErr").textContent="";$("bye").classList.add("hidden");show("login")}
+function logout(){clearSess();candMode="";CF=null;otpTo="";token=null;V=null;$("id").value="";$("yr").value="";$("doneErr").textContent="";$("bye").classList.add("hidden");show("login")}
 let finTry=0;
 function finish(){const open=[...document.querySelectorAll("#view .editbox")].filter(b=>!b.classList.contains("hidden"));
   if(open.length&&!finTry){finTry=1;$("doneErr").textContent="توجد بيانات مفتوحة للتعديل لم تُحفظ بعد. يُرجى الضغط على «حفظ التعديلات» أولاً، أو اضغط الزر مرة أخرى للخروج دون حفظ.";open[0].scrollIntoView({behavior:"smooth",block:"center"});return}
@@ -391,17 +418,18 @@ function editFields(q){
    <div class="hint" id="phh${q.id}">${q.res==OUTSIDE?"رقم دولي يبدأ بـ + أو 00 ثم مفتاح الدولة":q.res==INSIDE?"10 أرقام ويبدأ بـ 05":"اختر مكان الإقامة أولاً"}</div>
    <button id="sv${q.id}" onclick="save('${q.id}')">حفظ التعديلات</button>
    <div class="err" id="er${q.id}"></div></div><div class="ok hidden" id="ok${q.id}">تم حفظ البيانات بنجاح</div>`}
+const ageTxt=a=>a===""||a==null?"":a<1?"أقل من سنة":a==1?"سنة":a==2?"سنتان":a<11?a+" سنوات":a+" سنة";
 function card(q,isMe){
   const tags=`<span class="tag">${esc(q.tag)}</span>`+(q.editable&&!isMe?'<span class="tag edit">قابل للتعديل</span>':'')+
     (q.pending?'<span class="tag pend">بانتظار اعتماد اللجنة</span>':'')+(q.minor?'<span class="tag no">دون 18 عاماً</span>':'');
   let body=`<div class="phead"><div class="av${q.g=="انثى"?" fem":""}">${esc((q.n||"؟").trim()[0])}</div>
     <div><div>${tags}</div><div class="name">${esc(q.n)}</div></div></div>
-    <div class="grid">${fld("رقم الهوية",q.id)}${fld("الجنس",q.g)}`;
-  body+=fld("تاريخ الميلاد",q.dob)+fld("الحالة الاجتماعية",q.st)+fld("مكان الإقامة",q.res||"غير محدد")+(q.res==INSIDE?fld("الإقامة الأصلية",q.orig||"غير محدد")+fld("مكان النزوح",q.disp||"غير محدد"):"")+(q.editable?fld("رقم الجوال",q.phone||"غير مسجّل"):"")+`</div>`;
+    <div class="grid">${fld("رقم الهوية",isMe?q.id:q.idm)}${fld("الجنس",q.g)}`;
+  body+=(isMe?fld("تاريخ الميلاد",q.dob):fld("العمر",ageTxt(q.age)))+fld("الحالة الاجتماعية",q.st)+fld("مكان الإقامة",q.res||"غير محدد")+(q.res==INSIDE?fld("الإقامة الأصلية",q.orig||"غير محدد")+fld("مكان النزوح",q.disp||"غير محدد"):"")+(q.editable?fld("رقم الجوال",q.phone||"غير مسجّل"):"")+`</div>`;
   if(isMe&&q.editable&&q.missing) body+=`<div class="note"><b>يُرجى إكمال بياناتك:</b> رقم الجوال ومكان الإقامة مطلوبان.</div>`;
   if(q.editable) body+=editFields(q);
   else{
-    if(isMe&&q.minor) body+=`<div class="note">لا يمكن لمن هم دون 18 عاماً تعديل البيانات، ويتولى ذلك ولي الأمر.</div>`;
+    if(isMe&&q.minor&&!V.frozen) body+=`<div class="note">لا يمكن لمن هم دون 18 عاماً تعديل البيانات، ويتولى ذلك ولي الأمر.</div>`;
   }
   return `<div class="card${isMe?" me":""}">${body}</div>`;
 }
@@ -409,15 +437,17 @@ function openEdit(id){finTry=0;$("doneErr").textContent="";$("eb"+id).classList.
 function render(){
   if(!PL){loadPlaces(()=>render());}
   renderCand();
+  $("frozenBox").classList.toggle("hidden",!V.frozen);
+  $("doneBtn").textContent=V.frozen?"تسجيل الخروج":"انتهاء التعديلات وتسجيل الخروج";
   $("meCard").innerHTML=card(V.me,true);
   if(V.me.editable&&V.me.missing)openEdit(V.me.id);
   $("rel").innerHTML=V.rels.map(q=>card(q)).join("")||'<div class="hint">لا يوجد أفراد مرتبطون.</div>';
-  $("relHint").textContent=V.head?"بصفتكم رب الأسرة، يمكنكم تعديل الحالة الاجتماعية ورقم الجوال للزوجة والبنات والأبناء غير المتزوجين، وإضافة فرد غير مدرج."
+  $("relHint").textContent=V.frozen?"تُعرض بيانات أفراد الأسرة للاطلاع فقط.":V.head?"بصفتكم رب الأسرة، يمكنكم تعديل الحالة الاجتماعية ورقم الجوال للزوجة والبنات والأبناء غير المتزوجين، وإضافة فرد غير مدرج."
     :V.widow?"نظراً لوفاة الزوج، يمكنكم تعديل الحالة الاجتماعية ورقم الجوال للبنات والأبناء غير المتزوجين."
     :"تُعرض بيانات أفراد الأسرة للاطلاع فقط.";
-  $("sibBox").classList.toggle("hidden",!V.eldest);
+  $("sibBox").classList.toggle("hidden",!V.eldest);$("sibHint").classList.toggle("hidden",!!V.frozen);
   $("sib").innerHTML=V.sibs.map(q=>card(q)).join("");
-  $("addBox").classList.toggle("hidden",!V.head);$("aMom").innerHTML="";
+  $("addBox").classList.toggle("hidden",!V.head||V.frozen);$("aMom").innerHTML="";
   $("aSt").innerHTML=stOpts("اعزب");$("aRes").innerHTML=resOpts("");phoneMode($("aPh"),$("aPhH"),"");
   $("aGz").innerHTML=`<label>مكان الإقامة الأصلي <span class="req">*</span></label>${placeHTML("ao","",false)}<label>مكان النزوح الحالي <span class="req">*</span></label>${placeHTML("ad","",true)}`;$("aGz").classList.add("hidden");
 }
@@ -494,18 +524,40 @@ function addMember(){
 }
 
 // لوحة اللجنة
+let ME=null, spToken=null;
 function adminLogin(){
   call("adminLogin",[$("aUser").value.trim(),$("aPass").value],$("adBtn"),$("adErr"),r=>{
-    adminToken=r.token;$("aPass").value="";$("adminTitle").textContent=r.name;saveSess({t:"a",token:r.token,name:r.name,tab:"adds"});show("admin");tab("adds",r.list);$("cNotes").textContent=r.newNotes||0});
+    $("aPass").value="";
+    if(r.mustChange){spToken=r.token;$("spName").textContent=r.name;$("sp1").value=$("sp2").value="";$("spErr").textContent="";show("setPass");$("sp1").focus();return}
+    enterAdmin(r)});
 }
+function setPass(){
+  const p=$("sp1").value.trim(),e=$("spErr");
+  if(p.length<10){e.textContent="كلمة المرور يجب ألا تقل عن 10 خانات.";return}
+  if(!/\p{L}/u.test(p)||!/\p{N}/u.test(p)){e.textContent="كلمة المرور يجب أن تحتوي على حروف وأرقام.";return}
+  if(p!=$("sp2").value.trim()){e.textContent="كلمتا المرور غير متطابقتين.";return}
+  call("adminSetPass",[spToken,p],$("spBtn"),e,r=>{spToken=null;$("sp1").value=$("sp2").value="";enterAdmin(r)});
+}
+// صفحات اللوحة المتاحة لصاحب الحساب (الخادم يفحص الصلاحية في كل طلب أيضاً)
+const TAB_KEYS=["adds","log","search","stats","notes","cands"], SUP_TABS=["coms","sys"];
+const canSee=t=>!!ME&&(SUP_TABS.includes(t)?ME.sup:ME.perms[t]>0), canDo=t=>!!ME&&ME.perms[t]>1;
+function setMe(me){ME=me;
+  $("adminTitle").textContent=me.name;$("adminCom").textContent=me.sup?"لوحة الإدارة":"لوحة "+(me.coms.join(" و")||"اللجان");
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("hidden",!canSee(b.dataset.t)));
+  document.querySelector(".tabs").classList.toggle("hidden",![...TAB_KEYS,...SUP_TABS].some(canSee));
+  $("cNotes").textContent=me.newNotes||0}
+function enterAdmin(r){adminToken=r.token;saveSess({t:"a",token:r.token,tab:"adds"});setMe(r.me);show("admin");tab("adds",r.list)}
 let ADDS=[],LOG=[],STATS=null;
 function tab(t,pre){
+  if(!canSee(t)){pre=null;t=[...TAB_KEYS,...SUP_TABS].find(canSee)||"none"}
   const ss=getSess(); if(ss&&ss.t=="a"){ss.tab=t;saveSess(ss)}
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t==t));
-  ["adds","log","search","stats","notes","cands"].forEach(x=>$("p-"+x).classList.toggle("hidden",x!=t));
+  [...TAB_KEYS,...SUP_TABS,"none"].forEach(x=>$("p-"+x).classList.toggle("hidden",x!=t));
   if(t=="adds"){if(pre)renderAdmin(pre);else call("adminList",[adminToken],null,null,renderAdmin);}
   if(t=="log"){$("logList").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminLog",[adminToken],null,null,renderLog);}
   if(t=="stats"){$("statsBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminStats",[adminToken],null,null,renderStats);}
+  if(t=="coms"){$("comsBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminComs",[adminToken],null,null,renderComs);}
+  if(t=="sys"){$("sysBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminSys",[adminToken],null,null,renderSys);}
   if(t=="search")setTimeout(()=>$("q").focus(),50);
   if(t=="cands"){$("candsBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminCands",[adminToken],null,null,renderCands);}
   if(t=="notes"){$("notesList").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminNotes",[adminToken],null,null,renderNotes);}
@@ -525,10 +577,13 @@ function doSearch(){
      <div class="name">${esc(p.n)}</div></div></div>
      <div class="grid">${fld("رقم الهوية",p.id)}${fld("تاريخ الميلاد",p.dob)}${fld("الحالة الاجتماعية",p.st+(p.st!=p.st0?" (كانت "+p.st0+")":""))}${fld("رقم الجوال",p.phone)}${fld("مكان الإقامة",p.res||"غير محدد")}${p.res==INSIDE?fld("الإقامة الأصلية",p.orig||"غير محدد")+fld("مكان النزوح",p.disp||"غير محدد"):""}
      ${fld("آخر دخول",p.lastLogin||"لم يدخل بعد")}${fld("آخر تعديل",p.editAt?p.editAt+" — "+p.editBy:"")}</div>
-     <div class="fam">${p.family.map(f=>`<span><small>${esc(f.rel)}</small>${esc(f.n)}</span>`).join("")||'<span class="hint">لا يوجد أفراد مرتبطون</span>'}</div></div>`).join("")
+     <div class="fam">${p.family.map(f=>`<span><small>${esc(f.rel)}</small>${esc(f.n)}</span>`).join("")||'<span class="hint">لا يوجد أفراد مرتبطون</span>'}</div>
+     ${ME.sup?`<div class="editbox"><label>تعديل رقم الجوال</label><input id="sph${esc(p.id)}" inputmode="tel" dir="ltr" maxlength="17" value="${esc(p.phone)}" oninput="phoneFilter(event)">
+      <button class="edit-btn" onclick="setPhone(this,'${esc(p.id)}')">حفظ رقم الجوال</button><div class="err" id="spe${esc(p.id)}"></div></div>`:""}</div>`).join("")
      ||'<div class="empty">لا توجد نتائج.</div>';
   });
 }
+function setPhone(btn,id){call("adminSetPhone",[adminToken,id,phoneClean($("sph"+id).value)],btn,$("spe"+id),r=>{$("sph"+id).value=r.phone;btn.textContent="تم الحفظ ✓"})}
 function renderStats(s){
   STATS=s;const pc=(a,b)=>b?Math.round(a*100/b):0;
   $("statsBox").innerHTML=`<div class="big">
@@ -587,14 +642,16 @@ function renderAdmin(list){
   ADDS=list;
   const p=list.filter(a=>a.status=="بانتظار الاعتماد"), d=list.filter(a=>a.status!="بانتظار الاعتماد");
   $("cPend").textContent=p.length;$("cDone").textContent=d.length?`(${d.filter(a=>a.status=="معتمد").length} معتمدة، ${d.filter(a=>a.status=="مرفوض").length} مرفوضة)`:"";
-  $("pending").innerHTML=p.map(a=>addCard(a,true)).join("")||'<div class="empty">لا توجد إضافات بانتظار المراجعة حالياً.</div>';
+  $("pending").innerHTML=p.map(a=>addCard(a,canDo("adds"))).join("")||'<div class="empty">لا توجد إضافات بانتظار المراجعة حالياً.</div>';
   $("done").innerHTML=d.map(a=>addCard(a,false)).join("")||'<div class="empty">لم تتم مراجعة أي إضافة بعد.</div>';
 }
 function decide(btn,id,ok){call("adminDecide",[adminToken,id,ok],btn,$("de"+id),renderAdmin)}
 document.addEventListener("keydown",e=>{if(e.key=="Enter"){
+  if(document.activeElement&&document.activeElement.tagName=="BUTTON")return;
   if(!$("login").classList.contains("hidden"))login();
   else if(!$("p-search").classList.contains("hidden")&&document.activeElement==$("q"))doSearch();
-  else if(!$("adminLogin").classList.contains("hidden"))adminLogin();}});
+  else if(!$("adminLogin").classList.contains("hidden"))adminLogin();
+  else if(!$("setPass").classList.contains("hidden"))setPass();}});
 
 
 // ===== التواصل مع اللجنة =====
@@ -622,9 +679,9 @@ function renderNotes(list){
     <div class="grid">${fld("رقم الهوية",n.id)}<div class="f"><small>رقم الجوال</small><b><a href="tel:${esc(n.phone)}" style="color:inherit">${esc(n.phone)}</a></b></div>${n.dob?fld("تاريخ الميلاد",n.dob):""}</div>
     <div class="note-txt">${esc(n.text)}</div>
     ${n.by?`<div class="hint" style="margin-top:8px">تابعها: <b>${esc(n.by)}</b> — ${esc(n.upd)}${n.reply?"<br>ما تم: "+esc(n.reply):""}</div>`:""}
-    <div class="editbox"><label>تحديث الحالة</label><select id="ns${esc(n.num)}">${["جديدة","قيد المتابعة","تم الحل"].map(x=>`<option${x==n.status?" selected":""}>${x}</option>`).join("")}</select>
+    ${!canDo("notes")?"":`<div class="editbox"><label>تحديث الحالة</label><select id="ns${esc(n.num)}">${["جديدة","قيد المتابعة","تم الحل"].map(x=>`<option${x==n.status?" selected":""}>${x}</option>`).join("")}</select>
     <label>ما تم (اختياري)</label><textarea id="nr${esc(n.num)}" rows="2" maxlength="1000">${esc(n.reply)}</textarea>
-    <button class="edit-btn" onclick="updNote(this,'${esc(n.num)}')">حفظ</button><div class="err" id="ne${esc(n.num)}"></div></div></div>`).join("")
+    <button class="edit-btn" onclick="updNote(this,'${esc(n.num)}')">حفظ</button><div class="err" id="ne${esc(n.num)}"></div></div>`}</div>`).join("")
     ||'<div class="empty">لا توجد ملاحظات بعد.</div>';
 }
 function updNote(btn,num){call("adminNoteUpdate",[adminToken,num,$("ns"+num).value,$("nr"+num).value],btn,$("ne"+num),renderNotes)}
@@ -632,7 +689,7 @@ function dlNotes(){dl("mortaja-notes",["رقم الملاحظة","الوقت","�
   NOTES.map(n=>[n.num,n.at,n.name,tx(n.id),tx(n.phone),n.type,n.text,n.status,n.by,n.reply,n.upd,n.dob]))}
 
 // ===== الترشح لعضوية لجنة الانتخابات (الفرد) =====
-let candMode="";
+let candMode="",CF=null,otpTo="",otpT=0,otpTimer=null;
 const dmy=d=>d?d.split("-").reverse().join("-"):"";
 const CST={"قيد المراجعة":"pend","مقبول":"","مرفوض":"no","مسحوب":"edit"};
 const ctag=s=>`<span class="tag ${CST[s]||""}">${esc(s)}</span>`;
@@ -655,7 +712,7 @@ function renderCand(){
     b.innerHTML=`<div class="card cand"><div class="card-title">لا يمكن التقدّم بطلب الترشح حالياً${c.test?' <span class="tag pend">تجريبي</span>':''}</div>
      <div class="hint">يُرجى استكمال الشروط التالية أولاً:</div>
      <ul class="ck">${c.checks.map(x=>`<li><span>${esc(x.k)}</span>${x.ok?'<span class="y">✓</span>':`<span class="n">✗ ${esc(x.miss||"غير متحقق")}</span>`}</li>`).join("")}</ul>
-     ${V.me.editable?`<button onclick="candFix()">إكمال بياناتي الآن</button>`:""}
+     ${V.me.editable?`<button onclick="candFix()">إكمال بياناتي الآن</button>`:V.frozen?'<div class="note">تحديث البيانات متوقف حالياً. يُرجى التواصل مع اللجنة.</div>':""}
      <button class="link" onclick="candMode='';renderCand()">رجوع</button></div>`;return}
   if(candMode=="form"&&!fails.length){
     b.innerHTML=`<div class="card cand"><div class="card-title">نموذج الترشح لعضوية لجنة الانتخابات${c.test?' <span class="tag pend">تجريبي</span>':''}</div>
@@ -670,21 +727,51 @@ function renderCand(){
      <label style="margin-top:16px">التعهدات <span class="req">*</span></label>
      <label class="chk"><input type="checkbox" id="cP1">أتعهد بعدم الترشح لمجلس العائلة في الدورة التي تشرف عليها لجنة الانتخابات.</label>
      <label class="chk"><input type="checkbox" id="cP2">أتعهد بالحياد التام والمحافظة على السرية.</label>
-     <button class="done" id="caBtn" onclick="candApply()">إرسال طلب الترشح</button>
+     <button class="done" id="caBtn" onclick="candNext()">متابعة</button>
+     <div class="hint" style="margin-top:14px">سيصلك رمز تحقق في رسالة SMS على رقم جوالك المسجّل ‎<b dir="ltr">${esc(V.me.phone)}</b> لتأكيد الطلب.</div>
      <div class="err" id="caErr"></div>
-     <button class="link" onclick="candMode='';renderCand()">إلغاء</button></div>`;return}
+     <button class="link" onclick="candMode='';CF=null;renderCand()">إلغاء</button></div>`;
+    if(CF){$("cQual").value=CF.qual;$("cJob").value=CF.job;$("cExp").value=CF.exp;$("cBio").value=CF.bio;$("cP1").checked=CF.p1;$("cP2").checked=CF.p2}
+    return}
+  if(candMode=="otp"&&!fails.length&&CF){
+    b.innerHTML=`<div class="card cand"><div class="card-title">تأكيد طلب الترشح${c.test?' <span class="tag pend">تجريبي</span>':''}</div>
+     <div class="hint">أرسلنا رمز تحقق من 6 أرقام في رسالة SMS إلى الرقم <b dir="ltr">${esc(otpTo)}</b>. الرمز صالح لمدة 10 دقائق.</div>
+     <label>رمز التحقق <span class="req">*</span></label><input id="cOtp" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" placeholder="------" style="text-align:center;letter-spacing:8px;font-size:1.3rem" onkeydown="if(event.key=='Enter')candApply()">
+     <button class="done" id="caBtn" onclick="candApply()">تأكيد وإرسال الطلب</button>
+     <div class="err" id="caErr"></div>
+     <button class="link" id="coBtn" onclick="candOtp(this)">إعادة إرسال الرمز</button>
+     <button class="link" onclick="candMode='form';renderCand()">رجوع إلى النموذج</button></div>`;otpTick();return}
   b.innerHTML=`<div class="card cand">${head}${per}
    ${a?'<div class="hint">سبق أن سحبت طلبك، ويمكنك التقدّم مرة أخرى قبل موعد الإغلاق.</div>':""}
    <button onclick="candStart()">التقدّم بطلب الترشح</button></div>`;
 }
 function candStart(){candMode=V.cand.checks.some(x=>!x.ok)?"check":"form";renderCand();$("candBox").scrollIntoView({behavior:"smooth"})}
 function candFix(){candMode="";renderCand();if(V.me.editable){openEdit(V.me.id);$("ebox"+V.me.id).scrollIntoView({behavior:"smooth",block:"center"})}}
-function candApply(){
+// الخطوة 1: التحقق من النموذج ثم إرسال الرمز
+function candNext(){
   const d={qual:$("cQual").value,job:$("cJob").value.trim(),exp:$("cExp").value.trim(),bio:$("cBio").value.trim(),p1:$("cP1").checked,p2:$("cP2").checked},e=$("caErr");
+  CF=d;
   if(!d.qual){e.textContent="يُرجى اختيار المؤهل العلمي.";return}
   if(d.job.length<2){e.textContent="يُرجى كتابة المهنة الحالية.";return}
   if(!d.p1||!d.p2){e.textContent="يُرجى الموافقة على التعهدين.";return}
-  call("candApply",[token,d],$("caBtn"),e,r=>{candMode="";V=r.view;render();$("candBox").scrollIntoView({behavior:"smooth"})});
+  // رمز أُرسل قبل أقل من دقيقة ولم يُستعمل: العودة إلى خانة الرمز مباشرة
+  if(otpTo&&otpT>Date.now()){candMode="otp";renderCand();return}
+  candOtp($("caBtn"));
+}
+function candOtp(btn){
+  call("otpSend",[token,"cand"],btn,$("caErr"),r=>{otpTo=r.to;otpT=Date.now()+r.wait*1000;candMode="otp";renderCand();$("candBox").scrollIntoView({behavior:"smooth"});$("cOtp").focus({preventScroll:true})});
+}
+function otpTick(){clearInterval(otpTimer);
+  const f=()=>{const b=$("coBtn");if(!b){clearInterval(otpTimer);return}
+    if(b.querySelector(".spin"))return;
+    const s=Math.ceil((otpT-Date.now())/1000);b.disabled=s>0;b.textContent=s>0?`إعادة إرسال الرمز بعد ${s} ثانية`:"إعادة إرسال الرمز";if(s<=0)clearInterval(otpTimer)};
+  f();otpTimer=setInterval(f,1000)}
+// الخطوة 2: إرسال الطلب مع الرمز
+function candApply(){
+  const e=$("caErr"),code=$("cOtp").value.trim();
+  if($("caBtn").disabled)return;
+  if(!/^[0-9٠-٩]{6}$/.test(code)){e.textContent="يُرجى إدخال رمز التحقق المكوّن من 6 أرقام.";return}
+  call("candApply",[token,CF,code],$("caBtn"),e,r=>{candMode="";CF=null;otpTo="";V=r.view;render();$("candBox").scrollIntoView({behavior:"smooth"})});
 }
 function candWithdraw(){
   const b=$("cwBtn");
@@ -695,7 +782,7 @@ function candWithdraw(){
 // ===== المترشحون (لوحة اللجنة) =====
 let CANDS=null;
 function renderCands(r){
-  CANDS=r;const s=r.set,L=r.list,cd=r.canDecide,cnt=x=>L.filter(a=>a.status==x).length,ok=cnt("مقبول");
+  CANDS=r;const s=r.set,L=r.list,cd=r.canDecide,cs=r.canSet,cnt=x=>L.filter(a=>a.status==x).length,ok=cnt("مقبول");
   $("cCand").textContent=cnt("قيد المراجعة");
   const one=a=>`<div class="card"><div class="phead"><div class="av">${esc((a.n||"؟").trim()[0])}</div>
     <div><div>${ctag(a.status)}</div><div class="name">${esc(a.n)}</div></div></div>
@@ -706,7 +793,7 @@ function renderCands(r){
     ${!cd?"":a.status=="قيد المراجعة"?`<div class="btns"><button onclick="candDecide(this,'${esc(a.id)}','مقبول')">قبول</button><button class="sec2" onclick="candDecide(this,'${esc(a.id)}','مرفوض')">رفض</button></div>`
      :a.status!="مسحوب"?`<button class="edit-btn" onclick="candDecide(this,'${esc(a.id)}','قيد المراجعة')">إرجاع للمراجعة</button>`:""}
     <div class="err" id="cd${esc(a.id)}"></div></div>`;
-  $("candsBox").innerHTML=(cd?`<div class="card"><div class="card-title">إعدادات الترشح لعضوية لجنة الانتخابات</div>
+  $("candsBox").innerHTML=(cs?`<div class="card"><div class="card-title">إعدادات الترشح لعضوية لجنة الانتخابات</div>
     <div class="hint">باب الترشح حالياً: <b>${r.open?"مفتوح":"مغلق"}</b>${s.test?' <span class="tag pend">وضع تجريبي</span>':''}. يظهر زر الترشح للأفراد عند التفعيل وبين التاريخين فقط.</div>
     <label class="sw"><span>تفعيل باب الترشح</span><input type="checkbox" id="csOn"${s.on?" checked":""}></label>
     <div class="row2"><div><label>تاريخ فتح الترشح</label><input type="date" id="csStart" value="${esc(s.start)}"></div><div><label>تاريخ إغلاق الترشح</label><input type="date" id="csEnd" value="${esc(s.end)}"></div></div>
@@ -717,7 +804,7 @@ function renderCands(r){
     <button class="edit-btn" id="csBtn" onclick="candSettings()">حفظ الإعدادات</button><div class="err" id="csErr"></div>
     ${s.test?`<button class="sec2" id="crBtn" onclick="candReset()">مسح كل طلبات الترشح وإيقاف الباب</button><div class="err" id="crErr"></div>`:""}</div>`:`<div class="card"><div class="card-title">إعدادات الترشح لعضوية لجنة الانتخابات</div>
     <div class="hint">باب الترشح حالياً: <b>${r.open?"مفتوح":"مغلق"}</b>${s.test?' <span class="tag pend">وضع تجريبي</span>':''}${s.start&&s.end?` — من ${dmy(s.start)} حتى ${dmy(s.end)}`:""}. الحد الأدنى للعمر ${s.minAge} سنة، وعدد أعضاء اللجنة ${s.seats}.</div>
-    <div class="note">يمكنكم الاطلاع على الطلبات والاتفاق على الأسماء، ويتم الاعتماد والإعدادات من حساب مخوّل فقط.</div></div>`)+`
+    ${cd?"":'<div class="note">يمكنكم الاطلاع على الطلبات والاتفاق على الأسماء، ويتم الاعتماد من حساب مخوّل فقط.</div>'}</div>`)+`
    <div class="stats"><div class="stat"><b>${L.filter(a=>a.status!="مسحوب").length}</b><small>إجمالي الطلبات</small></div><div class="stat"><b>${cnt("قيد المراجعة")}</b><small>قيد المراجعة</small></div><div class="stat"><b>${ok} / ${s.seats}</b><small>مقبول</small></div></div>
    <div class="toolbar"><span class="hint">لا يُقبل أكثر من ${s.seats} أعضاء.</span>
     <button class="dl" onclick="dlCands()">تنزيل Excel</button></div>
@@ -735,6 +822,59 @@ function candReset(){const b=$("crBtn");
 function dlCands(){dl("mortaja-candidates",["الاسم","رقم الهوية","العمر","رقم الجوال","مكان الإقامة","الحالة الاجتماعية","المؤهل العلمي","المهنة الحالية","الخبرة السابقة","النبذة","وقت التقديم","الحالة","القرار بواسطة","وقت القرار"],
   CANDS.list.map(a=>[a.n,tx(a.id),a.age,tx(a.phone),a.res,a.st,a.qual,a.job,a.exp,a.bio,a.at,a.status,a.by,a.decAt]))}
 
+// ===== اللجان (الحساب الرئيسي) =====
+let COMS=null;
+function renderComs(r){
+  COMS=r;const lv=["بدون","مشاهدة","قرار"];
+  // عضو واحد ممكن يكون في أكثر من لجنة
+  const comChk=on=>`<div class="comchk">${r.coms.map(c=>`<label class="chk"><input type="checkbox" value="${esc(c.n)}"${on.includes(c.n)?" checked":""}>${esc(c.n)}</label>`).join("")}</div>`;
+  const mem=(m)=>`<div class="logi"><div class="who">${esc(m.name)}</div>
+    <div class="hint" dir="auto">${esc(m.user)}${m.id?" — "+esc(m.id):""}</div>
+    <div>${m.sup?'<span class="tag">الحساب الرئيسي</span>':""}${m.off?'<span class="tag no">موقوف</span>':m.ready?'<span class="tag done">أنشأ كلمة المرور</span>':'<span class="tag pend">لم ينشئ كلمة المرور بعد</span>'}${!m.sup&&!m.hasId?'<span class="tag no">بدون رقم هوية</span>':""}</div>
+    ${m.sup?"":`<div class="btns"><button class="edit-btn" data-u="${esc(m.user)}" data-a="reset" onclick="memAct(this)">تصفير كلمة المرور</button>
+      <button class="edit-btn" data-u="${esc(m.user)}" data-a="${m.off?"on":"off"}" onclick="memAct(this)">${m.off?"تفعيل الحساب":"إيقاف الحساب"}</button></div>
+     <label>اللجان</label>${comChk(m.coms)}
+     <button class="edit-btn" data-u="${esc(m.user)}" data-a="coms" onclick="memAct(this)">حفظ اللجان</button>`}
+    <div class="err"></div></div>`;
+  $("comsBox").innerHTML=`<div class="sec">اللجان والصلاحيات</div>
+   ${r.coms.map((c,i)=>`<div class="card"><div class="card-title">${esc(c.n)}</div>
+     <div class="row2" style="flex-wrap:wrap">${r.tabs.map(t=>`<div style="flex:1 1 40%"><label>${esc(t.n)}</label><select id="cp${i}_${t.k}">${lv.slice(0,t.max+1).map((x,v)=>`<option value="${v}"${v==c.perms[t.k]?" selected":""}>${x}</option>`).join("")}</select></div>`).join("")}</div>
+     <button class="edit-btn" onclick="comSave(this,${i})">حفظ الصلاحيات</button><div class="err" id="cpe${i}"></div></div>`).join("")}
+   <div class="card"><div class="card-title">إضافة لجنة</div><label>اسم اللجنة</label><input id="cnName" maxlength="50">
+     <button class="edit-btn" id="cnBtn" onclick="call('adminComAdd',[adminToken,$('cnName').value],this,$('cnErr'),renderComs)">إضافة اللجنة</button><div class="err" id="cnErr"></div></div>
+   <div class="sec">الأعضاء</div>
+   ${r.members.map(mem).join("")}
+   <div class="card"><div class="card-title">إضافة عضو</div>
+     <div class="hint">أول دخول للعضو يكون باسم المستخدم ورقم هويته، ثم ينشئ كلمة مروره بنفسه.</div>
+     <label>اسم المستخدم <span class="hint">(بالإنجليزية)</span></label><input id="maUser" dir="ltr" maxlength="30" autocomplete="off">
+     <label>رقم الهوية</label><input id="maId" inputmode="numeric" maxlength="9" autocomplete="off">
+     <label>الاسم <span class="hint">(إذا تُرك فارغاً يؤخذ من بيانات العائلة)</span></label><input id="maName" maxlength="80">
+     <label>اللجان <span class="hint">(لجنة واحدة أو أكثر)</span></label><div id="maComs">${comChk([])}</div>
+     <button id="maBtn" onclick="memAdd(this)">إضافة العضو</button><div class="err" id="maErr"></div></div>`;
+}
+function comSave(btn,i){const c=COMS.coms[i],p={};COMS.tabs.forEach(t=>p[t.k]=+$("cp"+i+"_"+t.k).value);
+  call("adminComPerms",[adminToken,c.n,p],btn,$("cpe"+i),r=>{COMS=r;btn.textContent="تم الحفظ ✓"})}
+const comsOn=box=>[...box.querySelectorAll('.comchk input:checked')].map(x=>x.value);
+function memAdd(btn){call("adminMemberAdd",[adminToken,{user:$("maUser").value.trim(),id:$("maId").value.trim(),name:$("maName").value.trim(),coms:comsOn($("maComs"))}],btn,$("maErr"),renderComs)}
+function memAct(el){const a=el.dataset.a,box=el.closest(".logi"),err=box.querySelector(".err");
+  if((a=="reset"||a=="off")&&!el.dataset.sure){el.dataset.sure=1;el.textContent="اضغط مرة أخرى للتأكيد";return}
+  call("adminMemberAct",[adminToken,el.dataset.u,a,a=="coms"?comsOn(box):null],el,err,renderComs)}
+
+// ===== الإعدادات (الحساب الرئيسي) =====
+function renderSys(r){
+  $("sysBox").innerHTML=`<div class="card" style="margin-top:14px"><div class="card-title">تحديث البيانات</div>
+    <div>الحالة: ${r.frozen?'<span class="tag no">متوقف</span>':'<span class="tag done">يعمل</span>'}</div>
+    <div class="hint">عند الإيقاف لا يستطيع الأفراد تعديل بياناتهم أو إضافة أفراد، ويبقى الدخول والاطلاع. ويمكنك أنت تعديل رقم جوال أي فرد من صفحة «بحث».</div>
+    <button class="${r.frozen?"done":"sec2"}" id="fzBtn" onclick="freeze(this,${!r.frozen})">${r.frozen?"تشغيل تحديث البيانات":"إيقاف تحديث البيانات"}</button><div class="err" id="fzErr"></div></div>
+   <div class="card"><div class="card-title">رسائل رمز التحقق (SMS)</div>
+    <div>بيانات حساب MTC: ${r.sms?'<span class="tag done">مضبوطة</span>':'<span class="tag no">غير مضبوطة</span>'}</div>
+    ${r.smsLast?`<div class="hint">آخر خطأ في الإرسال: ${esc(r.smsLast)}</div>`:""}
+    ${r.balance?`<div class="note">${esc(r.balance)}</div>`:""}
+    <button class="edit-btn" onclick="call('adminSmsCheck',[adminToken],this,$('smErr'),renderSys)">فحص الحساب والرصيد</button><div class="err" id="smErr"></div></div>`;
+}
+function freeze(b,on){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط مرة أخرى للتأكيد";return}
+  call("adminFreeze",[adminToken,on],b,$("fzErr"),renderSys)}
+
 // استرجاع الجلسة بعد إعادة تحميل الصفحة
 (function(){
   const ss=getSess(); if(!ss)return;
@@ -742,7 +882,8 @@ function dlCands(){dl("mortaja-candidates",["الاسم","رقم الهوية","
   if(ss.t=="u"){
     call("getView",[ss.token],null,null,v=>{token=ss.token;V=v;loader(false);show("view");render()},()=>{clearSess();loader(false)});
   }else if(ss.t=="a"){
-    call("adminList",[ss.token],null,null,list=>{adminToken=ss.token;loader(false);$("adminTitle").textContent=ss.name||"";show("admin");tab(ss.tab||"adds",list);if((ss.tab||"adds")!="adds")renderAdmin(list)},()=>{clearSess();loader(false)});
+    call("adminMe",[ss.token],null,null,me=>{adminToken=ss.token;loader(false);setMe(me);show("admin");tab(ss.tab||"adds");
+      if(ss.tab!="adds"&&canSee("adds"))call("adminList",[ss.token],null,null,renderAdmin)},()=>{clearSess();loader(false)});
   }
 })();
 $("aPh").addEventListener("input",phoneFilter);
