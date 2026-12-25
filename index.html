@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f2f5f9;--card:#fff;--ink:#14243f;--muted:#5d6b80;--line:#e1e8f1;--navy:#0b2a55;--acc:#124789;--acc-h:#0b2a55;--acc2:#e6eef8;--sky:#0096d5;--sky2:#e3f4fb;--warn:#b3261e;--warn2:#fdecea;--pend:#8a5a00;--pend2:#fbf1dc;--shadow:0 8px 28px rgba(11,42,85,.09)}
+:root{color-scheme:light dark;--bg:#f2f5f9;--card:#fff;--ink:#14243f;--muted:#5d6b80;--line:#e1e8f1;--navy:#0b2a55;--acc:#124789;--acc-h:#0b2a55;--acc2:#e6eef8;--sky:#0096d5;--sky2:#e3f4fb;--warn:#b3261e;--warn2:#fdecea;--pend:#8a5a00;--pend2:#fbf1dc;--shadow:0 8px 28px rgba(11,42,85,.09)}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1322;--card:#132036;--ink:#e6edf6;--muted:#9aabc2;--line:#22344f;--acc:#5aa2ec;--acc-h:#78b4f0;--acc2:#1a2f4d;--sky:#3fb6ec;--sky2:#123349;--warn:#ff8a80;--warn2:#3a1b1a;--pend:#f0c46a;--pend2:#3a2f17;--shadow:0 8px 28px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.65;font-size:16px}
@@ -111,7 +111,7 @@ textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,
 .contact .ci{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sky2);color:var(--sky);font-size:1.1rem}
 @media (max-width:420px){.contact{flex-wrap:wrap}.contact button{width:100%}}
 .note-txt{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;font-size:.92rem}
-.tag.done{background:#e3f4e9;color:#1a7f4b}
+.tag.done{background:var(--sky2);color:var(--sky)}
 .req{color:var(--warn);font-weight:800}
 .place{display:grid;gap:6px}
 .gaza{background:var(--bg);border-radius:12px;padding:2px 10px 10px;margin-top:10px}
@@ -119,14 +119,32 @@ textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,
 .modal{position:fixed;inset:0;background:rgba(11,19,34,.55);display:grid;place-items:center;z-index:60;padding:16px}
 .mbox{background:var(--card);border-radius:18px;padding:18px;max-width:440px;width:100%;max-height:85vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);margin:0;color:var(--ink);font-size:.95rem;cursor:pointer}
-.chk input{width:20px;height:20px;flex:none;margin-top:3px}
+.chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;margin:2px 0 0;padding:0;border:1.5px solid var(--muted);border-radius:7px;background:var(--bg);cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.chk input::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .12s}
+.chk input:checked{background:linear-gradient(150deg,#0096d5,#124789);border-color:var(--sky)}
+.chk input:checked::after{transform:rotate(45deg) scale(1)}
+.comchk{display:grid;gap:8px}
+.comchk .chk{align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.comchk .chk input{margin:0;background-color:var(--card)}
+.comchk .chk:has(input:checked){border-color:var(--sky);background:var(--sky2);font-weight:700}
+.vrow{border:1px solid var(--line);border-radius:12px;padding:4px 10px 8px;margin-bottom:8px;background:var(--bg)}
+.vrow .chk{border:0;align-items:center;padding:8px 0}.vrow .chk input{margin:0;background-color:var(--card)}
+.vrow:has(input:checked){border-color:var(--sky);background:var(--sky2)}
+.rc{text-align:center;border:1.5px dashed var(--sky);border-radius:14px;padding:14px;margin-top:12px;background:var(--sky2)}.rc small{display:block;color:var(--muted)}.rc b{display:block;font-size:1.9rem;letter-spacing:3px;color:var(--acc)}
+.vcount{position:sticky;top:0;z-index:2;background:var(--card);color:var(--acc);font-weight:800;text-align:center;padding:10px;margin:6px 0 8px;border-bottom:1px solid var(--line)}
+.vcount.full{color:var(--sky)}
+summary{cursor:pointer;color:var(--acc);font-weight:700;font-size:.88rem;padding:4px 0}
+input:disabled{opacity:.55;cursor:not-allowed}
 .warnTxt{color:var(--warn)}
 .cand{border:1px solid var(--sky);border-top:4px solid var(--sky)}
 .ck{list-style:none;padding:0;margin:10px 0 0}
 .ck li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;margin-bottom:6px;background:var(--bg);font-size:.92rem}
-.ck .y{color:#1a7f4b;font-weight:800;flex:none}.ck .n{color:var(--warn);font-weight:800;flex:none}
+.ck .y{color:var(--sky);font-weight:800;flex:none}.ck .n{color:var(--warn);font-weight:800;flex:none}
 .sw{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700;cursor:pointer}
-.sw input{width:22px;height:22px}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:26px;padding:3px;border:0;border-radius:20px;background:var(--muted);cursor:pointer;display:flex;transition:background .15s}
+.sw input::after{content:"";width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:linear-gradient(150deg,#0096d5,#124789)}
+.sw input:checked::after{transform:translateX(-20px)}
 .row2{display:flex;gap:8px}.row2>div{flex:1}
 .pw{position:relative}.pw input{padding-left:76px}
 button.eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:auto;margin:0;padding:6px 10px;font-size:.85rem;background:var(--acc2);color:var(--acc);box-shadow:none;border-radius:9px}
@@ -184,6 +202,7 @@ footer b{color:var(--acc);font-weight:700}
 
   <div id="view" class="hidden">
     <div id="frozenBox" class="note hidden" style="margin:0 0 14px"><b>تحديث البيانات متوقف مؤقتاً</b> خلال فترة الانتخابات. يمكنكم الاطلاع على بياناتكم فقط.</div>
+    <div id="councilBox"></div>
     <div id="candBox"></div>
     <div id="meCard"></div>
     <div class="sec">أفراد الأسرة المرتبطون بكم</div>
@@ -250,7 +269,8 @@ footer b{color:var(--acc);font-weight:700}
         <button class="tab" data-t="search" onclick="tab('search')">بحث</button>
         <button class="tab" data-t="stats" onclick="tab('stats')">الإحصائيات</button>
         <button class="tab" data-t="notes" onclick="tab('notes')">الملاحظات <span class="badge" id="cNotes">0</span></button>
-        <button class="tab" data-t="cands" onclick="tab('cands')">المترشحون <span class="badge" id="cCand">0</span></button>
+        <button class="tab" data-t="cands" onclick="tab('cands')">مترشحو لجنة الانتخابات <span class="badge" id="cCand">0</span></button>
+        <button class="tab" data-t="council" onclick="tab('council')">انتخابات المجلس <span class="badge" id="cCouncil">0</span></button>
         <button class="tab" data-t="coms" onclick="tab('coms')">اللجان</button>
         <button class="tab" data-t="sys" onclick="tab('sys')">الإعدادات</button>
       </div>
@@ -290,6 +310,10 @@ footer b{color:var(--acc);font-weight:700}
 
     <div class="panel hidden" id="p-cands">
       <div id="candsBox"></div>
+    </div>
+
+    <div class="panel hidden" id="p-council">
+      <div id="councilAdm"></div>
     </div>
 
     <div class="panel hidden" id="p-coms">
@@ -356,10 +380,11 @@ function login(){
   if(!/^\d{4}$/.test(yr)){$("err").textContent="يُرجى إدخال سنة الميلاد بأربعة أرقام.";return}
   call("login",[id,yr],$("loginBtn"),$("err"),r=>{token=r.token;V=r.view;saveSess({t:"u",token});show("view");render()});
 }
-function logout(){clearSess();candMode="";CF=null;otpTo="";token=null;V=null;$("id").value="";$("yr").value="";$("doneErr").textContent="";$("bye").classList.add("hidden");show("login")}
+function logout(){clearSess();nReset();rcClear();BL=null;candMode="";CF=null;otpTo="";token=null;V=null;$("id").value="";$("yr").value="";$("doneErr").textContent="";$("bye").classList.add("hidden");show("login")}
 let finTry=0;
 function finish(){const open=[...document.querySelectorAll("#view .editbox")].filter(b=>!b.classList.contains("hidden"));
   if(open.length&&!finTry){finTry=1;$("doneErr").textContent="توجد بيانات مفتوحة للتعديل لم تُحفظ بعد. يُرجى الضغط على «حفظ التعديلات» أولاً، أو اضغط الزر مرة أخرى للخروج دون حفظ.";open[0].scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(V&&V.council&&V.council.vote&&V.council.vote.voted&&rcGet(V.council.vote.round)&&!finTry){finTry=1;$("doneErr").textContent="لم تحفظ رقم إيصال التصويت بعد، ولن يظهر بعد الخروج. احفظه أولاً، أو اضغط الزر مرة أخرى للخروج.";$("councilBox").scrollIntoView({behavior:"smooth"});return}
   finTry=0;logout();$("bye").classList.remove("hidden")}
 
 const stOpts=v=>V.statuses.map(x=>`<option${x==v?" selected":""}>${esc(x)}</option>`).join("");
@@ -439,7 +464,7 @@ function card(q,isMe){
 function openEdit(id){finTry=0;$("doneErr").textContent="";$("eb"+id).classList.add("hidden");$("ebox"+id).classList.remove("hidden")}
 function render(){
   if(!PL){loadPlaces(()=>render());}
-  renderCand();
+  renderCouncil();renderCand();
   $("frozenBox").classList.toggle("hidden",!V.frozen);
   $("doneBtn").textContent=V.frozen?"تسجيل الخروج":"انتهاء التعديلات وتسجيل الخروج";
   $("meCard").innerHTML=card(V.me,true);
@@ -546,7 +571,7 @@ function setPass(){
   call("adminSetPass",[spToken,p],$("spBtn"),e,r=>{spToken=null;eyesOff();$("sp1").value=$("sp2").value="";enterAdmin(r)});
 }
 // صفحات اللوحة المتاحة لصاحب الحساب (الخادم يفحص الصلاحية في كل طلب أيضاً)
-const TAB_KEYS=["adds","log","search","stats","notes","cands"], SUP_TABS=["coms","sys"];
+const TAB_KEYS=["adds","log","search","stats","notes","cands","council"], SUP_TABS=["coms","sys"];
 const canSee=t=>!!ME&&(SUP_TABS.includes(t)?ME.sup:ME.perms[t]>0), canDo=t=>!!ME&&ME.perms[t]>1;
 function setMe(me){ME=me;
   $("adminTitle").textContent=me.name;$("adminCom").textContent=me.sup?"لوحة الإدارة":"لوحة "+(me.coms.join(" و")||"اللجان");
@@ -567,6 +592,7 @@ function tab(t,pre){
   if(t=="sys"){$("sysBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminSys",[adminToken],null,null,renderSys);}
   if(t=="search")setTimeout(()=>$("q").focus(),50);
   if(t=="cands"){$("candsBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminCands",[adminToken],null,null,renderCands);}
+  if(t=="council"){$("councilAdm").innerHTML='<div class="empty" style="margin-top:14px">جاري التحميل…</div>';call("adminCouncil",[adminToken],null,null,renderNC);}
   if(t=="notes"){$("notesList").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminNotes",[adminToken],null,null,renderNotes);}
 }
 function renderLog(list){
@@ -829,19 +855,235 @@ function candReset(){const b=$("crBtn");
 function dlCands(){dl("mortaja-candidates",["الاسم","رقم الهوية","العمر","رقم الجوال","مكان الإقامة","الحالة الاجتماعية","المؤهل العلمي","المهنة الحالية","الخبرة السابقة","النبذة","وقت التقديم","الحالة","القرار بواسطة","وقت القرار"],
   CANDS.list.map(a=>[a.n,tx(a.id),a.age,tx(a.phone),a.res,a.st,a.qual,a.job,a.exp,a.bio,a.at,a.status,a.by,a.decAt]))}
 
+// ===== انتخابات مجلس العائلة (الفرد) =====
+// nMode: "" | check | form | otp (الترشح) | list | vcheck | votp (التصويت)
+let nMode="",NF=null,NP=[],nOtp={use:"",to:"",t:0},nTimer=null;
+const testTag=c=>c.test?' <span class="tag pend">تجريبي</span>':"";
+const nTitle=(t,c)=>`<div class="card-title">${t}${testTag(c)}</div>`;
+const checksHTML=l=>`<ul class="ck">${l.map(x=>`<li><span>${esc(x.k)}</span>${x.ok?'<span class="y">✓</span>':`<span class="n">✗ ${esc(x.miss||"غير متحقق")}</span>`}</li>`).join("")}</ul>`;
+function nGo(m){nMode=m;renderCouncil();$("councilBox").scrollIntoView({behavior:"smooth"})}
+function otpHTML(btn,back,fn){
+  return `<div class="hint" style="margin-top:10px">أرسلنا رمز تحقق من 6 أرقام في رسالة SMS إلى الرقم <b dir="ltr">${esc(nOtp.to)}</b>. الرمز صالح لمدة 10 دقائق.</div>
+   <label>رمز التحقق <span class="req">*</span></label><input id="nCode" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" placeholder="------" style="text-align:center;letter-spacing:8px;font-size:1.3rem" onkeydown="if(event.key=='Enter')${fn}()">
+   <button class="done" id="nGoBtn" onclick="${fn}()">${btn}</button><div class="err" id="nErr2"></div>
+   <button class="link" id="nRe" onclick="nSend('${nOtp.use}','${nMode}',this)">إعادة إرسال الرمز</button>
+   <button class="link" onclick="nGo('${back}')">رجوع</button>`}
+function nTick(){clearInterval(nTimer);
+  const f=()=>{const b=$("nRe");if(!b){clearInterval(nTimer);return}if(b.querySelector(".spin"))return;
+    const s=Math.ceil((nOtp.t-Date.now())/1000);b.disabled=s>0;b.textContent=s>0?`إعادة إرسال الرمز بعد ${s} ثانية`:"إعادة إرسال الرمز";if(s<=0)clearInterval(nTimer)};
+  f();nTimer=setInterval(f,1000)}
+function nSend(use,mode,btn){
+  // رمز أُرسل قبل أقل من دقيقة لنفس الغرض ولم يُستعمل: العودة إلى خانة الرمز مباشرة
+  if(nOtp.use==use&&nOtp.to&&nOtp.t>Date.now()){nGo(mode);return}
+  call("otpSend",[token,use],btn,$("nErr2"),r=>{nOtp={use,to:r.to,t:Date.now()+r.wait*1000};nGo(mode);$("nCode").focus({preventScroll:true})})}
+const nCodeOk=()=>{const v=$("nCode").value.trim();if(/^[0-9٠-٩]{6}$/.test(v))return v;$("nErr2").textContent="يُرجى إدخال رمز التحقق المكوّن من 6 أرقام.";return""};
+function nReset(){nMode="";NF=null;NP=[];nOtp={use:"",to:"",t:0}}
+
+function renderCouncil(){
+  const c=V.council,b=$("councilBox");
+  if(!c){b.innerHTML="";return}
+  b.innerHTML=(c.results?resCard(c):"")+(c.vote?voteCard(c):"")+(c.cand?ncandCard(c):"");
+  if(nMode=="form"&&NF)nFill();
+  if($("nQualSel"))nOnly();
+  if($("nRe"))nTick();
+  if($("vCnt"))vCount();
+}
+function ncandCard(c){
+  const d=c.cand,a=d.app,box=h=>`<div class="card cand">${h}</div>`,T="الترشح لعضوية مجلس العائلة";
+  const per=d.open?`<div class="hint">باب الترشح مفتوح من <b>${dmy(d.start)}</b> حتى <b>${dmy(d.end)}</b>.</div>`:'<div class="hint">باب الترشح مغلق.</div>';
+  if(a&&(a.status!="مسحوب"||!d.open))return box(nTitle(T,c)+`<div class="grid" style="margin-top:8px"><div class="f"><small>حالة الطلب</small><b>${ctag(a.status)}</b></div>${fld("تاريخ التقديم",dmy(a.at.slice(0,10)))}</div>
+    ${a.why?`<div class="note"><b>سبب الرفض:</b> ${esc(a.why)}</div>`:""}
+    ${d.open?`<div class="hint" style="margin-top:10px">يمكنك سحب طلبك حتى موعد إغلاق باب الترشح في ${dmy(d.end)}.</div><button class="sec2" id="nwBtn" onclick="nWithdraw(this)">سحب طلب الترشح</button>`:""}<div class="err" id="nwErr"></div>`);
+  if(!d.open)return"";
+  const fails=d.checks.some(x=>!x.ok);
+  if(nMode=="check"&&fails)return box(nTitle("لا يمكن التقدّم بطلب الترشح حالياً",c)+`<div class="hint">شروط الترشح:</div>${checksHTML(d.checks)}${fixBtn(d.checks)}<button class="link" onclick="nGo('')">رجوع</button>`);
+  if(nMode=="form"&&!fails)return box(nTitle("نموذج الترشح لعضوية مجلس العائلة",c)+`
+    <div class="f" style="margin-top:6px"><small>المترشح</small><b>${esc(V.me.n)} — ${esc(V.me.id)}</b></div>
+    ${d.fields.map(nField).join("")}
+    <label style="margin-top:16px">التعهدات <span class="req">*</span></label>
+    ${d.pledges.map((p,i)=>`<label class="chk"><input type="checkbox" id="np${i}">${esc(p)}</label>`).join("")}
+    <button class="done" id="nNext" onclick="nCandNext()">متابعة</button>
+    <div class="hint" style="margin-top:14px">سيصلك رمز تحقق في رسالة SMS على رقم جوالك المسجّل ‎<b dir="ltr">${esc(V.me.phone)}</b> لتأكيد الطلب.</div>
+    <div class="err" id="nErr2"></div><button class="link" onclick="NF=null;nGo('')">إلغاء</button>`);
+  if(nMode=="otp"&&!fails&&NF)return box(nTitle("تأكيد طلب الترشح",c)+otpHTML("تأكيد وإرسال الطلب","form","nApply"));
+  return box(nTitle(T,c)+per+(a?'<div class="hint">سبق أن سحبت طلبك، ويمكنك التقدّم مرة أخرى قبل موعد الإغلاق.</div>':"")+`<button onclick="nGo('${fails?"check":"form"}')">التقدّم بطلب الترشح</button>`);
+}
+const fixBtn=ch=>ch.some(x=>!x.ok&&x.miss)?(V.me.editable?'<button onclick="nFix()">إكمال بياناتي الآن</button>':V.frozen?'<div class="note">تحديث البيانات متوقف حالياً. يُرجى التواصل مع اللجنة.</div>':""):"";
+function nFix(){nGo("");openEdit(V.me.id);$("ebox"+V.me.id).scrollIntoView({behavior:"smooth",block:"center"})}
+// حقول النموذج تأتي من الخادم، فأي تعديل عليها يكون في الكود فقط
+function nField(f){
+  const id="nf_"+f.k,l=`${esc(f.n)} ${f.req?'<span class="req">*</span>':'<span class="hint">(اختياري)</span>'}`;
+  if(f.type=="check")return `<label class="chk" id="w_${id}"><input type="checkbox" id="${id}">${esc(f.n)}</label>`;
+  if(f.type=="select")return `<label>${l}</label><select id="${id}" onchange="nOnly()"><option value="">— اختر —</option>${f.opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select><i class="hidden" id="nQualSel"></i>`;
+  const at=`id="${id}" maxlength="${f.max||500}" placeholder="${esc(f.ph||"")}"`;
+  return `<label>${l}</label>`+(f.type=="area"?`<textarea rows="3" ${at}></textarea>`:`<input ${at}>`)}
+function nOnly(){V.council.cand.fields.forEach(f=>{if(f.only)$("w_nf_"+f.k).classList.toggle("hidden",$("nf_"+f.only[0]).value!=f.only[1])})}
+function nRead(){const d=V.council.cand,a={};d.fields.forEach(f=>{const e=$("nf_"+f.k);a[f.k]=f.type=="check"?e.checked:e.value.trim()});return{a,p:d.pledges.map((x,i)=>$("np"+i).checked)}}
+function nFill(){const d=V.council.cand;d.fields.forEach(f=>{const e=$("nf_"+f.k);if(f.type=="check")e.checked=NF.a[f.k];else e.value=NF.a[f.k]});d.pledges.forEach((x,i)=>$("np"+i).checked=NF.p[i])}
+function nCandNext(){
+  NF=nRead();const d=V.council.cand,e=$("nErr2"),bad=d.fields.find(f=>f.req&&!NF.a[f.k]);
+  if(bad){e.textContent=`يُرجى تعبئة خانة «${bad.n}».`;return}
+  const alt=d.fields.find(f=>f.only&&NF.a[f.only[0]]==f.only[1]&&!NF.a[f.k]);
+  if(alt){e.textContent="يُشترط في المترشح الثانوية العامة على الأقل، أو خبرة عملية لا تقل عن عشر سنوات.";return}
+  if(NF.p.some(x=>!x)){e.textContent="يُرجى الموافقة على جميع التعهدات.";return}
+  nSend("council","otp",$("nNext"))}
+function nApply(){if($("nGoBtn").disabled)return;const code=nCodeOk();if(!code)return;
+  call("councilApply",[token,NF,code],$("nGoBtn"),$("nErr2"),r=>{nReset();V=r.view;render();$("councilBox").scrollIntoView({behavior:"smooth"})})}
+function nWithdraw(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط مرة أخرى لتأكيد سحب الطلب";return}
+  call("councilWithdraw",[token],b,$("nwErr"),r=>{V=r.view;render()})}
+
+// رقم الإيصال: يولّده جهاز الناخب قبل الإرسال ويبقى في هذا التبويب فقط، فلا يضيع إذا انقطع الاتصال بعد حفظ الصوت.
+// يُمسح عند الضغط على «حفظت الرقم» أو عند تسجيل الخروج
+const rcKey=n=>"famRc_"+V.me.id+"_"+n;
+let RC={};
+function rcGet(n){try{return sessionStorage.getItem(rcKey(n))||RC[rcKey(n)]||""}catch(e){return RC[rcKey(n)]||""}}
+function rcSet(n,v){RC[rcKey(n)]=v;try{v?sessionStorage.setItem(rcKey(n),v):sessionStorage.removeItem(rcKey(n))}catch(e){}}
+function rcNew(n){let r=rcGet(n);if(!r){const a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=4200000000);r=String(a[0]%100000000).padStart(8,"0");rcSet(n,r)}return r}
+function rcClear(){RC={};try{Object.keys(sessionStorage).filter(k=>k.startsWith("famRc_")).forEach(k=>sessionStorage.removeItem(k))}catch(e){}}
+const rcShow=r=>r.slice(0,4)+"-"+r.slice(4);
+function rcHTML(n){const r=rcGet(n);if(!r)return"";
+  return `<div class="rc"><small>رقم إيصال التصويت</small><b dir="ltr" id="rcNum">${rcShow(r)}</b>
+    <button class="edit-btn" onclick="rcCopy(this,${n})">نسخ الرقم</button></div>
+   <div class="note">احتفظ بهذا الرقم ولا تعطه لأحد. يظهر لك هذه المرة فقط، ولا يمكن لأحد استرجاعه. بعد نشر النتائج تتأكد به أن صوتك احتُسب كما اخترت.</div>
+   <button class="link" onclick="rcSet(${n},'');renderCouncil()">حفظت الرقم</button>`}
+function rcCopy(b,n){const t=rcShow(rcGet(n)),ok=()=>b.textContent="تم النسخ ✓",no=()=>{const s=getSelection(),g=document.createRange();g.selectNodeContents($("rcNum"));s.removeAllRanges();s.addRange(g);try{if(document.execCommand("copy"))return ok()}catch(e){}b.textContent="اكتب الرقم عندك"};
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,no):no()}
+
+// النتائج المنشورة والتأكد من الورقة برقم الإيصال
+let BL=null;
+const resRows=q=>q.rows.map((x,i)=>`<div class="row"><span style="color:var(--ink)">${i+1}. ${esc(x.n)} ${x.s?`<span class="tag ${x.s=="فائز"?"done":x.by?"no":"pend"}">${x.s}</span>`:""}${x.by?`<br><small class="hint">قريب من الدرجة الأولى لـ ${esc(x.by)}</small>`:""}</span><span>${x.v}</span></div>`).join("");
+function resCard(c){
+  return `<div class="card cand">${nTitle("نتائج انتخابات مجلس العائلة",c)}
+   ${c.results.slice().reverse().map(q=>`${c.results.length>1?`<div class="sec" style="margin-top:12px">${q.n>1?`جولة الإعادة (${q.n})`:"الجولة الأولى"}</div>`:""}<div class="hint">المصوّتون: ${q.voters} من ${q.eligible}، وأوراق التصويت: ${q.ballots}.</div>${resRows(q)}`).join("")}
+   <label style="margin-top:16px">تأكّد من صوتك برقم الإيصال</label><input id="rcIn" inputmode="numeric" dir="ltr" maxlength="9" placeholder="0000-0000" style="text-align:center" onkeydown="if(event.key=='Enter')rcFind()">
+   <button class="edit-btn" id="rcBtn" onclick="rcFind()">بحث عن ورقتي</button><div class="err" id="rcErr"></div><div id="rcOut"></div>
+   <button class="link" id="rcAll" onclick="rcList(this)">عرض كل أوراق التصويت</button><div id="rcAllOut"></div></div>`}
+function rcLoad(btn,cb){if(BL){cb();return}call("councilBallots",[token],btn,$("rcErr"),r=>{BL=r;cb()})}
+const digits=t=>t.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+function rcFind(){const v=digits($("rcIn").value),e=$("rcErr"),o=$("rcOut");o.innerHTML="";e.textContent="";
+  if(v.length!=8){e.textContent="رقم الإيصال يتكوّن من 8 أرقام.";return}
+  rcLoad($("rcBtn"),()=>{const h=[];BL.forEach(q=>q.list.forEach(b=>{if(b[0]==v)h.push([q,b])}));
+    if(!h.length){e.textContent="لا توجد ورقة بهذا الرقم. يُرجى التأكد من الرقم، وإن كان صحيحاً تواصل مع لجنة الانتخابات.";return}
+    o.innerHTML=h.map(([q,b])=>`<div class="ok">ورقتك محفوظة ومحسوبة${q.n>1?` في جولة الإعادة (${q.n})`:""}</div><ul class="ck">${b[1].map(i=>`<li><span>${esc(q.names[i])}</span><span class="y">✓</span></li>`).join("")}</ul>`).join("")})}
+function rcList(b){rcLoad(b,()=>{b.classList.add("hidden");$("rcAllOut").innerHTML=BL.map(q=>`${BL.length>1?`<div class="hint"><b>${q.n>1?`جولة الإعادة (${q.n})`:"الجولة الأولى"}</b></div>`:""}<div class="miss" style="max-height:420px">${q.list.map(x=>`<div style="display:block"><b dir="ltr">${x[0]?rcShow(x[0]):"—"}</b><br><small>${x[1].map(i=>esc(q.names[i])).join("، ")}</small></div>`).join("")}</div>`).join("")})}
+
+// التصويت
+function voteCard(c){
+  const v=c.vote,box=h=>`<div class="card cand">${h}</div>`,T=v.round>1?"جولة الإعادة لانتخاب مجلس العائلة":"التصويت لانتخاب مجلس العائلة";
+  if(v.voted)return box(nTitle(T,c)+`<div class="ok">تم تسجيل صوتك بنجاح. شكراً لمشاركتك.</div>${rcHTML(v.round)}<div class="hint" style="margin-top:8px">وقت التصويت: <span dir="ltr">${esc(v.voted)}</span></div>`);
+  if(!v.open)return box(nTitle(T,c)+`<div class="hint">يبدأ التصويت في <b>${dmy(v.start)}</b> ويستمر حتى <b>${dmy(v.end)}</b>.</div>`);
+  const fails=v.checks.some(x=>!x.ok);
+  if(nMode=="vcheck"&&fails)return box(nTitle("لا يمكنك التصويت حالياً",c)+`<div class="hint">شروط التصويت:</div>${checksHTML(v.checks)}${fixBtn(v.checks)}<button class="link" onclick="nGo('')">رجوع</button>`);
+  if(nMode=="list"&&!fails)return box(nTitle(T,c)+`<div class="hint">اختر ${v.max==1?"اسماً واحداً":`من اسم واحد إلى <b>${v.max}</b> أسماء كحد أقصى`}.</div>
+    <div class="vcount" id="vCnt"></div>
+    ${v.list.map((x,i)=>`<div class="vrow"><label class="chk"><input type="checkbox" class="vpick" value="${i}"${NP.includes(i)?" checked":""} onchange="vPick(this)"><b>${esc(x.n)}</b></label>
+      ${x.f.length?`<details><summary>نبذة عن المترشح</summary>${x.f.map(f=>`<div class="hint"><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join("")}</details>`:""}</div>`).join("")}
+    <button class="done" id="nNext" onclick="vNext()">متابعة</button><div class="err" id="nErr2"></div>
+    <button class="link" onclick="nGo('')">رجوع</button>`);
+  if(nMode=="votp"&&!fails&&NP.length)return box(nTitle("تأكيد التصويت",c)+`<div class="hint">الأسماء التي اخترتها (${NP.length}):</div>
+    <ul class="ck">${NP.map(i=>`<li><span>${esc(v.list[i].n)}</span></li>`).join("")}</ul>
+    <div class="note">التصويت سرّي، ولا يمكن تغيير الاختيار بعد التأكيد.</div>`+otpHTML("تأكيد التصويت","list","vSend"));
+  return box(nTitle(T,c)+`<div class="hint">التصويت مفتوح حتى <b>${dmy(v.end)}</b>. التصويت سرّي ولمرة واحدة.</div><button onclick="nGo('${fails?"vcheck":"list"}')">التصويت الآن</button>`);
+}
+function vCount(){$("vCnt").textContent=`اخترت ${NP.length} من ${V.council.vote.max}`}
+function vPick(el){const i=+el.value,m=V.council.vote.max,e=$("nErr2");e.textContent="";
+  if(el.checked&&NP.length>=m){el.checked=false;e.textContent=`الحد الأقصى ${m==1?"اسم واحد":m+" أسماء"}. ألغِ اختيار اسم أولاً.`;$("vCnt").classList.add("full");return}
+  NP=el.checked?[...NP,i].sort((a,b)=>a-b):NP.filter(x=>x!=i);$("vCnt").classList.toggle("full",NP.length>=m);vCount()}
+function vNext(){if(!NP.length){$("nErr2").textContent="يُرجى اختيار مترشح واحد على الأقل.";return}nSend("vote","votp",$("nNext"))}
+function vSend(){if($("nGoBtn").disabled)return;const code=nCodeOk();if(!code)return;
+  const n=V.council.vote.round;
+  call("councilVote",[token,NP,V.council.vote.ver,code,rcNew(n)],$("nGoBtn"),$("nErr2"),r=>{nReset();V=r.view;render();$("councilBox").scrollIntoView({behavior:"smooth"})},m=>{
+    if(/رقم الإيصال مستعمل/.test(m)){rcSet(n,"");$("nErr2").textContent=m;return}
+    // انقطاع الاتصال، أو صوت حُفظ في محاولة سابقة لم يصل ردها: التأكد من الخادم قبل أي محاولة أخرى
+    if(/تعذّر الاتصال|مسبقاً|تغيّرت قائمة/.test(m)){
+      const chg=/تغيّرت/.test(m);
+      call("getView",[token],$("nGoBtn"),null,x=>{const o=x.council&&x.council.vote;V=x;
+        if(o&&o.voted){call("councilReceiptOk",[token,rcGet(n)],null,null,y=>{if(!y)rcSet(n,"");nReset();render()},()=>{nReset();render()});return}
+        if(chg){NP=[];nOtp={use:"",to:"",t:0};render();nGo("");alert2(m);return}
+        $("nErr2").textContent="لم يُحفظ صوتك بسبب انقطاع الاتصال. يُرجى الضغط على التأكيد مرة أخرى."},
+        ()=>{$("nErr2").textContent="انقطع الاتصال ولا نعرف إن كان صوتك قد حُفظ. لا تغلق الصفحة، واضغط على التأكيد مرة أخرى عند عودة الإنترنت."});return}
+    $("nErr2").textContent=m})}
+function alert2(m){const d=document.createElement("div");d.className="note";d.textContent=m;$("councilBox").prepend(d)}
+
+// ===== انتخابات المجلس (لوحة اللجنة) =====
+let NC=null;
+function renderNC(r){
+  NC=r;const s=r.set,L=r.list,cnt=x=>L.filter(a=>a.status==x).length;
+  $("cCouncil").textContent=cnt("قيد المراجعة");
+  const pub=r.fields,yes=v=>v=="نعم"?"نعم ✓":v;
+  const one=(a,i)=>`<div class="card"><div class="phead"><div class="av">${esc((a.n||"؟").trim()[0])}</div><div><div>${ctag(a.status)}</div><div class="name">${esc(a.n)}</div></div></div>
+    <div class="grid">${fld("رقم الهوية",a.id)}${fld("العمر",a.age)}${fld("رقم الجوال",a.phone)}${fld("مكان الإقامة",a.res)}${pub.filter(f=>f.type!="area"&&a.a[f.k]).map(f=>fld(f.n,yes(a.a[f.k]))).join("")}${fld("وقت التقديم",a.at)}</div>
+    ${pub.filter(f=>f.type=="area"&&a.a[f.k]).map(f=>`<div class="note-txt"><b>${esc(f.n)}:</b> ${esc(a.a[f.k])}</div>`).join("")}
+    ${a.by?`<div class="hint" style="margin-top:8px">${a.status=="مقبول"?"قبله":"رفضه"}: <b>${esc(a.by)}</b> — ${esc(a.decAt)}${a.why?`<br>السبب: ${esc(a.why)}`:""}</div>`:""}
+    ${!r.canDecide?"":a.status=="قيد المراجعة"?`<div class="btns"><button onclick="ncDecide(this,${i},'مقبول')">قبول</button><button class="sec2" onclick="$('nwhy${i}').classList.remove('hidden');$('nwt${i}').focus()">رفض</button></div>
+      <div class="hidden" id="nwhy${i}"><label>سبب الرفض <span class="req">*</span> <span class="hint">(يظهر للمترشح)</span></label><input id="nwt${i}" maxlength="300"><button class="sec2" onclick="ncDecide(this,${i},'مرفوض')">تأكيد الرفض</button></div>`
+     :a.status!="مسحوب"?`<button class="edit-btn" onclick="ncDecide(this,${i},'قيد المراجعة')">إرجاع للمراجعة</button>`:""}
+    <div class="err" id="nde${i}"></div></div>`;
+  const per=(a,b)=>a&&b?` — من ${dmy(a)} حتى ${dmy(b)}`:"";
+  const state=`<div class="card" style="margin-top:14px"><div class="card-title">انتخابات مجلس العائلة${r.test?' <span class="tag pend">وضع تجريبي</span>':''}</div>
+    <div class="row"><span>باب الترشح</span><span>${r.candOpen?"مفتوح":"مغلق"}${per(s.start,s.end)}</span></div>
+    <div class="row"><span>${r.round>1?`جولة الإعادة (${r.round})`:"التصويت"}</span><span>${r.over?"انتهى":(r.voteOpen?"مفتوح":"مغلق")+per(s.vStart,s.vEnd)}</span></div>
+    ${r.sup&&s.voteOn&&!r.voteOpen&&!r.over?`<div class="note">${esc(r.voteWhy)}</div>`:""}
+    ${r.sup&&s.voteOn&&!r.frozen&&!r.test?'<div class="note">تحديث البيانات ما زال يعمل. يُفضّل إيقافه من صفحة «الإعدادات» قبل التصويت.</div>':""}</div>`;
+  const p=r.part,pc=(a,b)=>b?Math.round(a*100/b):0;
+  const part=p?`<div class="card"><div class="card-title">المشاركة${r.round>1?" في جولة الإعادة":""}</div>
+    <div class="row"><span>صوّتوا</span><span>${p.voted} من ${p.eligible} (${pc(p.voted,p.eligible)}%)</span></div><div class="bar"><i style="width:${pc(p.voted,p.eligible)}%"></i></div>
+    ${r.over?"":'<div class="hint" style="margin-top:8px">تظهر أعداد الأصوات بعد انتهاء التصويت.</div>'}
+    ${p.who?`<details style="margin-top:8px"><summary>من صوّت (${p.who.length})</summary><div class="miss">${p.who.map(x=>`<div><span>${esc(x.n)}</span><span dir="ltr">${esc(x.at)}</span></div>`).join("")}</div></details>
+     <details><summary>لم يصوّتوا بعد (${p.missing.length})</summary><div class="miss">${p.missing.map(x=>`<div><span>${esc(x.n)}</span><span dir="ltr">${esc(x.phone)}</span></div>`).join("")}</div>
+     <button class="dl" style="margin-top:8px" onclick="dl('mortaja-not-voted',['الاسم','رقم الهوية','رقم الجوال'],NC.part.missing.map(x=>[x.n,tx(x.id),tx(x.phone)]))">تنزيل Excel</button></details>`:""}</div>`:"";
+  const res=r.results.slice().reverse().map(q=>`<div class="card"><div class="toolbar" style="margin:0"><div class="card-title" style="margin:0">${q.n>1?`نتائج جولة الإعادة (${q.n})`:"النتائج"}</div><button class="dl" onclick="dlNres(${q.n})">تنزيل Excel</button></div>
+    <div class="hint" style="margin-top:8px">المصوّتون: <b>${q.voters}</b> من ${q.eligible}، وأوراق التصويت: <b>${q.ballots}</b>${q.voters==q.ballots?" ✓ مطابقة":' <span class="warnTxt">غير مطابقة</span>'}.</div>
+    ${resRows(q)}
+    ${q.tie&&q.byKin?`<div class="note">تعادل بين مترشحين من قرابة الدرجة الأولى، ولا يجتمعون في المجلس (المادة 23). يُحسم بجولة إعادة بينهم.</div>`:q.tie?`<div class="note">تعادل ${q.tie} مترشحين على ${q.left==1?"المقعد الأخير":`آخر ${q.left} مقاعد`}، ويُحسم بجولة إعادة بينهم (المادة 24).</div>`:""}</div>`).join("");
+  const lastR=r.results[r.results.length-1];
+  const lock=r.started?" disabled":"";
+  const ctl=!r.sup?"":`<div class="card"><div class="card-title">إعدادات الانتخابات</div>
+    <label class="sw"><span>تفعيل باب الترشح</span><input type="checkbox" id="neOn"${s.on?" checked":""}${lock}></label>
+    <div class="row2"><div><label>فتح الترشح</label><input type="date" id="neStart" value="${esc(s.start)}"></div><div><label>إغلاق الترشح</label><input type="date" id="neEnd" value="${esc(s.end)}"></div></div>
+    <label class="sw"><span>تفعيل التصويت</span><input type="checkbox" id="neVOn"${s.voteOn?" checked":""}${r.over?" disabled":""}></label>
+    <div class="row2"><div><label>بدء التصويت</label><input type="date" id="neVStart" value="${esc(s.vStart)}"></div><div><label>انتهاء التصويت</label><input type="date" id="neVEnd" value="${esc(s.vEnd)}"></div></div>
+    <div class="row2"><div><label>عمر المترشح</label><input id="neAge" inputmode="numeric" maxlength="2" value="${esc(s.minAge)}"${lock}></div><div><label>عدد المقاعد</label><input id="neSeats" inputmode="numeric" maxlength="2" value="${esc(s.seats)}"${lock}></div><div><label>أسماء الناخب</label><input id="neMax" inputmode="numeric" maxlength="2" value="${esc(s.max)}"${lock}></div></div>
+    <label class="sw"><span>وضع تجريبي</span><input type="checkbox" id="neTest"${s.test?" checked":""}></label>
+    <div class="hint">في الوضع التجريبي تظهر الانتخابات فقط لأصحاب الهويات المسجّلة في صفحة «اللجان»، وعددهم حالياً: <b>${s.testIds}</b>.</div>
+    <button id="neBtn" onclick="ncSave(this)">حفظ الإعدادات</button><div class="err" id="neErr"></div>
+    ${r.started&&!r.over?`<button class="sec2" onclick="ncSure(this,'adminCouncilFinish','اضغط مرة أخرى لإنهاء التصويت نهائياً')">إنهاء التصويت وفرز الأصوات</button>`:""}
+    ${r.over&&lastR&&lastR.tie?`<button class="edit-btn" onclick="ncSure(this,'adminCouncilRunoff','اضغط مرة أخرى لإنشاء جولة الإعادة')">إنشاء جولة إعادة بين المتعادلين</button>`:""}
+    ${r.over&&lastR&&!lastR.tie?`<label class="sw"><span>نشر النتائج وأوراق التصويت للناخبين</span><input type="checkbox"${r.pub?" checked":""} onchange="call('adminCouncilPublish',[adminToken,this.checked],null,$('ncErr'),renderNC,m=>{this.checked=!this.checked;$('ncErr').textContent=m})"></label>`:""}
+    ${s.test?`<button class="sec2" onclick="ncSure(this,'adminCouncilReset','اضغط مرة أخرى لتأكيد مسح كل بيانات التجربة')">مسح كل بيانات التجربة</button>`:""}<div class="err" id="ncErr"></div></div>`;
+  $("councilAdm").innerHTML=state+res+part+ctl+`
+   <div class="toolbar"><div class="sec" style="margin:0;flex:1">طلبات الترشح (${L.filter(a=>a.status!="مسحوب").length})</div>${L.length?'<button class="dl" onclick="dlNC()">تنزيل Excel</button>':""}</div>
+   ${L.length?`<div class="hint" style="margin-bottom:10px">قيد المراجعة: ${cnt("قيد المراجعة")}، مقبول: ${cnt("مقبول")}، مرفوض: ${cnt("مرفوض")}.</div>`:""}
+   ${L.map(one).join("")||'<div class="empty">لا توجد طلبات ترشح بعد.</div>'}`;
+}
+function ncDecide(btn,i,st){const why=st=="مرفوض"?$("nwt"+i).value.trim():"";
+  if(st=="مرفوض"&&why.length<3){$("nde"+i).textContent="يُرجى كتابة سبب الرفض.";return}
+  call("adminCouncilDecide",[adminToken,NC.list[i].id,st,why],btn,$("nde"+i),renderNC)}
+function ncSave(b){call("adminCouncilSettings",[adminToken,{on:$("neOn").checked,start:$("neStart").value,end:$("neEnd").value,voteOn:$("neVOn").checked,vStart:$("neVStart").value,vEnd:$("neVEnd").value,
+  minAge:$("neAge").value.trim(),seats:$("neSeats").value.trim(),max:$("neMax").value.trim(),test:$("neTest").checked}],b,$("neErr"),renderNC)}
+function ncSure(b,fn,t){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t;return}call(fn,[adminToken],b,$("ncErr"),renderNC)}
+function dlNC(){dl("mortaja-council-candidates",["الاسم","رقم الهوية","العمر","رقم الجوال","مكان الإقامة",...NC.fields.map(f=>f.n),"وقت التقديم","الحالة","القرار بواسطة","وقت القرار","سبب الرفض"],
+  NC.list.map(a=>[a.n,tx(a.id),a.age,tx(a.phone),a.res,...NC.fields.map(f=>a.a[f.k]),a.at,a.status,a.by,a.decAt,a.why]))}
+function dlNres(n){dl("mortaja-council-results-"+n,["الترتيب","الاسم","عدد الأصوات","النتيجة"],NC.results.find(q=>q.n==n).rows.map((x,i)=>[i+1,x.n,x.v,x.s]))}
+
 // ===== اللجان (الحساب الرئيسي) =====
 let COMS=null;
 function renderComs(r){
-  COMS=r;const lv=["بدون","مشاهدة","قرار"];
+  COMS=r;const lv=["بدون","مشاهدة","قرار"],hid=["مخفي","مشاهدة","قرار"];
   // عضو واحد ممكن يكون في أكثر من لجنة
   const comChk=on=>`<div class="comchk">${r.coms.map(c=>`<label class="chk"><input type="checkbox" value="${esc(c.n)}"${on.includes(c.n)?" checked":""}>${esc(c.n)}</label>`).join("")}</div>`;
   const mem=(m)=>`<div class="logi"><div class="who">${esc(m.name)}</div>
     <div class="hint" dir="auto">${esc(m.user)}${m.id?" — "+esc(m.id):""}</div>
-    <div>${m.sup?'<span class="tag">الحساب الرئيسي</span>':""}${m.off?'<span class="tag no">موقوف</span>':m.ready?'<span class="tag done">أنشأ كلمة المرور</span>':'<span class="tag pend">لم ينشئ كلمة المرور بعد</span>'}${!m.sup&&!m.hasId?'<span class="tag no">بدون رقم هوية</span>':""}</div>
+    <div>${m.sup?'<span class="tag">الحساب الرئيسي</span>':""}${m.off?'<span class="tag no">موقوف</span>':m.ready?'<span class="tag done">أنشأ كلمة المرور</span>':'<span class="tag pend">لم ينشئ كلمة المرور بعد</span>'}${!m.sup&&!m.hasId?'<span class="tag no">بدون رقم هوية</span>':""}${Object.keys(m.own||{}).length?'<span class="tag">صلاحيات خاصة</span>':""}</div>
     ${m.sup?"":`<div class="btns"><button class="edit-btn" data-u="${esc(m.user)}" data-a="reset" onclick="memAct(this)">تصفير كلمة المرور</button>
       <button class="edit-btn" data-u="${esc(m.user)}" data-a="${m.off?"on":"off"}" onclick="memAct(this)">${m.off?"تفعيل الحساب":"إيقاف الحساب"}</button></div>
      <label>اللجان</label>${comChk(m.coms)}
-     <button class="edit-btn" data-u="${esc(m.user)}" data-a="coms" onclick="memAct(this)">حفظ اللجان</button>`}
+     <button class="edit-btn" data-u="${esc(m.user)}" data-a="coms" onclick="memAct(this)">حفظ اللجان</button>
+     <details style="margin-top:8px"><summary>صلاحيات خاصة لهذا العضو فقط</summary>
+      <div class="hint">تغلب صلاحية لجانه. وما يبقى على «اللجنة» يتغيّر مع صلاحيات اللجنة.</div>
+      <div class="row2 own" style="flex-wrap:wrap">${r.tabs.map(t=>{const o=(m.own||{})[t.k],base=r.coms.filter(c=>m.coms.includes(c.n)).reduce((a,c)=>Math.max(a,c.perms[t.k]),0);
+        return `<div style="flex:1 1 40%"><label>${esc(t.n)}</label><select data-k="${t.k}"><option value="">اللجنة: ${hid[base]}</option>${hid.slice(0,t.max+1).map((x,v)=>`<option value="${v}"${v===o?" selected":""}>${x}</option>`).join("")}</select></div>`}).join("")}</div>
+      <button class="edit-btn" data-u="${esc(m.user)}" data-a="perms" onclick="memAct(this)">حفظ الصلاحيات الخاصة</button></details>`}
     <div class="err"></div></div>`;
   $("comsBox").innerHTML=`<div class="sec">اللجان والصلاحيات</div>
    ${r.coms.map((c,i)=>`<div class="card"><div class="card-title">${esc(c.n)}</div>
@@ -863,9 +1105,10 @@ function comSave(btn,i){const c=COMS.coms[i],p={};COMS.tabs.forEach(t=>p[t.k]=+$
   call("adminComPerms",[adminToken,c.n,p],btn,$("cpe"+i),r=>{COMS=r;btn.textContent="تم الحفظ ✓"})}
 const comsOn=box=>[...box.querySelectorAll('.comchk input:checked')].map(x=>x.value);
 function memAdd(btn){call("adminMemberAdd",[adminToken,{user:$("maUser").value.trim(),id:$("maId").value.trim(),name:$("maName").value.trim(),coms:comsOn($("maComs"))}],btn,$("maErr"),renderComs)}
+const ownOn=box=>{const o={};box.querySelectorAll(".own select").forEach(x=>{if(x.value!=="")o[x.dataset.k]=+x.value});return o};
 function memAct(el){const a=el.dataset.a,box=el.closest(".logi"),err=box.querySelector(".err");
   if((a=="reset"||a=="off")&&!el.dataset.sure){el.dataset.sure=1;el.textContent="اضغط مرة أخرى للتأكيد";return}
-  call("adminMemberAct",[adminToken,el.dataset.u,a,a=="coms"?comsOn(box):null],el,err,renderComs)}
+  call("adminMemberAct",[adminToken,el.dataset.u,a,a=="coms"?comsOn(box):a=="perms"?ownOn(box):null],el,err,renderComs)}
 
 // ===== الإعدادات (الحساب الرئيسي) =====
 function renderSys(r){
