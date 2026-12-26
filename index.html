@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نظام حصر وتأكيد بيانات العائلة</title>
+<title>بوابة عائلة مرتجى</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#0b2a55">
@@ -131,6 +131,13 @@ textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,
 .vrow .chk{border:0;align-items:center;padding:8px 0}.vrow .chk input{margin:0;background-color:var(--card)}
 .vrow:has(input:checked){border-color:var(--sky);background:var(--sky2)}
 .rc{text-align:center;border:1.5px dashed var(--sky);border-radius:14px;padding:14px;margin-top:12px;background:var(--sky2)}.rc small{display:block;color:var(--muted)}.rc b{display:block;font-size:1.9rem;letter-spacing:3px;color:var(--acc)}
+.ebar{background:linear-gradient(150deg,#0096d5,#124789);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:14px;text-align:center;font-weight:700;line-height:1.7}.ebar .link{color:#fff;margin:4px 0 0;text-decoration:underline}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:1.05rem;line-height:1.7}.step i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:linear-gradient(150deg,#0096d5,#124789)}.step b{display:block;color:var(--acc)}
+.ph{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}.phrow{display:flex;align-items:center;gap:12px;margin-top:8px}.phrow .link{width:auto;margin:0}.pc{border-top:1px solid var(--line);padding:12px 0}
+.filebtn{display:block;text-align:center;border:1.5px solid var(--acc);color:var(--acc);border-radius:12px;padding:10px;margin-top:6px;cursor:pointer}.filebtn input{display:none}
+#printBox{display:none}
+@page{size:A4;margin:16mm}
+@media print{body.pr{background:#fff!important}body.pr>*{display:none!important}body.pr>#printBox{display:block!important;color:#000;font-size:12pt;line-height:1.6}#printBox h1{font-size:18pt;text-align:center;margin:0 0 8px;color:#000}#printBox h2{font-size:13pt;margin:14px 0 6px;color:#000;break-after:avoid}#printBox .pt{text-align:center;font-weight:700}#printBox table{width:100%;border-collapse:collapse;margin:6px 0}#printBox td,#printBox th{border:1px solid #555;padding:5px 8px;text-align:right}#printBox .s td:first-child{width:35%;font-weight:700}#printBox tr{break-inside:avoid}#printBox .sg td{height:34px}}
 .vcount{position:sticky;top:0;z-index:2;background:var(--card);color:var(--acc);font-weight:800;text-align:center;padding:10px;margin:6px 0 8px;border-bottom:1px solid var(--line)}
 .vcount.full{color:var(--sky)}
 summary{cursor:pointer;color:var(--acc);font-weight:700;font-size:.88rem;padding:4px 0}
@@ -157,10 +164,12 @@ footer b{color:var(--acc);font-weight:700}
 <body>
 <header class="hero">
   <div class="logo"><img src="logo.jpg" alt="عائلة مرتجى"></div>
-  <h1>نظام حصر وتأكيد بيانات العائلة</h1>
-  <div class="sub">لجنة النسب — مراجعة بيانات أفراد العائلة والتأكد من صحتها</div>
+  <h1>بوابة عائلة مرتجى</h1>
+  <div class="sub">بيانات العائلة، والانتخابات، والتواصل مع اللجان</div>
 </header>
 <div class="wrap">
+
+  <div id="barBox"></div>
 
   <div id="login" class="card main">
     <div id="bye" class="hidden"><div class="ok" style="margin:0 0 14px">شكراً لكم، تم حفظ بياناتكم وتسجيل خروجكم بنجاح. يمكنكم الدخول مرة أخرى في أي وقت لتحديث البيانات.</div></div>
@@ -177,13 +186,13 @@ footer b{color:var(--acc);font-weight:700}
 
   <div id="contactBox" class="card contact">
     <div class="ci">✉</div>
-    <div style="flex:1"><b>هل تواجه مشكلة؟</b><div class="hint">لأي خطأ في البيانات، أو فرد ناقص، أو مشكلة في الدخول.</div></div>
-    <button class="dl" onclick="openNote()">تواصل مع لجنة النسب</button>
+    <div style="flex:1"><b>هل تحتاج إلى مساعدة؟</b><div class="hint">لأي خطأ في البيانات، أو مشكلة في الدخول، أو استفسار عن الانتخابات.</div></div>
+    <button class="dl" onclick="openNote()">تواصل معنا</button>
   </div>
 
   <div id="note" class="card main hidden">
-    <div class="card-title">تواصل مع لجنة النسب</div>
-    <div class="hint">تصل ملاحظتكم إلى جميع أعضاء لجنة النسب، ويتم التواصل معكم عند الحاجة.</div>
+    <div class="card-title">تواصل معنا</div>
+    <div class="hint">تصل ملاحظتكم إلى اللجنة المختصة، ويتم التواصل معكم عند الحاجة.</div>
     <div id="noteForm">
       <label>الاسم الرباعي</label><input id="nName" placeholder="أدخل الاسم الرباعي">
       <label>رقم الهوية</label><input id="nId" inputmode="numeric" maxlength="9" placeholder="أدخل رقم الهوية المكوّن من 9 أرقام">
@@ -196,7 +205,7 @@ footer b{color:var(--acc);font-weight:700}
       <button id="nBtn" onclick="sendNote()">إرسال</button>
       <div class="err" id="nErr"></div>
     </div>
-    <div id="noteOk" class="hidden"><div class="ok">تم إرسال ملاحظتكم إلى لجنة النسب بنجاح. شكراً لكم.</div></div>
+    <div id="noteOk" class="hidden"><div class="ok">تم إرسال ملاحظتكم إلى اللجنة المختصة بنجاح. شكراً لكم.</div></div>
     <button class="link" onclick="show('login')">رجوع</button>
   </div>
 
@@ -204,6 +213,7 @@ footer b{color:var(--acc);font-weight:700}
     <div id="frozenBox" class="note hidden" style="margin:0 0 14px"><b>تحديث البيانات متوقف مؤقتاً</b> خلال فترة الانتخابات. يمكنكم الاطلاع على بياناتكم فقط.</div>
     <div id="councilBox"></div>
     <div id="candBox"></div>
+    <div class="sec">حصر وتأكيد البيانات</div>
     <div id="meCard"></div>
     <div class="sec">أفراد الأسرة المرتبطون بكم</div>
     <div class="hint" id="relHint" style="margin-bottom:10px"></div>
@@ -251,7 +261,7 @@ footer b{color:var(--acc);font-weight:700}
   <div id="setPass" class="card main hidden">
     <div class="card-title">إنشاء كلمة المرور</div>
     <div class="hint">مرحباً، <b id="spName"></b>. هذا أول دخول لك، يُرجى إنشاء كلمة مرور خاصة بك لا يعرفها أحد غيرك.</div>
-    <div class="note">10 خانات أو أكثر، تحتوي على حروف وأرقام، وبدون رقم الهوية أو رقم الجوال أو اسم المستخدم.</div>
+    <div class="note">8 خانات أو أكثر، تحتوي على حروف وأرقام، وبدون رقم الهوية أو رقم الجوال أو اسم المستخدم.</div>
     <label>كلمة المرور الجديدة</label><div class="pw"><input id="sp1" type="password" autocomplete="new-password"><button type="button" class="eye" onclick="eye(this)" aria-label="إظهار كلمة المرور">إظهار</button></div>
     <label>تأكيد كلمة المرور</label><div class="pw"><input id="sp2" type="password" autocomplete="new-password"><button type="button" class="eye" onclick="eye(this)" aria-label="إظهار كلمة المرور">إظهار</button></div>
     <button id="spBtn" onclick="setPass()">حفظ والدخول</button>
@@ -354,9 +364,9 @@ function busy(btn,on){if(!btn)return;btn.disabled=on;
 const API_URL="https://script.google.com/macros/s/AKfycby83SDt2iqwyNsZbGilQJmDnfPVwzEz_SGcLFNPqnf3YbqORsdX1-LvX884w0Bo2eBw/exec";
 function call(fn,args,btn,errEl,onOk,onFail){
   busy(btn,true); if(errEl)errEl.textContent="";
-  const fail=m=>{busy(btn,false);loader(false);
+  const fail=m=>{busy(btn,false);if(fn!="electionBar")loader(false);
     m=String(m||"حدث خطأ، يُرجى المحاولة مرة أخرى.").replace(/^(Error|خطأ):\s*/,"");
-    if(/انتهت الجلسة|غير مصرح/.test(m)){clearSess();token=adminToken=null;show("login");$("err").textContent=m;return}
+    if(/انتهت الجلسة|غير مصرح/.test(m)){clearSess();token=adminToken=null;show("login");drawBar(PB);$("err").textContent=m;return}
     if(onFail)onFail(m); else if(errEl)errEl.textContent=m;
     else document.querySelectorAll(".panel:not(.hidden) .empty").forEach(x=>{if(x.textContent.startsWith("جاري"))x.textContent=m});};
   // text/plain حتى لا يرسل المتصفح طلب تحقق مسبق (CORS preflight)
@@ -380,7 +390,7 @@ function login(){
   if(!/^\d{4}$/.test(yr)){$("err").textContent="يُرجى إدخال سنة الميلاد بأربعة أرقام.";return}
   call("login",[id,yr],$("loginBtn"),$("err"),r=>{token=r.token;V=r.view;saveSess({t:"u",token});show("view");render()});
 }
-function logout(){clearSess();nReset();rcClear();BL=null;candMode="";CF=null;otpTo="";token=null;V=null;$("id").value="";$("yr").value="";$("doneErr").textContent="";$("bye").classList.add("hidden");show("login")}
+function logout(){clearSess();nReset();rcClear();BL=null;candMode="";CF=null;otpTo="";token=null;V=null;$("id").value="";$("yr").value="";$("doneErr").textContent="";$("bye").classList.add("hidden");show("login");drawBar(PB)}
 let finTry=0;
 function finish(){const open=[...document.querySelectorAll("#view .editbox")].filter(b=>!b.classList.contains("hidden"));
   if(open.length&&!finTry){finTry=1;$("doneErr").textContent="توجد بيانات مفتوحة للتعديل لم تُحفظ بعد. يُرجى الضغط على «حفظ التعديلات» أولاً، أو اضغط الزر مرة أخرى للخروج دون حفظ.";open[0].scrollIntoView({behavior:"smooth",block:"center"});return}
@@ -464,7 +474,7 @@ function card(q,isMe){
 function openEdit(id){finTry=0;$("doneErr").textContent="";$("eb"+id).classList.add("hidden");$("ebox"+id).classList.remove("hidden")}
 function render(){
   if(!PL){loadPlaces(()=>render());}
-  renderCouncil();renderCand();
+  drawBar(V.bar);renderCouncil();renderCand();
   $("frozenBox").classList.toggle("hidden",!V.frozen);
   $("doneBtn").textContent=V.frozen?"تسجيل الخروج":"انتهاء التعديلات وتسجيل الخروج";
   $("meCard").innerHTML=card(V.me,true);
@@ -565,7 +575,7 @@ function adminLogin(){
 }
 function setPass(){
   const p=$("sp1").value.trim(),e=$("spErr");
-  if(p.length<10){e.textContent="كلمة المرور يجب ألا تقل عن 10 خانات.";return}
+  if(p.length<8){e.textContent="كلمة المرور يجب ألا تقل عن 8 خانات.";return}
   if(!/\p{L}/u.test(p)||!/\p{N}/u.test(p)){e.textContent="كلمة المرور يجب أن تحتوي على حروف وأرقام.";return}
   if(p!=$("sp2").value.trim()){e.textContent="كلمتا المرور غير متطابقتين.";return}
   call("adminSetPass",[spToken,p],$("spBtn"),e,r=>{spToken=null;eyesOff();$("sp1").value=$("sp2").value="";enterAdmin(r)});
@@ -578,7 +588,7 @@ function setMe(me){ME=me;
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("hidden",!canSee(b.dataset.t)));
   document.querySelector(".tabs").classList.toggle("hidden",![...TAB_KEYS,...SUP_TABS].some(canSee));
   $("cNotes").textContent=me.newNotes||0}
-function enterAdmin(r){adminToken=r.token;saveSess({t:"a",token:r.token,tab:"adds"});setMe(r.me);show("admin");tab("adds",r.list)}
+function enterAdmin(r){adminToken=r.token;saveSess({t:"a",token:r.token,tab:"adds"});setMe(r.me);show("admin");drawBar(null);tab("adds",r.list)}
 let ADDS=[],LOG=[],STATS=null;
 function tab(t,pre){
   if(!canSee(t)){pre=null;t=[...TAB_KEYS,...SUP_TABS].find(canSee)||"none"}
@@ -604,6 +614,7 @@ function renderLog(list){
    ||'<div class="empty">لا توجد تعديلات بعد.</div>';
 }
 function doSearch(){
+  if(ME.sup&&!PL){loadPlaces(doSearch);return}
   call("adminSearch",[adminToken,$("q").value],$("qBtn"),$("qErr"),list=>{
     $("results").innerHTML=list.map(p=>`<div class="card"><div class="phead"><div class="av${p.g=="انثى"?" fem":""}">${esc((p.n||"؟")[0])}</div>
      <div><div>${p.head?'<span class="tag">رب أسرة</span>':''}${p.minor?'<span class="tag no">دون 18 عاماً</span>':''}${p.approval!="معتمد"?'<span class="tag pend">'+esc(p.approval)+'</span>':''}</div>
@@ -611,12 +622,14 @@ function doSearch(){
      <div class="grid">${fld("رقم الهوية",p.id)}${fld("تاريخ الميلاد",p.dob)}${fld("الحالة الاجتماعية",p.st+(p.st!=p.st0?" (كانت "+p.st0+")":""))}${fld("رقم الجوال",p.phone)}${fld("مكان الإقامة",p.res||"غير محدد")}${p.res==INSIDE?fld("الإقامة الأصلية",p.orig||"غير محدد")+fld("مكان النزوح",p.disp||"غير محدد"):""}
      ${fld("آخر دخول",p.lastLogin||"لم يدخل بعد")}${fld("آخر تعديل",p.editAt?p.editAt+" — "+p.editBy:"")}</div>
      <div class="fam">${p.family.map(f=>`<span><small>${esc(f.rel)}</small>${esc(f.n)}</span>`).join("")||'<span class="hint">لا يوجد أفراد مرتبطون</span>'}</div>
-     ${ME.sup?`<div class="editbox"><label>تعديل رقم الجوال</label><input id="sph${esc(p.id)}" inputmode="tel" dir="ltr" maxlength="17" value="${esc(p.phone)}" oninput="phoneFilter(event)">
-      <button class="edit-btn" onclick="setPhone(this,'${esc(p.id)}')">حفظ رقم الجوال</button><div class="err" id="spe${esc(p.id)}"></div></div>`:""}</div>`).join("")
+     ${ME.sup?`<div class="editbox"><label>مكان الإقامة</label><select id="rss${esc(p.id)}" onchange="resChange('s${esc(p.id)}',this)">${['',INSIDE,OUTSIDE].map(x=>`<option value="${x}"${x==(p.res||"")?" selected":""}>${x||"— اختر —"}</option>`).join("")}</select>${gazaBlock("s"+esc(p.id),p)}
+      <label>رقم الجوال</label><input id="phs${esc(p.id)}" inputmode="tel" dir="ltr" maxlength="17" value="${esc(p.phone)}" oninput="phoneFilter(event)"><div class="hint" id="phhs${esc(p.id)}"></div>
+      <button class="edit-btn" onclick="setPhone(this,'${esc(p.id)}')">حفظ الجوال ومكان الإقامة</button><div class="err" id="spe${esc(p.id)}"></div></div>`:""}</div>`).join("")
      ||'<div class="empty">لا توجد نتائج.</div>';
   });
 }
-function setPhone(btn,id){call("adminSetPhone",[adminToken,id,phoneClean($("sph"+id).value)],btn,$("spe"+id),r=>{$("sph"+id).value=r.phone;btn.textContent="تم الحفظ ✓"})}
+function setPhone(btn,id){const d=resData("s"+id),m=d.res?resMsg(d):"";if(m){$("spe"+id).textContent=m;return}
+  call("adminSetPhone",[adminToken,id,phoneClean($("phs"+id).value),d.res?d:null],btn,$("spe"+id),r=>{$("phs"+id).value=r.phone;btn.textContent="تم الحفظ ✓"})}
 function renderStats(s){
   STATS=s;const pc=(a,b)=>b?Math.round(a*100/b):0;
   $("statsBox").innerHTML=`<div class="big">
@@ -662,7 +675,7 @@ function dlLog(){dl("mortaja-edit-log",["الوقت","الاسم","رقم اله
   LOG.map(l=>[l.at,l.name,tx(l.id),l.field,tx(l.from),tx(l.to),l.byName,tx(l.by)]))}
 function dlMissing(){dl("mortaja-heads-not-logged-in",["الاسم","رقم الهوية"],STATS.headsMissing.map(h=>[h.n,tx(h.id)]))}
 function dlAdultsMissing(){dl("mortaja-adults-not-updated",["الاسم","رقم الهوية","الجنس"],STATS.adultsMissing.map(h=>[h.n,tx(h.id),h.g]))}
-function adminLogout(){clearSess();adminToken=null;$("aUser").value="";show("login")}
+function adminLogout(){clearSess();adminToken=null;NCP={};$("aUser").value="";show("login");drawBar(PB)}
 function addCard(a,actions){
   const st=a.status=="بانتظار الاعتماد"?'<span class="tag pend">بانتظار المراجعة</span>':a.status=="معتمد"?'<span class="tag">معتمد</span>':'<span class="tag no">مرفوض</span>';
   return `<div class="card"><div class="phead"><div class="av${a.g=="انثى"?" fem":""}">${esc((a.n||"؟").trim()[0])}</div>
@@ -723,7 +736,7 @@ function dlNotes(){dl("mortaja-notes",["رقم الملاحظة","الوقت","�
 
 // ===== الترشح لعضوية لجنة الانتخابات (الفرد) =====
 let candMode="",CF=null,otpTo="",otpT=0,otpTimer=null;
-const dmy=d=>d?d.split("-").reverse().join("-"):"";
+const dmy=d=>d?d.split("-").reverse().join("\u2011"):"";
 const CST={"قيد المراجعة":"pend","مقبول":"","مرفوض":"no","مسحوب":"edit"};
 const ctag=s=>`<span class="tag ${CST[s]||""}">${esc(s)}</span>`;
 function renderCand(){
@@ -787,17 +800,18 @@ function candNext(){
   if(!d.qual){e.textContent="يُرجى اختيار المؤهل العلمي.";return}
   if(d.job.length<2){e.textContent="يُرجى كتابة المهنة الحالية.";return}
   if(!d.p1||!d.p2){e.textContent="يُرجى الموافقة على التعهدين.";return}
-  // رمز أُرسل قبل أقل من دقيقة ولم يُستعمل: العودة إلى خانة الرمز مباشرة
+  // رمز أُرسل قبل أقل من 5 دقائق ولم يُستعمل: العودة إلى خانة الرمز مباشرة
   if(otpTo&&otpT>Date.now()){candMode="otp";renderCand();return}
   candOtp($("caBtn"));
 }
 function candOtp(btn){
   call("otpSend",[token,"cand"],btn,$("caErr"),r=>{otpTo=r.to;otpT=Date.now()+r.wait*1000;candMode="otp";renderCand();$("candBox").scrollIntoView({behavior:"smooth"});$("cOtp").focus({preventScroll:true})});
 }
+const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 function otpTick(){clearInterval(otpTimer);
   const f=()=>{const b=$("coBtn");if(!b){clearInterval(otpTimer);return}
     if(b.querySelector(".spin"))return;
-    const s=Math.ceil((otpT-Date.now())/1000);b.disabled=s>0;b.textContent=s>0?`إعادة إرسال الرمز بعد ${s} ثانية`:"إعادة إرسال الرمز";if(s<=0)clearInterval(otpTimer)};
+    const s=Math.ceil((otpT-Date.now())/1000);b.disabled=s>0;b.textContent=s>0?`إعادة إرسال الرمز بعد ${mmss(s)}`:"إعادة إرسال الرمز";if(s<=0)clearInterval(otpTimer)};
   f();otpTimer=setInterval(f,1000)}
 // الخطوة 2: إرسال الطلب مع الرمز
 function candApply(){
@@ -832,8 +846,8 @@ function renderCands(r){
     <div class="row2"><div><label>تاريخ فتح الترشح</label><input type="date" id="csStart" value="${esc(s.start)}"></div><div><label>تاريخ إغلاق الترشح</label><input type="date" id="csEnd" value="${esc(s.end)}"></div></div>
     <div class="row2"><div><label>الحد الأدنى للعمر</label><input id="csAge" inputmode="numeric" maxlength="2" value="${esc(s.minAge)}"></div>
     <div><label>عدد أعضاء اللجنة</label><select id="csSeats">${[3,5,7,9].map(n=>`<option${n==s.seats?" selected":""}>${n}</option>`).join("")}</select></div></div>
-    <label class="sw"><span>وضع تجريبي <small class="hint">(تظهر البطاقة لأعضاء اللجنة فقط)</small></span><input type="checkbox" id="csTest"${s.test?" checked":""}></label>
-    <div class="hint">هويات التجربة تؤخذ من عمود «رقم الهوية» في ورقة «اللجنة»، والمسجّل حالياً: <b>${s.testIds.length}</b>.</div>
+    <label class="sw"><span>وضع تجريبي <small class="hint">(تظهر البطاقة للجان المحددة في «الإعدادات» فقط)</small></span><input type="checkbox" id="csTest"${s.test?" checked":""}></label>
+    <div class="hint">عدد الأشخاص الذين تظهر لهم التجربة حالياً: <b>${s.testIds.length}</b>.</div>
     <button class="edit-btn" id="csBtn" onclick="candSettings()">حفظ الإعدادات</button><div class="err" id="csErr"></div>
     ${s.test?`<button class="sec2" id="crBtn" onclick="candReset()">مسح كل طلبات الترشح وإيقاف الباب</button><div class="err" id="crErr"></div>`:""}</div>`:`<div class="card"><div class="card-title">إعدادات الترشح لعضوية لجنة الانتخابات</div>
     <div class="hint">باب الترشح حالياً: <b>${r.open?"مفتوح":"مغلق"}</b>${s.test?' <span class="tag pend">وضع تجريبي</span>':''}${s.start&&s.end?` — من ${dmy(s.start)} حتى ${dmy(s.end)}`:""}. الحد الأدنى للعمر ${s.minAge} سنة، وعدد أعضاء اللجنة ${s.seats}.</div>
@@ -855,6 +869,65 @@ function candReset(){const b=$("crBtn");
 function dlCands(){dl("mortaja-candidates",["الاسم","رقم الهوية","العمر","رقم الجوال","مكان الإقامة","الحالة الاجتماعية","المؤهل العلمي","المهنة الحالية","الخبرة السابقة","النبذة","وقت التقديم","الحالة","القرار بواسطة","وقت القرار"],
   CANDS.list.map(a=>[a.n,tx(a.id),a.age,tx(a.phone),a.res,a.st,a.qual,a.job,a.exp,a.bio,a.at,a.status,a.by,a.decAt]))}
 
+// ===== شريط الحالة و«كيف أصوّت؟» =====
+let PB=null;
+function drawBar(b){
+  $("barBox").innerHTML=!b?"":`<div class="ebar">${b.t.map(x=>`<div>${esc(x.replace(/(\d)-(?=\d)/g,"$1\u2011"))}</div>`).join("")}${b.how?'<button class="link" onclick="$(\'howBox\').classList.toggle(\'hidden\')">كيف أصوّت؟</button>':""}</div>
+   ${b.how?`<div class="card hidden" id="howBox"><div class="card-title">كيف أصوّت؟</div>
+    <div class="step"><i>1</i><div><b>ادخل إلى حسابك</b>اكتب رقم هويتك وسنة ميلادك، ثم اضغط «التصويت الآن».</div></div>
+    <div class="step"><i>2</i><div><b>اختر المترشحين</b>${b.how==1?"اختر اسماً واحداً":b.how==2?"اختر اسماً أو اسمين":`اختر من اسم واحد إلى ${b.how} أسماء كحد أقصى`}، ثم اضغط «متابعة».</div></div>
+    <div class="step"><i>3</i><div><b>أكّد برمز الجوال</b>يصلك رمز من 6 أرقام في رسالة SMS. اكتبه، ثم اضغط «تأكيد التصويت».</div></div>
+    <div class="note">بعد التصويت يظهر لك رقم إيصال، فاحتفظ به. التصويت سرّي ولمرة واحدة، ولا تعطِ رمز الجوال لأحد.</div>
+    <button class="link" onclick="$('howBox').classList.add('hidden')">إغلاق</button></div>`:""}`}
+
+// ===== كشف الناخبين والاعتراضات =====
+let RL=null,PC=null,NPH="";
+function rollCard(c){
+  const o=c.roll,st=o.frozen?`الكشف نهائي، وتم تثبيته في <b>${dmy(o.frozen.slice(0,10))}</b>.`:o.open?`الاعتراض على الكشف مفتوح حتى <b>${dmy(o.end)}</b>.`:"انتهت مدة الاعتراض على الكشف.";
+  const me=!o.me?`<div class="note"><b>اسمك غير موجود في الكشف.</b>${o.open?" يمكنك تقديم اعتراض من الأسفل.":""}</div>`:o.meOk?'<div class="ok">اسمك موجود في كشف الناخبين.</div>'
+    :`<div class="note"><b>اسمك موجود، لكن بياناتك غير مكتملة.</b> ${V.frozen?"تحديث البيانات متوقف حالياً. للتصويت يُرجى التواصل مع اللجنة لإكمال رقم الجوال ومكان الإقامة.":"للتصويت يجب إكمال رقم الجوال ومكان الإقامة قبل إيقاف تحديث البيانات."}</div>`;
+  return `<div class="card cand">${nTitle("كشف الناخبين",c)}<div class="hint">عدد الناخبين: <b>${o.count}</b>. ${st}</div>${me}
+   ${RL?`<label>البحث في الكشف</label><input id="rlFind" placeholder="اكتب الاسم" oninput="rollList()"><div class="miss" id="rlOut"></div>`:`<button class="edit-btn" onclick="rollLoad(this)">عرض الكشف</button>`}
+   ${o.open?`<details id="obBox" style="margin-top:12px"><summary>تقديم اعتراض</summary>
+     <label>نوع الاعتراض</label><select id="obType" onchange="obMode()"><option value="">— اختر —</option>${Object.keys(o.types).map(k=>`<option value="${k}">${esc(o.types[k])}</option>`).join("")}</select>
+     <div id="obWhoBox" class="hidden"><label id="obWhoL">اسم الشخص</label><input id="obWho" maxlength="100" list="obNames" autocomplete="off"><datalist id="obNames"></datalist></div>
+     <label>سبب الاعتراض</label><textarea id="obText" rows="3" maxlength="500"></textarea>
+     <button id="obBtn" onclick="obSend(this)">إرسال الاعتراض</button></details>`:""}<div class="err" id="obErr"></div>
+   ${o.mine.length?`<div class="sec" style="margin-top:14px">اعتراضاتي</div>${o.mine.map(x=>`<div class="note-txt"><b>رقم ${esc(x.no)}</b> ${ctag(x.status)}<br>${esc(x.type)}: ${esc(x.who)}<br>${esc(x.text)}${x.reply?`<br><b>رد لجنة الانتخابات:</b> ${esc(x.reply)}`:""}</div>`).join("")}`:""}</div>`}
+const flat=t=>t.replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+function rollGet(btn,cb){if(RL){cb();return}call("councilRoll",[token],btn,$("obErr"),r=>{RL=r;cb()})}
+function rollLoad(b){rollGet(b,()=>{const open=$("obBox")&&$("obBox").open;renderCouncil();if(open)$("obBox").open=true})}
+function rollList(){const f=flat($("rlFind").value),L=RL.filter(x=>flat(x[0]).includes(f));
+  $("rlOut").innerHTML=L.map(x=>`<div><span style="color:var(--ink)">${esc(x[0])}</span>${x[1]?"":'<span class="tag pend">بياناته غير مكتملة</span>'}</div>`).join("")||'<div class="hint">لا يوجد اسم مطابق في الكشف.</div>'}
+function obMode(){const t=$("obType").value;$("obWhoBox").classList.toggle("hidden",!t);$("obErr").textContent="";$("obNames").innerHTML="";
+  $("obWhoL").textContent=t=="add"?"الاسم الكامل للشخص غير الموجود":"اسم الشخص كما في الكشف";
+  if(t=="add"){if(!$("obWho").value&&!V.council.roll.me)$("obWho").value=V.me.n;return}
+  if(t)rollGet(null,()=>{if($("obNames"))$("obNames").innerHTML=RL.map(x=>`<option value="${esc(x[0])}">`).join("")})}
+function obSend(b){const type=$("obType").value,who=$("obWho").value.trim().replace(/\s+/g," "),text=$("obText").value.trim(),e=$("obErr");
+  if(!type){e.textContent="يُرجى اختيار نوع الاعتراض.";return}
+  if(who.length<5){e.textContent="يُرجى كتابة اسم الشخص المعني كاملاً.";return}
+  if(text.length<5){e.textContent="يُرجى كتابة سبب الاعتراض.";return}
+  const go=i=>call("councilObject",[token,{type,who,text,i}],b,e,r=>{RL=null;V=r.view;render();alert2("تم إرسال اعتراضك إلى لجنة الانتخابات، ويظهر الرد هنا.");$("councilBox").scrollIntoView({behavior:"smooth"})},m=>{if(/تغيّر الكشف/.test(m))RL=null;$("obErr").textContent=m});
+  if(type=="add"){go(null);return}
+  rollGet(b,()=>{const i=RL.findIndex(x=>x[0].replace(/\s+/g," ")==who);if(i<0){e.textContent="يُرجى اختيار الاسم من القائمة كما هو في الكشف.";return}go(i)})}
+
+// ===== صفحة المترشحين =====
+function candsCard(c){return `<div class="card cand">${nTitle("المترشحون لمجلس العائلة",c)}<div class="hint">عدد المترشحين المقبولين: <b>${c.cands}</b>.</div>
+   ${PC?"":'<button class="edit-btn" onclick="pcLoad(this)">التعرّف على المترشحين</button>'}<div class="err" id="pcErr"></div><div id="pcOut"></div></div>`}
+function pcLoad(b){call("councilCands",[token],b,$("pcErr"),r=>{PC=r;b.classList.add("hidden");pcList()})}
+const okPh=p=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p||"")?p:"";
+const phHTML=(p,n)=>okPh(p)?`<img class="ph" src="${p}" alt="">`:`<div class="av">${esc((n||"؟").trim()[0])}</div>`;
+function pcList(){$("pcOut").innerHTML=PC.map(x=>`<div class="pc"><div class="phead">${phHTML(x.ph,x.n)}<div class="name">${esc(x.n)}</div></div>${x.f.map(f=>`<div class="hint"><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join("")}</div>`).join("")}
+// تصغير الصورة على الجهاز إلى 240×240 قبل الإرسال
+function phPick(inp){const f=inp.files[0],e=$("nErr2");inp.value="";if(!f)return;e.textContent="";
+  const u=URL.createObjectURL(f),im=new Image(),bad=()=>{URL.revokeObjectURL(u);e.textContent="تعذّر فتح الصورة. يُرجى اختيار صورة أخرى."};
+  im.onerror=bad;im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight);if(!s)return bad();
+    const c=document.createElement("canvas");c.width=c.height=240;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,240,240);
+    x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/3,s,s,0,0,240,240);URL.revokeObjectURL(u);
+    let k=.8,d;do{d=c.toDataURL("image/jpeg",k);k-=.15}while(d.length>26000&&k>.2);
+    if(d.length>39000)return bad();NPH=d;phShow()};im.src=u}
+function phShow(){$("phPrev").innerHTML=NPH?`<img class="ph" src="${NPH}" alt=""><button class="link" onclick="NPH='';phShow()">إزالة الصورة</button>`:""}
+
 // ===== انتخابات مجلس العائلة (الفرد) =====
 // nMode: "" | check | form | otp (الترشح) | list | vcheck | votp (التصويت)
 let nMode="",NF=null,NP=[],nOtp={use:"",to:"",t:0},nTimer=null;
@@ -870,20 +943,23 @@ function otpHTML(btn,back,fn){
    <button class="link" onclick="nGo('${back}')">رجوع</button>`}
 function nTick(){clearInterval(nTimer);
   const f=()=>{const b=$("nRe");if(!b){clearInterval(nTimer);return}if(b.querySelector(".spin"))return;
-    const s=Math.ceil((nOtp.t-Date.now())/1000);b.disabled=s>0;b.textContent=s>0?`إعادة إرسال الرمز بعد ${s} ثانية`:"إعادة إرسال الرمز";if(s<=0)clearInterval(nTimer)};
+    const s=Math.ceil((nOtp.t-Date.now())/1000);b.disabled=s>0;b.textContent=s>0?`إعادة إرسال الرمز بعد ${mmss(s)}`:"إعادة إرسال الرمز";if(s<=0)clearInterval(nTimer)};
   f();nTimer=setInterval(f,1000)}
 function nSend(use,mode,btn){
-  // رمز أُرسل قبل أقل من دقيقة لنفس الغرض ولم يُستعمل: العودة إلى خانة الرمز مباشرة
+  // رمز أُرسل قبل أقل من 5 دقائق لنفس الغرض ولم يُستعمل: العودة إلى خانة الرمز مباشرة
   if(nOtp.use==use&&nOtp.to&&nOtp.t>Date.now()){nGo(mode);return}
   call("otpSend",[token,use],btn,$("nErr2"),r=>{nOtp={use,to:r.to,t:Date.now()+r.wait*1000};nGo(mode);$("nCode").focus({preventScroll:true})})}
 const nCodeOk=()=>{const v=$("nCode").value.trim();if(/^[0-9٠-٩]{6}$/.test(v))return v;$("nErr2").textContent="يُرجى إدخال رمز التحقق المكوّن من 6 أرقام.";return""};
-function nReset(){nMode="";NF=null;NP=[];nOtp={use:"",to:"",t:0}}
+function nReset(){nMode="";NF=null;NP=[];NPH="";RL=null;PC=null;nOtp={use:"",to:"",t:0}}
 
 function renderCouncil(){
   const c=V.council,b=$("councilBox");
   if(!c){b.innerHTML="";return}
-  b.innerHTML=(c.results?resCard(c):"")+(c.vote?voteCard(c):"")+(c.cand?ncandCard(c):"");
+  b.innerHTML=(c.results?resCard(c):"")+(c.vote?voteCard(c):"")+(c.cands?candsCard(c):"")+(c.cand?ncandCard(c):"")+(c.roll?rollCard(c):"");
+  if($("rlFind"))rollList();
+  if($("pcOut")&&PC)pcList();
   if(nMode=="form"&&NF)nFill();
+  if($("phPrev"))phShow();
   if($("nQualSel"))nOnly();
   if($("nRe"))nTick();
   if($("vCnt"))vCount();
@@ -900,11 +976,12 @@ function ncandCard(c){
   if(nMode=="form"&&!fails)return box(nTitle("نموذج الترشح لعضوية مجلس العائلة",c)+`
     <div class="f" style="margin-top:6px"><small>المترشح</small><b>${esc(V.me.n)} — ${esc(V.me.id)}</b></div>
     ${d.fields.map(nField).join("")}
+    <label>صورة شخصية <span class="hint">(اختياري، تظهر للناخبين)</span></label><label class="filebtn">اختيار صورة<input type="file" accept="image/*" onchange="phPick(this)"></label><div id="phPrev" class="phrow"></div>
     <label style="margin-top:16px">التعهدات <span class="req">*</span></label>
     ${d.pledges.map((p,i)=>`<label class="chk"><input type="checkbox" id="np${i}">${esc(p)}</label>`).join("")}
     <button class="done" id="nNext" onclick="nCandNext()">متابعة</button>
     <div class="hint" style="margin-top:14px">سيصلك رمز تحقق في رسالة SMS على رقم جوالك المسجّل ‎<b dir="ltr">${esc(V.me.phone)}</b> لتأكيد الطلب.</div>
-    <div class="err" id="nErr2"></div><button class="link" onclick="NF=null;nGo('')">إلغاء</button>`);
+    <div class="err" id="nErr2"></div><button class="link" onclick="NF=null;NPH='';nGo('')">إلغاء</button>`);
   if(nMode=="otp"&&!fails&&NF)return box(nTitle("تأكيد طلب الترشح",c)+otpHTML("تأكيد وإرسال الطلب","form","nApply"));
   return box(nTitle(T,c)+per+(a?'<div class="hint">سبق أن سحبت طلبك، ويمكنك التقدّم مرة أخرى قبل موعد الإغلاق.</div>':"")+`<button onclick="nGo('${fails?"check":"form"}')">التقدّم بطلب الترشح</button>`);
 }
@@ -928,7 +1005,7 @@ function nCandNext(){
   if(NF.p.some(x=>!x)){e.textContent="يُرجى الموافقة على جميع التعهدات.";return}
   nSend("council","otp",$("nNext"))}
 function nApply(){if($("nGoBtn").disabled)return;const code=nCodeOk();if(!code)return;
-  call("councilApply",[token,NF,code],$("nGoBtn"),$("nErr2"),r=>{nReset();V=r.view;render();$("councilBox").scrollIntoView({behavior:"smooth"})})}
+  call("councilApply",[token,{...NF,photo:NPH},code],$("nGoBtn"),$("nErr2"),r=>{nReset();V=r.view;render();$("councilBox").scrollIntoView({behavior:"smooth"})})}
 function nWithdraw(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط مرة أخرى لتأكيد سحب الطلب";return}
   call("councilWithdraw",[token],b,$("nwErr"),r=>{V=r.view;render()})}
 
@@ -1006,12 +1083,13 @@ function vSend(){if($("nGoBtn").disabled)return;const code=nCodeOk();if(!code)re
 function alert2(m){const d=document.createElement("div");d.className="note";d.textContent=m;$("councilBox").prepend(d)}
 
 // ===== انتخابات المجلس (لوحة اللجنة) =====
-let NC=null;
+let NC=null,NCP={};
 function renderNC(r){
   NC=r;const s=r.set,L=r.list,cnt=x=>L.filter(a=>a.status==x).length;
-  $("cCouncil").textContent=cnt("قيد المراجعة");
+  const O=r.objs||[],oPend=O.filter(x=>x.status=="قيد المراجعة").length;
+  $("cCouncil").textContent=cnt("قيد المراجعة")+oPend;
   const pub=r.fields,yes=v=>v=="نعم"?"نعم ✓":v;
-  const one=(a,i)=>`<div class="card"><div class="phead"><div class="av">${esc((a.n||"؟").trim()[0])}</div><div><div>${ctag(a.status)}</div><div class="name">${esc(a.n)}</div></div></div>
+  const one=(a,i)=>`<div class="card"><div class="phead"><span data-ph="${esc(a.id)}">${phHTML(NCP[a.id],a.n)}</span><div><div>${ctag(a.status)}</div><div class="name">${esc(a.n)}</div></div></div>
     <div class="grid">${fld("رقم الهوية",a.id)}${fld("العمر",a.age)}${fld("رقم الجوال",a.phone)}${fld("مكان الإقامة",a.res)}${pub.filter(f=>f.type!="area"&&a.a[f.k]).map(f=>fld(f.n,yes(a.a[f.k]))).join("")}${fld("وقت التقديم",a.at)}</div>
     ${pub.filter(f=>f.type=="area"&&a.a[f.k]).map(f=>`<div class="note-txt"><b>${esc(f.n)}:</b> ${esc(a.a[f.k])}</div>`).join("")}
     ${a.by?`<div class="hint" style="margin-top:8px">${a.status=="مقبول"?"قبله":"رفضه"}: <b>${esc(a.by)}</b> — ${esc(a.decAt)}${a.why?`<br>السبب: ${esc(a.why)}`:""}</div>`:""}
@@ -1023,8 +1101,10 @@ function renderNC(r){
   const state=`<div class="card" style="margin-top:14px"><div class="card-title">انتخابات مجلس العائلة${r.test?' <span class="tag pend">وضع تجريبي</span>':''}</div>
     <div class="row"><span>باب الترشح</span><span>${r.candOpen?"مفتوح":"مغلق"}${per(s.start,s.end)}</span></div>
     <div class="row"><span>${r.round>1?`جولة الإعادة (${r.round})`:"التصويت"}</span><span>${r.over?"انتهى":(r.voteOpen?"مفتوح":"مغلق")+per(s.vStart,s.vEnd)}</span></div>
+    ${r.roll?`<div class="row"><span>كشف الناخبين</span><span>${r.roll.n} ${r.roll.frozen?`— نهائي منذ ${dmy(r.roll.frozen.slice(0,10))}`:r.roll.open?`— الاعتراض حتى ${dmy(s.rEnd)}`:""}</span></div>`:""}
     ${r.sup&&s.voteOn&&!r.voteOpen&&!r.over?`<div class="note">${esc(r.voteWhy)}</div>`:""}
-    ${r.sup&&s.voteOn&&!r.frozen&&!r.test?'<div class="note">تحديث البيانات ما زال يعمل. يُفضّل إيقافه من صفحة «الإعدادات» قبل التصويت.</div>':""}</div>`;
+    ${r.sup&&s.voteOn&&!r.frozen&&!r.test?'<div class="note">تحديث البيانات ما زال يعمل. يجب إيقافه من صفحة «الإعدادات» ليُفتح التصويت.</div>':""}
+    ${r.sms==1?'<div class="ok">تم إرسال القرار للمترشح في رسالة SMS.</div>':r.sms==-1?'<div class="note">تم حفظ القرار، لكن لم تصل رسالة SMS للمترشح. يُرجى إبلاغه.</div>':""}</div>`;
   const p=r.part,pc=(a,b)=>b?Math.round(a*100/b):0;
   const part=p?`<div class="card"><div class="card-title">المشاركة${r.round>1?" في جولة الإعادة":""}</div>
     <div class="row"><span>صوّتوا</span><span>${p.voted} من ${p.eligible} (${pc(p.voted,p.eligible)}%)</span></div><div class="bar"><i style="width:${pc(p.voted,p.eligible)}%"></i></div>
@@ -1037,6 +1117,15 @@ function renderNC(r){
     ${resRows(q)}
     ${q.tie&&q.byKin?`<div class="note">تعادل بين مترشحين من قرابة الدرجة الأولى، ولا يجتمعون في المجلس (المادة 23). يُحسم بجولة إعادة بينهم.</div>`:q.tie?`<div class="note">تعادل ${q.tie} مترشحين على ${q.left==1?"المقعد الأخير":`آخر ${q.left} مقاعد`}، ويُحسم بجولة إعادة بينهم (المادة 24).</div>`:""}</div>`).join("");
   const lastR=r.results[r.results.length-1];
+  const minutes=r.over&&lastR&&!lastR.tie?`<button class="edit-btn" onclick="nMinutes()">طباعة محضر النتائج</button>`:"";
+  const oOne=(x,i)=>`<div class="card"><div>${ctag(x.status)} <span class="hint">رقم ${esc(x.no)} — ${esc(x.at)}</span></div><div class="name">${esc(x.type)}: ${esc(x.who)}</div>
+    <div class="note-txt">${esc(x.text)}</div><div class="hint">قدّمه: <b>${esc(x.by)}</b> (${esc(x.byId)})، جوال <span dir="ltr">${esc(x.phone)}</span>${x.whoId?`<br>هوية الشخص المعني: ${esc(x.whoId)}`:""}</div>
+    ${x.dec?`<div class="hint" style="margin-top:8px"><b>الرد:</b> ${esc(x.reply)}<br>${esc(x.dec)} — ${esc(x.decAt)}</div>`:""}
+    ${!r.canDecide?"":x.status=="قيد المراجعة"?`${x.type.startsWith("اسم غير")?`<label>رقم هوية الشخص <span class="hint">(عند القبول، ليُضاف إلى الكشف)</span></label><input id="obId${i}" inputmode="numeric" maxlength="9">`:""}
+      <label>الرد على الاعتراض <span class="req">*</span></label><input id="obR${i}" maxlength="500"><div class="btns"><button onclick="obDecide(this,${i},'مقبول')">قبول الاعتراض</button><button class="sec2" onclick="obDecide(this,${i},'مرفوض')">رفض الاعتراض</button></div>`
+     :`<button class="edit-btn" onclick="obDecide(this,${i},'قيد المراجعة')">إرجاع للمراجعة</button>`}<div class="err" id="obE${i}"></div></div>`;
+  const rollBox=!r.roll?"":`<div class="toolbar" style="flex-wrap:wrap"><div class="sec" style="margin:0;flex:1 1 100%">كشف الناخبين والاعتراضات (${O.length})</div><button class="dl" onclick="dlRoll(this)">تنزيل الكشف</button>${O.length?'<button class="dl" onclick="dlObj()">تنزيل الاعتراضات</button>':""}</div>
+    <div class="hint" style="margin-bottom:10px">عدد الناخبين: ${r.roll.n}، منهم ${r.roll.bad} بياناتهم غير مكتملة. اعتراضات قيد المراجعة: ${oPend}.</div><div class="err" id="rlErr"></div>${O.map(oOne).join("")}`;
   const lock=r.started?" disabled":"";
   const ctl=!r.sup?"":`<div class="card"><div class="card-title">إعدادات الانتخابات</div>
     <label class="sw"><span>تفعيل باب الترشح</span><input type="checkbox" id="neOn"${s.on?" checked":""}${lock}></label>
@@ -1044,23 +1133,60 @@ function renderNC(r){
     <label class="sw"><span>تفعيل التصويت</span><input type="checkbox" id="neVOn"${s.voteOn?" checked":""}${r.over?" disabled":""}></label>
     <div class="row2"><div><label>بدء التصويت</label><input type="date" id="neVStart" value="${esc(s.vStart)}"></div><div><label>انتهاء التصويت</label><input type="date" id="neVEnd" value="${esc(s.vEnd)}"></div></div>
     <div class="row2"><div><label>عمر المترشح</label><input id="neAge" inputmode="numeric" maxlength="2" value="${esc(s.minAge)}"${lock}></div><div><label>عدد المقاعد</label><input id="neSeats" inputmode="numeric" maxlength="2" value="${esc(s.seats)}"${lock}></div><div><label>أسماء الناخب</label><input id="neMax" inputmode="numeric" maxlength="2" value="${esc(s.max)}"${lock}></div></div>
-    <label class="sw"><span>وضع تجريبي</span><input type="checkbox" id="neTest"${s.test?" checked":""}></label>
-    <div class="hint">في الوضع التجريبي تظهر الانتخابات فقط لأصحاب الهويات المسجّلة في صفحة «اللجان»، وعددهم حالياً: <b>${s.testIds}</b>.</div>
+    <label class="sw"><span>نشر كشف الناخبين</span><input type="checkbox" id="neRoll"${s.rollOn?" checked":""}${r.roll&&r.roll.frozen||r.started?" disabled":""}></label>
+    <div class="row2"><div><label>تاريخ نشر الكشف</label><input type="date" id="neRS" value="${esc(s.rStart||"")}"${r.roll&&r.roll.frozen?" disabled":""}></div><div><label>آخر يوم للاعتراضات</label><input type="date" id="neRE" value="${esc(s.rEnd||"")}"${r.roll&&r.roll.frozen?" disabled":""}></div></div>
+    <div class="hint" id="neRHint"></div>
+    ${r.test&&r.roll&&!r.roll.frozen?`<button class="edit-btn" onclick="ncSure(this,'adminRollFreeze','اضغط مرة أخرى لتثبيت الكشف')">تثبيت الكشف الآن (للتجربة)</button>`:""}
+    <label class="sw"><span>نشر صفحة المترشحين للناخبين</span><input type="checkbox" id="neCP"${s.candPub?" checked":""}></label>
+    <div class="hint">تظهر بعد إغلاق باب الترشح، وفيها المقبولون فقط.</div>
+    <label class="sw"><span>وضع تجريبي</span><input type="checkbox" id="neTest"${s.test?" checked":""} onchange="$('neTestBox').classList.toggle('hidden',!this.checked)"></label>
+    <div class="hint">في الوضع التجريبي تظهر الانتخابات فقط للجان المحددة في «الإعدادات» ولك، وعدد الأشخاص حالياً: <b>${s.testIds}</b>.</div>
+    <div id="neTestBox"${s.test?"":' class="hidden"'}><label>عمر المترشح في التجربة</label><input id="neTAge" inputmode="numeric" maxlength="2" value="${esc(s.testAge||25)}"${lock}>
+     <label class="sw"><span>السماح لأعضاء لجنة الانتخابات بالترشح في التجربة</span><input type="checkbox" id="neTElec"${s.testElec?" checked":""}${lock}></label>
+     <div class="hint">هذان الخياران للتجربة فقط. في الانتخابات الحقيقية العمر ${esc(s.minAge)} سنة فأكثر، وأعضاء لجنة الانتخابات لا يترشحون.</div></div>
     <button id="neBtn" onclick="ncSave(this)">حفظ الإعدادات</button><div class="err" id="neErr"></div>
     ${r.started&&!r.over?`<button class="sec2" onclick="ncSure(this,'adminCouncilFinish','اضغط مرة أخرى لإنهاء التصويت نهائياً')">إنهاء التصويت وفرز الأصوات</button>`:""}
     ${r.over&&lastR&&lastR.tie?`<button class="edit-btn" onclick="ncSure(this,'adminCouncilRunoff','اضغط مرة أخرى لإنشاء جولة الإعادة')">إنشاء جولة إعادة بين المتعادلين</button>`:""}
     ${r.over&&lastR&&!lastR.tie?`<label class="sw"><span>نشر النتائج وأوراق التصويت للناخبين</span><input type="checkbox"${r.pub?" checked":""} onchange="call('adminCouncilPublish',[adminToken,this.checked],null,$('ncErr'),renderNC,m=>{this.checked=!this.checked;$('ncErr').textContent=m})"></label>`:""}
     ${s.test?`<button class="sec2" onclick="ncSure(this,'adminCouncilReset','اضغط مرة أخرى لتأكيد مسح كل بيانات التجربة')">مسح كل بيانات التجربة</button>`:""}<div class="err" id="ncErr"></div></div>`;
-  $("councilAdm").innerHTML=state+res+part+ctl+`
+  $("councilAdm").innerHTML=state+res+minutes+part+ctl+rollBox+`
    <div class="toolbar"><div class="sec" style="margin:0;flex:1">طلبات الترشح (${L.filter(a=>a.status!="مسحوب").length})</div>${L.length?'<button class="dl" onclick="dlNC()">تنزيل Excel</button>':""}</div>
    ${L.length?`<div class="hint" style="margin-bottom:10px">قيد المراجعة: ${cnt("قيد المراجعة")}، مقبول: ${cnt("مقبول")}، مرفوض: ${cnt("مرفوض")}.</div>`:""}
    ${L.map(one).join("")||'<div class="empty">لا توجد طلبات ترشح بعد.</div>'}`;
+  if($("neVStart")){$("neVStart").addEventListener("change",()=>rollDates(true));$("neRS").addEventListener("change",()=>rollDates());$("neRE").addEventListener("change",()=>rollDates());rollDates()}
+  if(L.length&&r.objs)call("adminCouncilPhotos",[adminToken],null,null,p=>{NCP=p;document.querySelectorAll("[data-ph]").forEach(e=>{const a=NC.list.find(x=>x.id==e.dataset.ph);if(a)e.innerHTML=phHTML(p[a.id],a.n)})},()=>{});
 }
+// اقتراح مواعيد الكشف: النشر قبل التصويت بـ 14 يوماً (المادة 25)، و7 أيام للاعتراضات. كلها قابلة للتعديل
+const addDays=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+function rollDates(fill){const v=$("neVStart").value,a=$("neRS"),b=$("neRE"),h=$("neRHint");if(!v){h.textContent="العمر في الكشف يُحسب في أول يوم من التصويت، لذلك يُرجى إدخال تاريخ بدء التصويت أولاً.";return}
+  if(fill&&!a.value&&!b.value&&!a.disabled){const t=addDays(new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),0),mx=(x,y)=>x>y?x:y;a.value=mx(addDays(v,-14),t);b.value=mx(addDays(v,-8),t)}
+  const n=a.value?Math.round((Date.parse(v)-Date.parse(a.value))/864e5):null;
+  h.textContent=n===null?"":n<14?`الكشف يُنشر قبل التصويت بـ ${n} يوم. المادة 25 تطلب 14 يوماً.`:"بعد آخر يوم للاعتراضات يُثبَّت الكشف تلقائياً.";h.classList.toggle("warnTxt",n!==null&&n<14)}
+function obDecide(b,i,st){const x=NC.objs[i],e=$("obE"+i),rep=$("obR"+i)?$("obR"+i).value.trim():"",id=$("obId"+i)?$("obId"+i).value.trim():"";
+  if(st!="قيد المراجعة"&&rep.length<3){e.textContent="يُرجى كتابة الرد على الاعتراض.";return}
+  if(st=="مقبول"&&$("obId"+i)&&!id){e.textContent="يُرجى كتابة رقم هوية الشخص.";return}
+  call("adminObjection",[adminToken,x.no,st,rep,id],b,e,renderNC)}
+function dlRoll(b){call("adminRoll",[adminToken],b,$("rlErr"),l=>dl("mortaja-voters",["الرقم","الاسم","رقم الهوية","البيانات"],l.map((x,i)=>[i+1,x[0],tx(x[1]),x[2]])))}
+function dlObj(){dl("mortaja-objections",["الرقم","الوقت","المعترض","هوية المعترض","النوع","الشخص المعني","هويته","النص","الحالة","الرد","القرار بواسطة","وقت القرار"],NC.objs.map(x=>[x.no,x.at,x.by,tx(x.byId),x.type,x.who,tx(x.whoId),x.text,x.status,x.reply,x.dec,x.decAt]))}
+// محضر النتائج للطباعة أو الحفظ PDF
+function nMinutes(){const r=NC,f=r.results[0],l=r.results[r.results.length-1],O=r.objs||[],pc=(a,b)=>b?Math.round(a*1000/b)/10:0,win=f.rows.filter(x=>x.s=="فائز");
+  const sum=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`,team=(r.team||[]).slice();while(team.length<5)team.push("");
+  let m=$("printBox");if(!m){m=document.createElement("div");m.id="printBox";document.body.appendChild(m)}
+  m.innerHTML=`<h1>محضر نتائج انتخابات مجلس عائلة مرتجى</h1>${r.test?"<p class='pt'>نتائج تجريبية لا يُعتدّ بها</p>":""}
+   <p>أُجريت الانتخابات إلكترونياً عبر بوابة عائلة مرتجى، بإشراف لجنة الانتخابات، وفق المادتين 24 و25 من النظام الأساسي.</p>
+   ${r.results.map(q=>`<h2>${q.n>1?`جولة الإعادة (${q.n})`:r.results.length>1?"الجولة الأولى":"نتائج التصويت"}</h2>
+    <table class="s">${q.from?sum("مدة التصويت",`من ${dmy(q.from)} حتى ${dmy(q.to)}`):""}${sum("عدد الناخبين",q.eligible)}${sum("عدد المصوّتين",`${q.voters} (${pc(q.voters,q.eligible)}%)`)}${sum("عدد أوراق التصويت",q.ballots)}${q.at?sum("وقت الفرز",esc(q.at)):""}</table>
+    <table><tr><th>م</th><th>المترشح</th><th>الأصوات</th><th>النتيجة</th></tr>${q.rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}</td><td>${x.v}</td><td>${esc(x.s||"—")}${x.by?`<br><small>قريب من الدرجة الأولى لـ ${esc(x.by)} (المادة 23)</small>`:""}</td></tr>`).join("")}</table>`).join("")}
+   <h2>الفائزون بعضوية المجلس (${win.length})</h2><ol>${win.map(x=>`<li>${esc(x.n)}</li>`).join("")}</ol>
+   ${r.roll?`<p>اعتراضات كشف الناخبين: ${O.length}، قُبل منها ${O.filter(x=>x.status=="مقبول").length}، ورُفض ${O.filter(x=>x.status=="مرفوض").length}.</p>`:""}
+   <h2>توقيع لجنة الانتخابات</h2><table class="sg"><tr><th>الاسم</th><th>التوقيع</th><th>التاريخ</th></tr>${team.map(n=>`<tr><td>${esc(n)}</td><td></td><td></td></tr>`).join("")}</table>`;
+  const t=document.title,end=()=>{document.body.classList.remove("pr");document.title=t;removeEventListener("afterprint",end)};
+  document.title="محضر_نتائج_انتخابات_المجلس";document.body.classList.add("pr");addEventListener("afterprint",end);window.print()}
 function ncDecide(btn,i,st){const why=st=="مرفوض"?$("nwt"+i).value.trim():"";
   if(st=="مرفوض"&&why.length<3){$("nde"+i).textContent="يُرجى كتابة سبب الرفض.";return}
   call("adminCouncilDecide",[adminToken,NC.list[i].id,st,why],btn,$("nde"+i),renderNC)}
 function ncSave(b){call("adminCouncilSettings",[adminToken,{on:$("neOn").checked,start:$("neStart").value,end:$("neEnd").value,voteOn:$("neVOn").checked,vStart:$("neVStart").value,vEnd:$("neVEnd").value,
-  minAge:$("neAge").value.trim(),seats:$("neSeats").value.trim(),max:$("neMax").value.trim(),test:$("neTest").checked}],b,$("neErr"),renderNC)}
+  minAge:$("neAge").value.trim(),seats:$("neSeats").value.trim(),max:$("neMax").value.trim(),test:$("neTest").checked,testAge:$("neTAge").value.trim(),testElec:$("neTElec").checked,rollOn:$("neRoll").checked,rStart:$("neRS").value,rEnd:$("neRE").value,candPub:$("neCP").checked}],b,$("neErr"),renderNC)}
 function ncSure(b,fn,t){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t;return}call(fn,[adminToken],b,$("ncErr"),renderNC)}
 function dlNC(){dl("mortaja-council-candidates",["الاسم","رقم الهوية","العمر","رقم الجوال","مكان الإقامة",...NC.fields.map(f=>f.n),"وقت التقديم","الحالة","القرار بواسطة","وقت القرار","سبب الرفض"],
   NC.list.map(a=>[a.n,tx(a.id),a.age,tx(a.phone),a.res,...NC.fields.map(f=>a.a[f.k]),a.at,a.status,a.by,a.decAt,a.why]))}
@@ -1111,20 +1237,35 @@ function memAct(el){const a=el.dataset.a,box=el.closest(".logi"),err=box.querySe
   call("adminMemberAct",[adminToken,el.dataset.u,a,a=="coms"?comsOn(box):a=="perms"?ownOn(box):null],el,err,renderComs)}
 
 // ===== الإعدادات (الحساب الرئيسي) =====
+function trialSave(b){call("adminTrialComs",[adminToken,[...document.querySelectorAll("#trComs input:checked")].map(x=>x.value)],b,$("trErr"),r=>{renderSys(r);$("trOk").textContent="تم الحفظ."})}
 function renderSys(r){
   $("sysBox").innerHTML=`<div class="card" style="margin-top:14px"><div class="card-title">تحديث البيانات</div>
     <div>الحالة: ${r.frozen?'<span class="tag no">متوقف</span>':'<span class="tag done">يعمل</span>'}</div>
-    <div class="hint">عند الإيقاف لا يستطيع الأفراد تعديل بياناتهم أو إضافة أفراد، ويبقى الدخول والاطلاع. ويمكنك أنت تعديل رقم جوال أي فرد من صفحة «بحث».</div>
+    <div class="hint">عند الإيقاف لا يستطيع الأفراد تعديل بياناتهم أو إضافة أفراد، ويبقى الدخول والاطلاع. ويمكنك أنت تعديل رقم الجوال ومكان الإقامة لأي فرد من صفحة «بحث». التصويت الحقيقي لا يُفتح إلا بعد الإيقاف.</div>
     <button class="${r.frozen?"done":"sec2"}" id="fzBtn" onclick="freeze(this,${!r.frozen})">${r.frozen?"تشغيل تحديث البيانات":"إيقاف تحديث البيانات"}</button><div class="err" id="fzErr"></div></div>
+   ${r.trial?`<div class="card"><div class="card-title">الوضع التجريبي</div>
+    <div class="hint">أي ميزة في الوضع التجريبي تظهر فقط لأعضاء اللجان التي تحددها هنا، ولك أنت دائماً. إذا لم تحدد أي لجنة، فلن تظهر لأحد غيرك.</div>
+    <div id="trComs">${r.trial.coms.map(c=>`<label class="chk"><input type="checkbox" value="${esc(c.n)}"${c.on?" checked":""}><span>${esc(c.n)} <small class="hint">(الأعضاء: ${c.all}${c.bad?`، منهم ${c.bad} بلا رقم هوية صحيح`:""})</small></span></label>`).join("")}</div>
+    ${r.trial.me?"":'<div class="note">رقم هويتك غير مكتوب في العمود D بورقة «اللجنة»، لذلك لن تظهر لك التجربة عند الدخول كفرد من العائلة.</div>'}
+    <button class="edit-btn" id="trBtn" onclick="trialSave(this)">حفظ لجان التجربة</button><div class="err" id="trErr"></div><div class="hint" id="trOk"></div></div>`:""}
    <div class="card"><div class="card-title">رسائل رمز التحقق (SMS)</div>
     <div>بيانات حساب MTC: ${r.sms?'<span class="tag done">مضبوطة</span>':'<span class="tag no">غير مضبوطة</span>'}</div>
     ${r.smsLast?`<div class="hint">آخر خطأ في الإرسال: ${esc(r.smsLast)}</div>`:""}
     ${r.balance?`<div class="note">${esc(r.balance)}</div>`:""}
-    <button class="edit-btn" onclick="call('adminSmsCheck',[adminToken],this,$('smErr'),renderSys)">فحص الحساب والرصيد</button><div class="err" id="smErr"></div></div>`;
+    <button class="edit-btn" onclick="call('adminSmsCheck',[adminToken],this,$('smErr'),renderSys)">فحص الحساب والرصيد</button><div class="err" id="smErr"></div></div>
+   ${r.bk?`<div class="card"><div class="card-title">النسخ الاحتياطية</div>
+    <div>النسخ اليومي: ${r.bk.auto?'<span class="tag done">يعمل</span>':'<span class="tag no">غير مركّب</span>'}</div>
+    ${r.bk.auto?"":'<div class="note">لتركيبه: من قائمة «نظام العائلة» في الشيت، اختر «تجهيز الانتخابات وفحص الرسائل».</div>'}
+    <div class="hint">نسخة كل ليلة، وتبقى آخر 14 نسخة. ونسختان دائمتان: قبل فتح التصويت، وبعد إنهائه. الملفات في Google Drive الخاص بك، فلا تشاركها مع أحد.</div>
+    ${r.bk.err?`<div class="note">آخر خطأ: ${esc(r.bk.err)}</div>`:""}
+    <button class="edit-btn" onclick="call('adminBackup',[adminToken],this,$('bkErr'),renderSys)">إنشاء نسخة الآن</button><div class="err" id="bkErr"></div>
+    ${r.bk.list.length?`<div class="miss">${r.bk.list.map(x=>`<div><span><a href="https://docs.google.com/spreadsheets/d/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">v${x.v}</a> ${esc(x.why)}</span><span dir="ltr">${esc(x.at.slice(0,16))}</span></div>`).join("")}</div>`:""}</div>`:""}`;
 }
 function freeze(b,on){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط مرة أخرى للتأكيد";return}
   call("adminFreeze",[adminToken,on],b,$("fzErr"),renderSys)}
 
+// شريط الحالة في صفحة الدخول
+call("electionBar",[],null,null,b=>{PB=b;if(!token&&!adminToken&&!getSess())drawBar(b)},()=>{});
 // استرجاع الجلسة بعد إعادة تحميل الصفحة
 (function(){
   const ss=getSess(); if(!ss)return;
