@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بوابة عائلة مرتجى</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="عائلة مرتجى">
 <meta name="theme-color" content="#0b2a55">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -56,7 +58,7 @@ button.sec2{background:var(--card);border:1px solid var(--warn);color:var(--warn
 button.edit-btn{background:var(--card);color:var(--acc);border:1.5px solid var(--acc);box-shadow:none;margin-top:12px;padding:10px}
 button.edit-btn:hover{background:var(--acc2);box-shadow:none}
 .sec{font-weight:800;margin:26px 0 4px;font-size:1.05rem;color:var(--acc);display:flex;align-items:center;gap:10px}
-#barBox:empty~#view>#frozenBox.hidden+#councilBox:empty+#candBox:empty+.sec{color:#fff;margin:0 0 10px;line-height:28px}#barBox:empty~#view>#frozenBox.hidden+#councilBox:empty+#candBox:empty+.sec::after{background:linear-gradient(270deg,rgba(255,255,255,.35),transparent)}
+#barBox:empty~#view>#frozenBox.hidden+#councilBox:empty+#candBox:empty+#treeBox:empty+.sec{color:#fff;margin:0 0 10px;line-height:28px}#barBox:empty~#view>#frozenBox.hidden+#councilBox:empty+#candBox:empty+#treeBox:empty+.sec::after{background:linear-gradient(270deg,rgba(255,255,255,.35),transparent)}
 .sec::after{content:"";flex:1;height:1px;background:linear-gradient(270deg,var(--line),transparent)}
 .ok{background:var(--sky2);color:var(--acc);padding:10px;border-radius:10px;margin-top:10px;text-align:center;font-weight:700}
 .link{background:none;color:var(--acc);margin-top:8px;font-weight:600;box-shadow:none}
@@ -102,6 +104,7 @@ button.dl:hover{background:var(--acc2);box-shadow:none}
 .spin.big{width:38px;height:38px;border-width:4px;border-color:var(--acc2);border-top-color:var(--acc);margin-bottom:10px}
 button.edit-btn .spin,button.dl .spin,.link .spin{border-color:var(--acc2);border-top-color:var(--acc)}
 @keyframes sp{to{transform:rotate(360deg)}}
+#waitBox{position:fixed;left:16px;right:16px;bottom:20px;max-width:468px;margin:auto;z-index:80;display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 16px;font-size:.9rem;box-shadow:0 12px 34px rgba(0,0,0,.35)}#waitBox b{display:block}#waitBox .spin{flex:none}
 #loader{position:fixed;inset:0;background:rgba(242,245,249,.75);backdrop-filter:blur(2px);display:grid;place-items:center;z-index:50}
 @media (prefers-color-scheme:dark){#loader{background:rgba(11,19,34,.75)}}
 #loader .ld{text-align:center;color:var(--acc);font-weight:700}
@@ -124,6 +127,7 @@ textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,
 .chk input::after{content:"";width:6px;height:11px;margin-top:-3px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .12s}
 .chk input:checked{background:linear-gradient(150deg,#0096d5,#124789);border-color:var(--sky)}
 .chk input:checked::after{transform:rotate(45deg) scale(1)}
+.trf{border:1px solid var(--line);border-radius:12px;padding:12px 12px 2px;margin-top:10px}.trf .chk:last-child{border:0}
 .comchk{display:grid;gap:8px}
 .comchk .chk{align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
 .comchk .chk input{margin:0;background-color:var(--card)}
@@ -134,6 +138,7 @@ textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,
 .rc{text-align:center;border:1.5px dashed var(--sky);border-radius:14px;padding:14px;margin-top:12px;background:var(--sky2)}.rc small{display:block;color:var(--muted)}.rc b{display:block;font-size:1.9rem;letter-spacing:3px;color:var(--acc)}
 .ebar{background:linear-gradient(150deg,#0096d5,#124789);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:14px;text-align:center;font-weight:700;line-height:1.7}.ebar .link{color:#fff;margin:4px 0 0;text-decoration:underline}
 .step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:1.05rem;line-height:1.7}.step i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;background:linear-gradient(150deg,#0096d5,#124789)}.step b{display:block;color:var(--acc)}
+.nk{color:var(--sky);font-weight:700}
 .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}.phrow{display:flex;align-items:center;gap:12px;margin-top:8px}.phrow .link{width:auto;margin:0}.pc{border-top:1px solid var(--line);padding:12px 0}
 .filebtn{display:block;text-align:center;border:1.5px solid var(--acc);color:var(--acc);border-radius:12px;padding:10px;margin-top:6px;cursor:pointer}.filebtn input{display:none}
 #printBox{display:none}
@@ -143,6 +148,7 @@ textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,
 .vcount.full{color:var(--sky)}
 summary{cursor:pointer;color:var(--acc);font-weight:700;font-size:.88rem;padding:4px 0}
 input:disabled{opacity:.55;cursor:not-allowed}
+#treeView{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:70;background:#f3f2ee}
 .warnTxt{color:var(--warn)}
 .cand{border:1px solid var(--sky);border-top:4px solid var(--sky)}
 .ck{list-style:none;padding:0;margin:10px 0 0}
@@ -214,6 +220,7 @@ footer b{color:var(--acc);font-weight:700}
     <div id="frozenBox" class="note hidden" style="margin:0 0 14px"><b>تحديث البيانات متوقف مؤقتاً</b> خلال فترة الانتخابات. يمكنكم الاطلاع على بياناتكم فقط.</div>
     <div id="councilBox"></div>
     <div id="candBox"></div>
+    <div id="treeBox"></div>
     <div class="sec">حصر وتأكيد البيانات</div>
     <div id="meCard"></div>
     <div class="sec">أفراد الأسرة المرتبطون بكم</div>
@@ -282,6 +289,7 @@ footer b{color:var(--acc);font-weight:700}
         <button class="tab" data-t="notes" onclick="tab('notes')">الملاحظات <span class="badge" id="cNotes">0</span></button>
         <button class="tab" data-t="cands" onclick="tab('cands')">مترشحو لجنة الانتخابات <span class="badge" id="cCand">0</span></button>
         <button class="tab" data-t="council" onclick="tab('council')">انتخابات المجلس <span class="badge" id="cCouncil">0</span></button>
+        <button class="tab" data-t="tree" onclick="tab('tree')">شجرة العائلة</button>
         <button class="tab" data-t="coms" onclick="tab('coms')">اللجان</button>
         <button class="tab" data-t="sys" onclick="tab('sys')">الإعدادات</button>
       </div>
@@ -327,6 +335,10 @@ footer b{color:var(--acc);font-weight:700}
       <div id="councilAdm"></div>
     </div>
 
+    <div class="panel hidden" id="p-tree">
+      <div id="treeAdm"></div>
+    </div>
+
     <div class="panel hidden" id="p-coms">
       <div id="comsBox"></div>
     </div>
@@ -345,10 +357,183 @@ footer b{color:var(--acc);font-weight:700}
   </div>
 </div>
 
+<div id="waitBox" class="hidden" role="status"><span class="spin"></span><div><b>يوجد ضغط على الموقع حالياً، يُرجى الانتظار</b>ستُعاد المحاولة تلقائياً، فلا تغلق الصفحة.</div></div>
 <div id="loader" class="hidden"><div class="ld"><span class="spin big"></span><div>جاري تحميل البيانات…</div></div></div>
 
 <footer><div class="line"></div>تنفيذ: <b>م. محمود إيهاب مرتجى</b></footer>
 
+<script type="text/plain" id="treeSrc"><!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>شجرة عائلة مرتجى</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f3f2ee;--ink:#1b1a1c;--red:#74202c;--soft:#6a5a57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 20px/1.6 "Scheherazade New","Traditional Arabic",serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{background-repeat:repeat-x;background-position:center 0}
+.band.end{transform:scaleY(-1);margin-top:56px}
+header{text-align:center;padding:10px 16px 4px}
+header p{margin:0;color:var(--red);font-size:clamp(19px,2.4vw,27px)}
+h1{margin:0;font-size:clamp(38px,5vw,56px);line-height:1.35;font-weight:700}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 16px 8px;border-bottom:1px solid #d9c9c3}
+.in{max-width:680px;margin:auto;position:relative}
+.row{display:flex;gap:8px}
+#q{flex:1;height:48px;padding:0 14px;background:#fff;border:1.5px solid var(--red);border-radius:0;outline-offset:1px}
+#q::placeholder{color:var(--soft);opacity:1}
+#home{height:48px;padding:0 16px;border:1.5px solid var(--red);background:none;color:var(--red);font-weight:700;white-space:nowrap}
+#res{position:absolute;inset-inline:0;top:52px;margin:0;padding:0;list-style:none;background:#fff;border:1.5px solid var(--red);max-height:min(52vh,420px);overflow:auto;box-shadow:0 10px 24px #2b121633}
+#res button{display:block;width:100%;min-height:48px;padding:6px 14px;text-align:start;background:none;border:0;border-bottom:1px solid #eadfda;line-height:1.5}
+#res button:hover,#res button:focus-visible{background:#f4e6df;outline-offset:-3px}
+#res b{color:var(--red)}#res li.n{padding:8px 14px;color:var(--soft);font-size:18px}
+#nasab{margin:6px 0 0;min-height:60px;line-height:30px;text-align:center;text-wrap:balance;font-size:18.5px}
+@media(min-width:820px){#nasab{min-height:30px;font-size:21px}h1{line-height:1.25}}
+#nasab b{color:var(--red)}
+main{padding:34px 16px 0;max-width:1240px;margin:auto;position:relative}
+#q::-webkit-search-cancel-button{filter:grayscale(1)}
+.d{font-size:.68em;font-weight:500;opacity:.92}
+/* الجوال: قائمة */
+.list,.list ul{list-style:none;margin:0;padding:0}
+.list ul{margin-inline-start:9px;padding-inline-start:11px}
+.list li{position:relative;padding-top:8px}
+.list ul>li::before{content:"";position:absolute;inset-inline-start:-11px;top:0;width:11px;height:33px;border-inline-start:3px solid var(--l);border-bottom:3px solid var(--l)}
+.list ul>li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:-11px;top:0;bottom:0;border-inline-start:3px solid var(--l)}
+.p{background:var(--c);color:var(--t);border:1.5px solid var(--o);font-weight:700}
+.list .p{display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:2px 12px;text-align:start;font-size:23px;line-height:1.4;box-shadow:inset 0 0 0 3px var(--c),inset 0 0 0 4px var(--i)}
+.list .p span{white-space:nowrap}
+.list .p .c{margin-inline-start:auto;font-size:17px;font-weight:500;white-space:nowrap}
+.list .p svg{flex:none;width:14px;height:14px;transition:transform .2s}
+.p[aria-expanded=true] svg{transform:rotate(180deg)}
+.list .sel{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:400px){.list ul{margin-inline-start:7px;padding-inline-start:9px}.list ul>li::before,.list ul>li:not(:last-child)::after{inset-inline-start:-9px}.list ul>li::before{width:9px}.list .p{padding:2px 10px;gap:6px}}
+/* اللاب: شجرة بالعرض */
+.gen{display:flex;justify-content:center;align-items:flex-start;gap:20px;margin-bottom:62px;position:relative}
+.gen:last-child{margin-bottom:0}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gen .w{position:relative;width:var(--s);display:grid;justify-items:center}
+.gen .p{width:100%;padding:0;position:relative;font-size:calc(var(--s)*.25);line-height:1.05;box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 5.2px var(--i)}
+.gen .f{aspect-ratio:1;border-radius:50%;display:grid;align-content:center;justify-items:center;gap:calc(var(--s)*.07)}
+.gen .f .d,.gen .leaf .d{font-size:.62em}.gen .two{font-size:calc(var(--s)*.215);gap:calc(var(--s)*.045);line-height:1}.gen .leaf{gap:5px}.gen .d{order:-1}
+.p{position:relative}.list .d{order:-1}.gen .ab{font-size:calc(var(--s)*.195)}
+.gen .leaf{min-height:50px;padding:7px 4px;display:grid;justify-items:center;align-content:center}
+.gen .c{margin-top:7px;font-size:17px;line-height:1.3;color:var(--soft);background:var(--paper);padding:0 5px;position:relative;white-space:nowrap}
+.gen .on .c{visibility:hidden}
+.gen .sc{position:absolute;inset:calc(var(--s)*-.085);aspect-ratio:1;width:calc(var(--s)*1.17);overflow:visible}
+.gen .f:hover,.gen .leaf:hover{filter:brightness(1.06)}
+.gen .leaf.sel{outline:3px solid var(--ink);outline-offset:3px}
+.gen:last-child:not(:first-of-type){animation:in .3s}
+@keyframes in{from{opacity:0}}
+#x{height:48px;padding:0 14px;border:1.5px solid var(--red);background:var(--red);color:#fff;font-weight:700}
+.note{text-align:center;color:var(--soft);font-size:18px;margin:44px 16px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="band"></div>
+<header><p>﴿وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا﴾</p><h1>شجرة عائلة مرتجى</h1></header>
+<div class="bar"><div class="in">
+<div class="row"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="البحث في الشجرة" placeholder="الاسم واسم الأب"><button id="home">البداية</button><button id="x">إغلاق</button></div>
+<ul id="res" hidden></ul><p id="nasab" aria-live="polite"></p></div></div>
+<main id="tree"></main>
+<p class="note">/*NOTE*/</p>
+<div class="band end"></div>
+<script>
+{
+// كل سطر: [الاسم، رقم الأب، متوفى]
+const DATA=/*DATA*/;
+const P=DATA.map(([name,p,dead],id)=>({id,name,dead,k:[]}));
+P.forEach((n,i)=>{const p=DATA[i][1];n.p=p<0?null:P[p];n.g=n.p?n.p.g+1:1;if(n.p)n.p.k.push(n)});
+const $=i=>document.getElementById(i),tree=$('tree'),q=$('q'),res=$('res'),wide=matchMedia('(min-width:820px)');
+const FILL=['','#2b1216','#541521','#74202c','#933a3c','#ad5b52','#c4826f','#d7a994','#e6cdbb','#f8f3ec','#ffffff'],
+ LINE=['','#2b1216','#541521','#74202c','#933a3c','#ad5b52','#b97462','#bd8371','#bd8371','#bd8371','#bd8371'];
+const g9=g=>Math.min(g,10),line=n=>LINE[g9(n.g)];
+const skin=n=>`--c:${FILL[g9(n.g)]};--t:${n.g<6?'#f8f6f1':'#1b1a1c'};--o:${line(n)};--i:${n.g<6?'#f3f2eeaa':line(n)}`;
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const chain=n=>{const a=[];for(;n;n=n.p)a.push(n);return a};
+const sons=c=>c==1?'ابن واحد':c==2?'ابنان':c<11?c+' أبناء':c+' ابنًا';
+const ARW='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 4.5l5 5 5-5"/></svg>';
+let sel=P[0],open=true;
+
+const attrs=(n,on)=>`id="n${n.id}" data-id="${n.id}" style="${skin(n)}"${n.k.length?` aria-expanded="${on}"`:''}`;
+const mark=n=>n==sel&&n.p?' sel':'';
+const dead=n=>n.dead?'<span class="d">المرحوم</span>':'';
+function drawList(path){
+ const li=n=>{const on=path.has(n)&&n.k.length>0;
+  return `<li><button class="p${mark(n)}" ${attrs(n,on)}><span>${esc(n.name)}</span>${dead(n)}${n.k.length?`<span class="c">${sons(n.k.length)}</span>${ARW}`:''}</button>${on?`<ul style="--l:${line(n)}">${n.k.map(li).join('')}</ul>`:''}</li>`};
+ tree.innerHTML=`<ul class="list">${li(P[0])}</ul>`}
+
+const scallop=c=>{let d='';const n=16,p=i=>{const a=2*Math.PI*i/n;return(50+45*Math.cos(a)).toFixed(2)+' '+(50+45*Math.sin(a)).toFixed(2)};for(let i=0;i<=n;i++)d+=i?`A9.4 9.4 0 0 1 ${p(i)}`:'M'+p(0);
+ return `<svg class="sc" viewBox="0 0 100 100" aria-hidden="true"><path d="${d}Z" fill="#f3f2ee" stroke="${c}" stroke-width="1.6"/></svg>`};
+function drawWide(path){
+ const rows=[[P[0]]];for(const n of path)if(n.k.length)rows.push(n.k);
+ const W=tree.clientWidth-32;
+ tree.innerHTML='<svg id="wires" aria-hidden="true"></svg>'+rows.map((r,i)=>{
+  const s=Math.min(i?112:148,Math.floor((W-20*(r.length-1))/r.length));
+  return `<div class="gen" style="--s:${s}px">${r.map(n=>{const on=path.has(n),f=n.k.length;
+   return `<div class="w${on?' on':''}">${f&&on?scallop(line(n)):''}<button class="p ${f?'f':'leaf'}${n.name.includes(' ')?f?n.dead?' two':'':' ab':''}${mark(n)}" ${attrs(n,on)}><span>${esc(n.name).replace(' ',f||n.name.length>11?'<br>':'\u00a0')}</span>${dead(n)}</button>${f?`<span class="c">${sons(f)}</span>`:''}</div>`}).join('')}</div>`}).join('');
+ wires(path)}
+function wires(path){
+ const o=tree.getBoundingClientRect(),box=n=>{const r=$('n'+n.id).getBoundingClientRect();return{x:r.left+r.width/2-o.left,t:r.top-o.top,b:r.bottom-o.top,h:r.height}};
+ let d='';for(const n of path){if(!n.k.length)continue;const a=box(n),y0=a.b+a.h*.08,b=n.k.map(box),top=b[0].t,m=y0+(top-y0)*.5;
+  b.forEach((k,i)=>{const e=k.x-a.x,z=Math.sign(e),r=Math.min(12,Math.abs(e)/2),end=path.has(n.k[i])&&n.k[i].k.length?k.t-k.h*.07:k.t;
+   d+=`<path d="M${a.x} ${y0}V${Math.abs(e)<2?end:`${m-r}Q${a.x} ${m} ${a.x+z*r} ${m}H${k.x-z*r}Q${k.x} ${m} ${k.x} ${m+r}V${end}`}" fill="none" stroke="${line(n)}" stroke-width="4"/>`})}
+ $('wires').innerHTML=d}
+
+function draw(){
+ const c=chain(sel),path=new Set(c.slice().reverse());if(!open)path.delete(sel);
+ (wide.matches?drawWide:drawList)(path);
+ $('nasab').innerHTML=sel==P[0]?'اضغط على أي اسم لعرض أبنائه':`${sel.dead?'المرحوم ':''}<b>${esc(sel.name)}</b> ${c.slice(1).map(n=>'بن '+esc(n.name)).join(' ')} مرتجى`}
+
+const barH=()=>document.querySelector('.bar').offsetHeight;
+// نُبقي الاسم المضغوط مكانه، ثم نُظهر أبناءه
+function show(n,isOpen,jump){
+ const was=$('n'+n.id)?.getBoundingClientRect().top;sel=n;open=isOpen;draw();
+ const el=$('n'+n.id);el.focus({preventScroll:true});
+ let t=el.getBoundingClientRect().top;
+ if(jump||was==null){scrollBy(0,t-Math.max(barH()+24,innerHeight*.38))}
+ else{scrollBy(0,t-was)}
+ t=el.getBoundingClientRect().top;
+ const kids=open&&n.k.length?$('n'+n.k.at(-1).id).getBoundingClientRect().bottom+(wide.matches?46:16):0;
+ const by=Math.min(kids-innerHeight,t-barH()-(wide.matches?24:12));
+ if(by>0)scrollBy({top:by,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+tree.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const n=P[b.dataset.id];show(n,b.getAttribute('aria-expanded')!='true')});
+$('x').onclick=()=>parent.treeBack();document.addEventListener('keydown',e=>{if(e.key=='Escape'&&res.hidden)parent.treeBack()});
+$('home').onclick=()=>{q.value='';find();sel=P[0];open=true;draw();scrollTo({top:0})};
+
+// بحث: الاسم ثم أسماء الآباء بالترتيب، بدون حساسية للهمزات والتاء المربوطة
+const norm=s=>s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/عبد\s+/g,'عبد').replace(/(^|\s)(بن|ابن)(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+const KEY=P.map(n=>chain(n).map(a=>norm(a.name)).join(' ')+' '+norm('مرتجى'));
+let hits=[];
+function find(){const v=norm(q.value);res.hidden=!v;if(!v)return;
+ hits=P.filter(n=>KEY[n.id].startsWith(v)).sort((a,b)=>(norm(b.name)==v)-(norm(a.name)==v));
+ res.innerHTML=hits.length?`<li class="n">${hits.length>40?`${hits.length} نتيجة، أضف اسم الأب والجد للتحديد`:`عدد النتائج: ${hits.length}`}</li>`+hits.slice(0,40).map(n=>`<li><button data-r="${n.id}"><b>${esc(n.name)}</b> ${chain(n).slice(1,5).map(a=>'بن '+esc(a.name)).join(' ')}</button></li>`).join('')
+  :'<li class="n">لا يوجد اسم مطابق. اكتب الاسم ثم اسم الأب.</li>';res.scrollTop=0}
+const pick=n=>{q.value='';res.hidden=true;q.blur();show(n,true,true)};
+q.oninput=find;q.onfocus=find;
+q.onkeydown=e=>{if(e.key=='Enter'&&!res.hidden&&hits[0])pick(hits[0]);if(e.key=='Escape'&&!res.hidden){res.hidden=true;e.stopPropagation()}};
+res.onclick=e=>{const b=e.target.closest('[data-r]');if(b)pick(P[b.dataset.r])};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.in'))res.hidden=true});
+
+// شريط التطريز: معينات ونجوم ثمانية بغرزة ×
+function band(){
+ const S=wide.matches?2.3:1.9,W=56,H=45,st={'#74202c':new Set(),'#1b1a1c':new Set(),'#ad5b52':new Set()},[R,K,L]=Object.keys(st);
+ const X=(c,i,j)=>st[c].add((i+W)%W+','+j),C=19;
+ for(let i=0;i<W;i++){for(const y of[2,36,38])X(R,i,y);X(R,i,40+Math.abs(i%8-4))}
+ [14,42].forEach((x,z)=>{for(let a=-14;a<=14;a++)for(let b=-14;b<=14;b++){const A=Math.abs(a),B=Math.abs(b),m=Math.max(A,B),n=Math.min(A,B),d=A+B;
+  if(d==14)X(R,x+a,C+b);if(n>=1&&n<=4&&m-n>=1&&m-n<=4&&d<12)X(z?L:R,x+a,C+b);if(d==0||(n==0&&m==7))X(K,x+a,C+b)}});
+ for(const x of[0,28])for(const s of[-1,1])for(let h=0;h<9;h++){const w=[0,1,2,1,2,3,2,3,4][h];for(let v=-w;v<=w;v++)if(h%3==2&&v==0)X(K,x,C+s*(4+h));else if((h+v)%2==0||Math.abs(v)==w)X(R,x+v,C+s*(4+h))}
+ let o='';for(const c in st){let d='';for(const v of st[c]){const[i,j]=v.split(',');d+=`M${+i+.14} ${+j+.14}l.72 .72m0-.72l-.72 .72`}o+=`<path d="${d}" stroke="${c}" stroke-width=".33" stroke-linecap="round" fill="none"/>`}
+ const u=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W*S}" height="${H*S}" viewBox="0 0 ${W} ${H}">${o}</svg>`)}")`;
+ document.querySelectorAll('.band').forEach(e=>{e.style.height=H*S+'px';e.style.backgroundImage=u})}
+
+wide.addEventListener('change',()=>{band();draw()});
+let lastW=0;const ro=new ResizeObserver(()=>{if(tree.clientWidth!=lastW){lastW=tree.clientWidth;if(wide.matches)draw()}});
+band();draw();ro.observe(tree);
+document.fonts?.ready.then(()=>{if(wide.matches&&$('wires'))draw()});
+}
+<\/script></body></html>
+</script>
 <script>
 let token=null, adminToken=null, V=null;
 const $=id=>document.getElementById(id);
@@ -363,18 +548,35 @@ function busy(btn,on){if(!btn)return;btn.disabled=on;
   if(on){btn.dataset.t=btn.innerHTML;btn.innerHTML='<span class="spin"></span> جاري التحميل…'}else if(btn.dataset.t){btn.innerHTML=btn.dataset.t}}
 // رابط خادم Google Apps Script (Web App)
 const API_URL="https://script.google.com/macros/s/AKfycby83SDt2iqwyNsZbGilQJmDnfPVwzEz_SGcLFNPqnf3YbqORsdX1-LvX884w0Bo2eBw/exec";
+// وقت الضغط: تُعاد المحاولة تلقائياً مع رسالة انتظار. طلبات القراءة تُعاد دائماً، أما طلبات الحفظ فلها رقم (rid)
+// يمنع الخادم من تنفيذها مرتين، ولا تُعاد بعد انقطاع إلا إذا كان الخادم يدعم ذلك (rq في رده)
+const READS=new Set(["login","getView","getPlaces","adminLogin","adminMe","adminList","adminLog","adminSearch","adminStats","adminNotes","adminComs","adminSys","adminSmsCheck","adminCands","councilBallots","councilRoll","councilCands","councilReceiptOk","electionBar","adminCouncil","adminRoll","adminCouncilPhotos","familyTree"]);
+const RETRY=[2000,4000,7000,10000,14000],BUSY="ما زال الضغط على الموقع كبيراً. يُرجى المحاولة بعد دقائق قليلة.";
+let RQ=false,waiting=0;
+function waitBox(d){waiting+=d;$("waitBox").classList.toggle("hidden",!waiting)}
+const rid32=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
 function call(fn,args,btn,errEl,onOk,onFail){
   busy(btn,true); if(errEl)errEl.textContent="";
+  const read=READS.has(fn),quiet=fn=="electionBar"||fn=="adminCouncilPhotos",sess=args[0]&&(args[0]===token||args[0]===adminToken)?args[0]:null;
+  const body=JSON.stringify(read?{fn,args}:{fn,args,rid:rid32()});
   const fail=m=>{busy(btn,false);if(fn!="electionBar")loader(false);
     m=String(m||"حدث خطأ، يُرجى المحاولة مرة أخرى.").replace(/^(Error|خطأ):\s*/,"");
-    if(/انتهت الجلسة|غير مصرح/.test(m)){clearSess();token=adminToken=null;show("login");drawBar(PB);$("err").textContent=m;return}
+    if(/انتهت الجلسة|غير مصرح/.test(m)){clearSess();treeClose();token=adminToken=null;show("login");drawBar(PB);$("err").textContent=m;return}
     if(onFail)onFail(m); else if(errEl)errEl.textContent=m;
     else document.querySelectorAll(".panel:not(.hidden) .empty").forEach(x=>{if(x.textContent.startsWith("جاري"))x.textContent=m});};
+  const again=(n,safe,m)=>{
+    if(!safe||n>=(quiet?1:RETRY.length)||navigator.onLine===false){fail(m);return}
+    if(!quiet)waitBox(1);
+    setTimeout(()=>{if(!quiet)waitBox(-1);
+      if(sess&&sess!==token&&sess!==adminToken){busy(btn,false);return} // خرج من حسابه أثناء الانتظار
+      go(n+1)},RETRY[n]*(.8+Math.random()*.5))};
   // text/plain حتى لا يرسل المتصفح طلب تحقق مسبق (CORS preflight)
-  fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args}),credentials:"omit"})
-    .then(r=>r.json())
-    .then(res=>{ if(res&&res.ok){busy(btn,false);onOk(res.data)} else fail(res&&res.error); })
-    .catch(()=>fail("تعذّر الاتصال بالخادم. تأكد من الاتصال بالإنترنت وحاول مرة أخرى."));
+  const go=n=>fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body,credentials:"omit"}).then(r=>r.json()).then(res=>{
+      if(res&&res.rq)RQ=true;
+      if(res&&res.busy){again(n,true,BUSY);return}
+      try{if(res&&res.ok){busy(btn,false);onOk(res.data)}else fail(res&&res.error)}catch(e){console.error(e);fail()}
+    },()=>again(n,read||RQ,"تعذّر الاتصال بالخادم. تأكد من الاتصال بالإنترنت وحاول مرة أخرى."));
+  go(0);
 }
 // حفظ الجلسة داخل نفس التبويب، حتى لا يُطلب الدخول عند إعادة تحميل الصفحة.
 // تُمسح عند تسجيل الخروج أو إغلاق التبويب.
@@ -475,7 +677,7 @@ function card(q,isMe){
 function openEdit(id){finTry=0;$("doneErr").textContent="";$("eb"+id).classList.add("hidden");$("ebox"+id).classList.remove("hidden")}
 function render(){
   if(!PL){loadPlaces(()=>render());}
-  drawBar(V.bar);renderCouncil();renderCand();
+  drawBar(V.bar);renderCouncil();renderCand();treeCard();
   $("frozenBox").classList.toggle("hidden",!V.frozen);
   $("doneBtn").textContent=V.frozen?"تسجيل الخروج":"انتهاء التعديلات وتسجيل الخروج";
   $("meCard").innerHTML=card(V.me,true);
@@ -582,8 +784,8 @@ function setPass(){
   call("adminSetPass",[spToken,p],$("spBtn"),e,r=>{spToken=null;eyesOff();$("sp1").value=$("sp2").value="";enterAdmin(r)});
 }
 // صفحات اللوحة المتاحة لصاحب الحساب (الخادم يفحص الصلاحية في كل طلب أيضاً)
-const TAB_KEYS=["adds","log","search","stats","notes","cands","council"], SUP_TABS=["coms","sys"];
-const canSee=t=>!!ME&&(SUP_TABS.includes(t)?ME.sup:ME.perms[t]>0), canDo=t=>!!ME&&ME.perms[t]>1;
+const TAB_KEYS=["adds","log","search","stats","notes","cands","council","tree"], SUP_TABS=["coms","sys"];
+const canSee=t=>!!ME&&(SUP_TABS.includes(t)?ME.sup:t=="tree"?!!ME.tree:ME.perms[t]>0), canDo=t=>!!ME&&ME.perms[t]>1;
 function setMe(me){ME=me;
   $("adminTitle").textContent=me.name;$("adminCom").textContent=me.sup?"لوحة الإدارة":"لوحة "+(me.coms.join(" و")||"اللجان");
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("hidden",!canSee(b.dataset.t)));
@@ -601,6 +803,7 @@ function tab(t,pre){
   if(t=="stats"){$("statsBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminStats",[adminToken],null,null,renderStats);}
   if(t=="coms"){$("comsBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminComs",[adminToken],null,null,renderComs);}
   if(t=="sys"){$("sysBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminSys",[adminToken],null,null,renderSys);}
+  if(t=="tree"){$("treeAdm").innerHTML='<div class="empty" style="margin-top:14px">جاري التحميل…</div>';call("familyTree",[adminToken],null,null,treeAdm);}
   if(t=="search")setTimeout(()=>$("q").focus(),50);
   if(t=="cands"){$("candsBox").innerHTML='<div class="empty">جاري التحميل…</div>';call("adminCands",[adminToken],null,null,renderCands);}
   if(t=="council"){$("councilAdm").innerHTML='<div class="empty" style="margin-top:14px">جاري التحميل…</div>';call("adminCouncil",[adminToken],null,null,renderNC);}
@@ -916,9 +1119,10 @@ function obSend(b){const type=$("obType").value,who=$("obWho").value.trim().repl
 function candsCard(c){return `<div class="card cand">${nTitle("المترشحون لمجلس العائلة",c)}<div class="hint">عدد المترشحين المقبولين: <b>${c.cands}</b>.</div>
    ${PC?"":'<button class="edit-btn" onclick="pcLoad(this)">التعرّف على المترشحين</button>'}<div class="err" id="pcErr"></div><div id="pcOut"></div></div>`}
 function pcLoad(b){call("councilCands",[token],b,$("pcErr"),r=>{PC=r;b.classList.add("hidden");pcList()})}
+const nick=x=>x.nick?` <span class="nk">(${esc(x.nick)})</span>`:"";
 const okPh=p=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p||"")?p:"";
 const phHTML=(p,n)=>okPh(p)?`<img class="ph" src="${p}" alt="">`:`<div class="av">${esc((n||"؟").trim()[0])}</div>`;
-function pcList(){$("pcOut").innerHTML=PC.map(x=>`<div class="pc"><div class="phead">${phHTML(x.ph,x.n)}<div class="name">${esc(x.n)}</div></div>${x.f.map(f=>`<div class="hint"><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join("")}</div>`).join("")}
+function pcList(){$("pcOut").innerHTML=PC.map(x=>`<div class="pc"><div class="phead">${phHTML(x.ph,x.n)}<div class="name">${esc(x.n)}${nick(x)}</div></div>${x.f.map(f=>`<div class="hint"><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join("")}</div>`).join("")}
 // تصغير الصورة على الجهاز إلى 240×240 قبل الإرسال
 function phPick(inp){const f=inp.files[0],e=$("nErr2");inp.value="";if(!f)return;e.textContent="";
   const u=URL.createObjectURL(f),im=new Image(),bad=()=>{URL.revokeObjectURL(u);e.textContent="تعذّر فتح الصورة. يُرجى اختيار صورة أخرى."};
@@ -1054,12 +1258,12 @@ function voteCard(c){
   if(nMode=="vcheck"&&fails)return box(nTitle("لا يمكنك التصويت حالياً",c)+`<div class="hint">شروط التصويت:</div>${checksHTML(v.checks)}${fixBtn(v.checks)}<button class="link" onclick="nGo('')">رجوع</button>`);
   if(nMode=="list"&&!fails)return box(nTitle(T,c)+`<div class="hint">اختر ${v.max==1?"اسماً واحداً":`من اسم واحد إلى <b>${v.max}</b> أسماء كحد أقصى`}.</div>
     <div class="vcount" id="vCnt"></div>
-    ${v.list.map((x,i)=>`<div class="vrow"><label class="chk"><input type="checkbox" class="vpick" value="${i}"${NP.includes(i)?" checked":""} onchange="vPick(this)"><b>${esc(x.n)}</b></label>
+    ${v.list.map((x,i)=>`<div class="vrow"><label class="chk"><input type="checkbox" class="vpick" value="${i}"${NP.includes(i)?" checked":""} onchange="vPick(this)"><span><b>${esc(x.n)}</b>${nick(x)}</span></label>
       ${x.f.length?`<details><summary>نبذة عن المترشح</summary>${x.f.map(f=>`<div class="hint"><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join("")}</details>`:""}</div>`).join("")}
     <button class="done" id="nNext" onclick="vNext()">متابعة</button><div class="err" id="nErr2"></div>
     <button class="link" onclick="nGo('')">رجوع</button>`);
   if(nMode=="votp"&&!fails&&NP.length)return box(nTitle("تأكيد التصويت",c)+`<div class="hint">الأسماء التي اخترتها (${NP.length}):</div>
-    <ul class="ck">${NP.map(i=>`<li><span>${esc(v.list[i].n)}</span></li>`).join("")}</ul>
+    <ul class="ck">${NP.map(i=>`<li><span>${esc(v.list[i].n)}${nick(v.list[i])}</span></li>`).join("")}</ul>
     <div class="note">التصويت سرّي، ولا يمكن تغيير الاختيار بعد التأكيد.</div>`+otpHTML("تأكيد التصويت","list","vSend"));
   return box(nTitle(T,c)+`<div class="hint">التصويت مفتوح حتى <b>${dmy(v.end)}</b>. التصويت سرّي ولمرة واحدة.</div><button onclick="nGo('${fails?"vcheck":"list"}')">التصويت الآن</button>`);
 }
@@ -1073,7 +1277,7 @@ function vSend(){if($("nGoBtn").disabled)return;const code=nCodeOk();if(!code)re
   call("councilVote",[token,NP,V.council.vote.ver,code,rcNew(n)],$("nGoBtn"),$("nErr2"),r=>{nReset();V=r.view;render();$("councilBox").scrollIntoView({behavior:"smooth"})},m=>{
     if(/رقم الإيصال مستعمل/.test(m)){rcSet(n,"");$("nErr2").textContent=m;return}
     // انقطاع الاتصال، أو صوت حُفظ في محاولة سابقة لم يصل ردها: التأكد من الخادم قبل أي محاولة أخرى
-    if(/تعذّر الاتصال|مسبقاً|تغيّرت قائمة/.test(m)){
+    if(/تعذّر الاتصال|الضغط|مسبقاً|تغيّرت قائمة/.test(m)){
       const chg=/تغيّرت/.test(m);
       call("getView",[token],$("nGoBtn"),null,x=>{const o=x.council&&x.council.vote;V=x;
         if(o&&o.voted){call("councilReceiptOk",[token,rcGet(n)],null,null,y=>{if(!y)rcSet(n,"");nReset();render()},()=>{nReset();render()});return}
@@ -1135,7 +1339,7 @@ function renderNC(r){
     <div class="row2"><div><label>بدء التصويت</label><input type="date" id="neVStart" value="${esc(s.vStart)}"></div><div><label>انتهاء التصويت</label><input type="date" id="neVEnd" value="${esc(s.vEnd)}"></div></div>
     <div class="row2"><div><label>عمر المترشح</label><input id="neAge" inputmode="numeric" maxlength="2" value="${esc(s.minAge)}"${lock}></div><div><label>عدد المقاعد</label><input id="neSeats" inputmode="numeric" maxlength="2" value="${esc(s.seats)}"${lock}></div><div><label>أسماء الناخب</label><input id="neMax" inputmode="numeric" maxlength="2" value="${esc(s.max)}"${lock}></div></div>
     <label class="sw"><span>نشر كشف الناخبين</span><input type="checkbox" id="neRoll"${s.rollOn?" checked":""}${r.roll&&r.roll.frozen||r.started?" disabled":""}></label>
-    <div class="row2"><div><label>تاريخ نشر الكشف</label><input type="date" id="neRS" value="${esc(s.rStart||"")}"${r.roll&&r.roll.frozen?" disabled":""}></div><div><label>آخر يوم للاعتراضات</label><input type="date" id="neRE" value="${esc(s.rEnd||"")}"${r.roll&&r.roll.frozen?" disabled":""}></div></div>
+    <div class="row2"><div><label>تاريخ نشر الكشف</label><input type="date" id="neRS" value="${esc(s.rStart||"")}"${r.roll&&r.roll.frozen?" disabled":""}></div><div><label>آخر يوم للاعتراضات وإغلاق الكشف</label><input type="date" id="neRE" value="${esc(s.rEnd||"")}"${r.roll&&r.roll.frozen?" disabled":""}></div></div>
     <div class="hint" id="neRHint"></div>
     ${r.test&&r.roll&&!r.roll.frozen?`<button class="edit-btn" onclick="ncSure(this,'adminRollFreeze','اضغط مرة أخرى لتثبيت الكشف')">تثبيت الكشف الآن (للتجربة)</button>`:""}
     <label class="sw"><span>نشر صفحة المترشحين للناخبين</span><input type="checkbox" id="neCP"${s.candPub?" checked":""}></label>
@@ -1159,10 +1363,10 @@ function renderNC(r){
 }
 // اقتراح مواعيد الكشف: النشر قبل التصويت بـ 14 يوماً (المادة 25)، و7 أيام للاعتراضات. كلها قابلة للتعديل
 const addDays=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
-function rollDates(fill){const v=$("neVStart").value,a=$("neRS"),b=$("neRE"),h=$("neRHint");if(!v){h.textContent="العمر في الكشف يُحسب في أول يوم من التصويت، لذلك يُرجى إدخال تاريخ بدء التصويت أولاً.";return}
+function rollDates(fill){const v=$("neVStart").value,a=$("neRS"),b=$("neRE"),h=$("neRHint");if(!v){h.textContent="يُرجى إدخال تاريخ بدء التصويت أولاً.";return}
   if(fill&&!a.value&&!b.value&&!a.disabled){const t=addDays(new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),0),mx=(x,y)=>x>y?x:y;a.value=mx(addDays(v,-14),t);b.value=mx(addDays(v,-8),t)}
   const n=a.value?Math.round((Date.parse(v)-Date.parse(a.value))/864e5):null;
-  h.textContent=n===null?"":n<14?`الكشف يُنشر قبل التصويت بـ ${n} يوم. المادة 25 تطلب 14 يوماً.`:"بعد آخر يوم للاعتراضات يُثبَّت الكشف تلقائياً.";h.classList.toggle("warnTxt",n!==null&&n<14)}
+  h.textContent=n===null?"":n<14?`الكشف يُنشر قبل التصويت بـ ${n} يوم. المادة 25 تطلب 14 يوماً.`:"بعد آخر يوم للاعتراضات يُثبَّت الكشف تلقائياً. الناخب هو من أتم 18 سنة حتى ذلك اليوم.";h.classList.toggle("warnTxt",n!==null&&n<14)}
 function obDecide(b,i,st){const x=NC.objs[i],e=$("obE"+i),rep=$("obR"+i)?$("obR"+i).value.trim():"",id=$("obId"+i)?$("obId"+i).value.trim():"";
   if(st!="قيد المراجعة"&&rep.length<3){e.textContent="يُرجى كتابة الرد على الاعتراض.";return}
   if(st=="مقبول"&&$("obId"+i)&&!id){e.textContent="يُرجى كتابة رقم هوية الشخص.";return}
@@ -1238,17 +1442,24 @@ function memAct(el){const a=el.dataset.a,box=el.closest(".logi"),err=box.querySe
   call("adminMemberAct",[adminToken,el.dataset.u,a,a=="coms"?comsOn(box):a=="perms"?ownOn(box):null],el,err,renderComs)}
 
 // ===== الإعدادات (الحساب الرئيسي) =====
-function trialSave(b){call("adminTrialComs",[adminToken,[...document.querySelectorAll("#trComs input:checked")].map(x=>x.value)],b,$("trErr"),r=>{renderSys(r);$("trOk").textContent="تم الحفظ."})}
+function trialSave(b){const m={};document.querySelectorAll("#trComs [data-f]").forEach(d=>m[d.dataset.f]=[...d.querySelectorAll("input:checked")].map(x=>x.value));
+  call("adminTrialComs",[adminToken,m],b,$("trErr"),r=>{renderSys(r);$("trOk").textContent="تم الحفظ."})}
+function treeOpen(b,on){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط مرة أخرى للتأكيد";return}
+  call("adminTreeOpen",[adminToken,on],b,$("toErr"),renderSys)}
 function renderSys(r){
   $("sysBox").innerHTML=`<div class="card" style="margin-top:14px"><div class="card-title">تحديث البيانات</div>
     <div>الحالة: ${r.frozen?'<span class="tag no">متوقف</span>':'<span class="tag done">يعمل</span>'}</div>
     <div class="hint">عند الإيقاف لا يستطيع الأفراد تعديل بياناتهم أو إضافة أفراد، ويبقى الدخول والاطلاع. ويمكنك أنت تعديل رقم الجوال ومكان الإقامة لأي فرد من صفحة «بحث». التصويت الحقيقي لا يُفتح إلا بعد الإيقاف.</div>
     <button class="${r.frozen?"done":"sec2"}" id="fzBtn" onclick="freeze(this,${!r.frozen})">${r.frozen?"تشغيل تحديث البيانات":"إيقاف تحديث البيانات"}</button><div class="err" id="fzErr"></div></div>
-   ${r.trial?`<div class="card"><div class="card-title">الوضع التجريبي</div>
-    <div class="hint">أي ميزة في الوضع التجريبي تظهر فقط لأعضاء اللجان التي تحددها هنا، ولك أنت دائماً. إذا لم تحدد أي لجنة، فلن تظهر لأحد غيرك.</div>
-    <div id="trComs">${r.trial.coms.map(c=>`<label class="chk"><input type="checkbox" value="${esc(c.n)}"${c.on?" checked":""}><span>${esc(c.n)} <small class="hint">(الأعضاء: ${c.all}${c.bad?`، منهم ${c.bad} بلا رقم هوية صحيح`:""})</small></span></label>`).join("")}</div>
+   ${r.trial&&r.trial.feats?`<div class="card"><div class="card-title">الوضع التجريبي</div>
+    <div class="hint">حدّد لكل ميزة اللجان التي تجرّبها. الميزة في الوضع التجريبي تظهر فقط لأعضاء لجانها، ولك أنت دائماً.</div>
+    <div id="trComs">${r.trial.feats.map(f=>`<div class="trf" data-f="${f.k}"><b>${esc(f.n)}</b> ${f.on?'<span class="tag pend">تجريبي</span>':f.k=="tree"?'<span class="tag done">مفتوحة للجميع</span>':'<span class="tag">الوضع التجريبي متوقف</span>'}
+      ${r.trial.coms.map(c=>`<label class="chk"><input type="checkbox" value="${esc(c.n)}"${f.coms.includes(c.n)?" checked":""}><span>${esc(c.n)} <small class="hint">(الأعضاء: ${c.all}${c.bad?`، منهم ${c.bad} بلا رقم هوية صحيح`:""})</small></span></label>`).join("")}</div>`).join("")}</div>
     ${r.trial.me?"":'<div class="note">رقم هويتك غير مكتوب في العمود D بورقة «اللجنة»، لذلك لن تظهر لك التجربة عند الدخول كفرد من العائلة.</div>'}
-    <button class="edit-btn" id="trBtn" onclick="trialSave(this)">حفظ لجان التجربة</button><div class="err" id="trErr"></div><div class="hint" id="trOk"></div></div>`:""}
+    <button class="edit-btn" id="trBtn" onclick="trialSave(this)">حفظ لجان التجربة</button><div class="err" id="trErr"></div><div class="hint" id="trOk"></div></div>
+   <div class="card"><div class="card-title">شجرة العائلة</div>${(o=>`<div>الحالة: ${o?'<span class="tag done">مفتوحة للجميع</span>':'<span class="tag pend">وضع تجريبي</span>'}</div>
+    <div class="hint">عند فتحها تظهر الشجرة لكل من يدخل إلى حسابه من أفراد العائلة.</div>
+    <button class="${o?"sec2":"edit-btn"}" id="toBtn" onclick="treeOpen(this,${!o})">${o?"إرجاعها إلى الوضع التجريبي":"فتح الشجرة لكل أفراد العائلة"}</button>`)(!r.trial.feats.find(f=>f.k=="tree").on)}<div class="err" id="toErr"></div></div>`:""}
    <div class="card"><div class="card-title">رسائل رمز التحقق (SMS)</div>
     <div>بيانات حساب MTC: ${r.sms?'<span class="tag done">مضبوطة</span>':'<span class="tag no">غير مضبوطة</span>'}</div>
     ${r.smsLast?`<div class="hint">آخر خطأ في الإرسال: ${esc(r.smsLast)}</div>`:""}
@@ -1265,6 +1476,98 @@ function renderSys(r){
 function freeze(b,on){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط مرة أخرى للتأكيد";return}
   call("adminFreeze",[adminToken,on],b,$("fzErr"),renderSys)}
 
+// ===== شجرة العائلة =====
+// الأسماء تأتي من الخادم بعد فحص الصلاحية، ولا يوجد أي اسم منها في هذا الملف
+let TR=null;
+function treeCard(){const t=V.tree;$("treeBox").innerHTML=t?`<div class="card cand">${nTitle("شجرة العائلة",t)}<div class="hint">ابحث عن اسمك، أو افتح الفروع من الجد إلى الأبناء.</div><button class="edit-btn" onclick="treeLoad(this)">عرض الشجرة</button><div class="err" id="tvErr"></div></div>`:""}
+function treeLoad(b){call("familyTree",[token],b,$("tvErr"),r=>{TR=r;treeShow(V.tree.test)})}
+function treeAdm(r){TR=r;const t=ME.tree&&ME.tree.test;
+  $("treeAdm").innerHTML=`<div class="card" style="margin-top:14px">${nTitle("شجرة العائلة",{test:t})}
+    <div class="hint">عدد الأسماء: <b>${r.list.length}</b>. تتحدّث الشجرة تلقائياً من بيانات الموقع.</div>
+    <button onclick="treeShow(${!!t})">عرض الشجرة</button>
+    ${r.sup?`<button class="edit-btn" id="tiBtn" onclick="treeImage(this,$('tiErr'))">تنزيل الشجرة كصورة</button><div class="hint" style="margin-top:6px">زر الصورة يظهر لك فقط. التنزيل من الكمبيوتر يعطي أوضح مقاس للطباعة.</div><div class="err" id="tiErr"></div>`:""}</div>
+   ${r.sup&&r.loose.length?`<div class="card"><div class="card-title">غير مربوطين بالشجرة (${r.loose.length})</div><div class="hint">ذكور من العائلة لا يصل نسبهم إلى الشجرة، لأن الأب غير مربوط. لإظهار أحدهم، أضف سطراً في ورقة «شجرة العائلة»: رقم جديد، واسمه الأول، ورقم أبيه في الورقة، ورقم هويته.</div>
+    <div class="miss">${r.loose.map(x=>`<div><span>${esc(x[0])}</span><span dir="ltr">${esc(x[1])}</span></div>`).join("")}</div></div>`:""}`}
+function treeShow(test){if($("treeView"))return;
+  const f=document.createElement("iframe");f.id="treeView";f.title="شجرة عائلة مرتجى";
+  f.srcdoc=$("treeSrc").textContent.replace(/<\\\/script/g,"<\/script").replace("/*DATA*/",()=>JSON.stringify(TR.list).replace(/</g,"\\u003c")).replace("/*NOTE*/",test?"نسخة تجريبية، والأسماء قيد المراجعة":"");
+  document.body.appendChild(f);document.documentElement.style.overflow="hidden";f.focus();
+  try{history.pushState({tree:1},"")}catch(e){}}
+function treeClose(){const f=$("treeView");if(!f)return;f.remove();document.documentElement.style.overflow=""}
+// زر الرجوع في الجوال يغلق الشجرة ولا يخرج من الموقع
+addEventListener("popstate",treeClose);
+function treeBack(){history.state&&history.state.tree?history.back():treeClose()};
+if(history.state&&history.state.tree)history.replaceState(null,"");
+// صورة الشجرة الكبيرة للطباعة (الحساب الرئيسي فقط): تُرسم من نفس بيانات الشجرة الحالية
+function treeSVG(list){
+ const P=list.map(([name,p,dead],id)=>({id,name,dead,k:[]}));
+ P.forEach((n,i)=>{const p=list[i][1];n.p=p<0?null:P[p];n.g=n.p?n.p.g+1:1;if(n.p)n.p.k.push(n)});
+ for(let i=P.length-1;i>=0;i--)P[i].sz=1+P[i].k.reduce((a,c)=>a+c.sz,0);
+ const FAM=P[0],cwc=n=>n.k.some(k=>k.k.length)?n.k.reduce((a,k)=>a+cwc(k),0):1,SEC=[];
+ (function f(n){if(n!==FAM&&n.k.length&&cwc(n)<=45&&n.sz>9){SEC.push(n);n.sec=1}else n.k.forEach(f)})(FAM);
+ const INK="#1b1a1c",RED="#74202c",PAPER="#f3f2ee",COL=136,FS=47,BW=COL-10,RR=[150,104,80,62],VS=[350,310,280],M=640,MD="500 ",BD="700 ",FF='"Scheherazade New"';
+ const GC=[0,"#2b1216","#541521","#74202c","#933a3c","#ad5b52","#c4826f","#d7a994","#e6cdbb","#f8f3ec","#ffffff"],GL=[0,"#2b1216","#541521","#74202c","#933a3c","#ad5b52","#b97462","#bd8371","#bd8371","#bd8371","#bd8371"];
+ const g9=n=>Math.min(n.g,10),gc=n=>GC[g9(n)],gl=n=>GL[g9(n)],gt=n=>n.g<6?PAPER:INK;
+ const MC=document.createElement("canvas").getContext("2d");let g="",W=0,H=0,maxY=0,OV=0;
+ const t=(x,y,f,s,c,b)=>g+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${f.toFixed(1)}" fill="${c}"${b?' font-weight="700"':""}>${esc(s)}</text>`;
+ const FT=(s,w,W,HH,cap)=>{MC.font=w+"200px "+FF;const m=MC.measureText(s),a=m.actualBoundingBoxAscent/200,d=m.actualBoundingBoxDescent/200,q=Math.min(W/((m.actualBoundingBoxLeft+m.actualBoundingBoxRight)/200),HH/(a+d),cap);return[q,(a-d)/2*q]};
+ const sham=(x,y,r,n,c)=>{const f=v=>v.toFixed(1),R=2*Math.sin(Math.PI/n)*r*.56;let d="";for(let i=0;i<=n;i++){const a=2*Math.PI*i/n-Math.PI/2+Math.PI/n,p=f(x+r*Math.cos(a))+" "+f(y+r*Math.sin(a));d+=i?`A${f(R)} ${f(R)} 0 0 1 ${p}`:"M"+p}g+=`<path d="${d}Z" fill="${PAPER}" stroke="${c}" stroke-width="4"/>`};
+ function ring(x,y,r,n,lvl){const c=gc(n),tc=gt(n);
+  if(lvl<2){sham(x,y,r,lvl?14:18,gl(n));g+=`<circle cx="${x}" cy="${y}" r="${r*.92}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r*.85}" fill="none" stroke="${PAPER}" stroke-width="2.5"/>`}
+  else g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${gl(n)}" stroke-width="${n.g>6?3:0}"/><circle cx="${x}" cy="${y}" r="${r-6}" fill="none" stroke="${n.g>5?gl(n):tc}" stroke-width="1.8"/>`;
+  const i=n.name.indexOf(" "),w=i<0?[n.name]:[n.name.slice(0,i),n.name.slice(i+1)],R=lvl<2?r*.85:r-6,dy=n.dead?r*.14:0;
+  if(w.length>1){const q=Math.min(FT(w[0],BD,R*1.45,1e4,r*.5)[0],FT(w[1],BD,R*1.5,1e4,r*.5)[0])*(n.dead?.84:1);t(x,y-r*.08+dy*1.3,q,w[0],tc,1);t(x,y+r*.42+dy*.9,q,w[1],tc,1)}
+  else{const q=FT(n.name,BD,R*(n.dead?1.6:1.66),R*(n.dead?.85:.95),r*.8);t(x,y+q[1]+dy,q[0],n.name,tc,1)}
+  if(n.dead)t(x,y-r*(w.length>1?.5:.44),r*(w.length>1?.24:.27),"المرحوم",tc)}
+ const BH=n=>72+(n.dead?28:0);
+ function box(n,x,y){const h=BH(n),c=gc(n),tc=gt(n),dd=n.dead?28:0;g+=`<rect x="${(x-BW/2).toFixed(1)}" y="${y.toFixed(1)}" width="${BW}" height="${h}" fill="${c}" stroke="${gl(n)}" stroke-width="${n.g>6?3:0}"/><rect x="${(x-BW/2+4).toFixed(1)}" y="${(y+4).toFixed(1)}" width="${BW-8}" height="${h-8}" fill="none" stroke="${n.g>5?gl(n):tc}" stroke-opacity=".6" stroke-width="1.6"/>`;
+  const q=FT(n.name,BD,BW-18,1e4,FS*.84)[0];t(x,y+dd+(h-dd)/2+q*.22,q,n.name,tc,1);if(n.dead)t(x,y+31,FS*.42,"المرحوم",tc);return h}
+ function bus(x,y0,ys,kids,w,c){const jy=y0+(ys-y0)*.5,R=Math.min(22,(ys-jy)*.7);kids.forEach(kx=>{const d=kx-x,a=Math.abs(d),q=Math.min(R,a/2),s=Math.sign(d);
+  g+=`<path d="M${x.toFixed(1)} ${y0}V${a<2?ys:(jy-q).toFixed(1)}${a<2?"":`Q${x.toFixed(1)} ${jy} ${(x+s*q).toFixed(1)} ${jy}H${(kx-s*q).toFixed(1)}Q${kx.toFixed(1)} ${jy} ${kx.toFixed(1)} ${(jy+q).toFixed(1)}V${ys}`}" fill="none" stroke="${c}" stroke-width="${w}"/>`})}
+ const isList=n=>n.k.length&&!n.k.some(c=>c.k.length);
+ function wid(n,l=0){const rw=(2*RR[Math.min(l,3)]+24)/COL;if(OV&&n.sec)return n.cw=rw;if(!n.k.length)return n.cw=1;if(isList(n))return n.cw=Math.max(1,rw);return n.cw=Math.max(n.k.reduce((a,c)=>a+wid(c,l+1),0),rw)+.15}
+ function place(n,x0,y,l,W){n.x=x0-W/2;const r=RR[Math.min(l,3)],c=gl(n);if(n.sec&&OV){maxY=Math.max(maxY,y+r);ring(n.x,y,r,n,l);return}
+  if(isList(n)){let yy=y+r+26,y2=yy;const s0=g;g="";n.k.forEach(k=>{y2=yy;yy+=box(k,n.x,yy)+12});g=s0+`<path d="M${n.x} ${y+r-2}V${y2+10}" stroke="${c}" stroke-width="7"/>`+g;maxY=Math.max(maxY,yy)}
+  else if(n.k.length){const sc=W/n.k.reduce((a,k)=>a+k.cw,0),ny=y+VS[Math.min(l,2)],top=ny-RR[Math.min(l+1,3)],xs=[];let q=x0;n.k.forEach(k=>{const w=k.cw*sc;xs.push([k,q-w/2,q,w]);q-=w});
+   bus(n.x,y+r-2,top+3,xs.map(v=>v[1]),l==0?11:l==1?9:7,c);
+   xs.forEach(([k,kx,q,w])=>{if(k.k.length)place(k,q,ny,l+1,w);else{box(k,kx,top);maxY=Math.max(maxY,top+BH(k)+12)}})}
+  maxY=Math.max(maxY,y+r);ring(n.x,y,r,n,l)}
+ const rows=[];let cur=[],cs=0;SEC.forEach(b=>{b.w0=wid(b);if(cur.length&&cs+b.w0>59){rows.push(cur);cur=[];cs=0}cur.push(b);cs+=b.w0+1.5});if(cur.length)rows.push(cur);
+ OV=1;const ow=wid(FAM)*COL;OV=0;
+ W=Math.ceil(Math.max(ow+COL,4200,...rows.map(q=>q.reduce((a,b)=>a+b.w0+1.5,-1.5)*COL))/2)*2+2*M;const cx=W/2,inner=W-2*M;
+ t(cx,960,190,"﴿وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا﴾",RED);t(cx,1530,410,"شجرة عائلة مرتجى",INK,1);
+ OV=1;wid(FAM);const sp=Math.max(1,Math.min(1.55,inner*.94/ow));place(FAM,cx+ow*sp/2,1960,0,ow*sp);OV=0;let y=maxY+130;
+ rows.forEach(q=>{g+=`<path d="M${M} ${y}H${W-M}" stroke="${INK}" stroke-width="3"/><path d="M${M} ${y+11}H${W-M}" stroke="${RED}" stroke-width="2"/>`;
+  const gp=(inner-q.reduce((a,b)=>a+b.w0*COL,0))/q.length;let x=W-M-gp/2,mY=0;q.forEach(b=>{maxY=0;wid(b);t(x-b.w0*COL/2,y+130,84,"فرع "+b.name+" بن "+b.p.name,RED,1);place(b,x,y+350,0,b.w0*COL);mY=Math.max(mY,maxY);x-=b.w0*COL+gp});y=mY+90});
+ H=y+M;
+ // إطار التطريز
+ const Q=28,C0=20,n1=Math.round((W/14-2*C0-1)/Q),GW=2*C0+1+Q*n1,S=W/GW,n2=Math.ceil((H/S-2*C0-1)/Q-.05),GH=2*C0+1+Q*n2;H=GH*S;
+ const st={r:new Set(),k:new Set(),5:new Set()},X=(c,i,j)=>st[c].add(i+","+j);
+ for(const k of[3,36,38]){for(let i=k;i<GW-k;i++){X("r",i,k);X("r",i,GH-1-k)}for(let q=k;q<GH-k;q++){X("r",k,q);X("r",GW-1-k,q)}}
+ const med=(x,y,k)=>{for(let a=-14;a<=14;a++)for(let b=-14;b<=14;b++){const A=Math.abs(a),B=Math.abs(b),m=Math.max(A,B),q=Math.min(A,B),d=A+B;if(d==14)X("r",x+a,y+b);if(q>=1&&q<=4&&m-q>=1&&m-q<=4&&d<12)X(k%2?5:"r",x+a,y+b);if(d==0||(q==0&&m==7))X("k",x+a,y+b)}};
+ const tri=(x,y,dx,dy)=>{for(let h=0;h<9;h++){const w=[0,1,2,1,2,3,2,3,4][h];for(let v=-w;v<=w;v++)if(h%3==2&&v==0)X("k",x+dx*h+dy*v,y+dy*h+dx*v);else if((h+v)%2==0||Math.abs(v)==w)X("r",x+dx*h+dy*v,y+dy*h+dx*v)}};
+ for(let i=0;i<=n1;i++)for(const y of[C0,GH-1-C0])med(C0+i*Q,y,Math.min(i,n1-i));for(let i=1;i<n2;i++)for(const x of[C0,GW-1-C0])med(x,C0+i*Q,Math.min(i,n2-i));
+ for(let i=0;i<n1;i++){const x=C0+Q/2+i*Q;for(const y of[C0,GH-1-C0]){tri(x,y-4,0,-1);tri(x,y+4,0,1)}}
+ for(let i=0;i<n2;i++){const y=C0+Q/2+i*Q;for(const x of[C0,GW-1-C0]){tri(x-4,y,-1,0);tri(x+4,y,1,0)}}
+ for(let i=0;i<=GW-1-82;i++){const z=Math.abs(i%6-3);X("r",41+i,41+z);X("r",41+i,GH-1-41-z)}for(let i=0;i<=GH-1-82;i++){const z=Math.abs(i%6-3);X("r",41+z,41+i);X("r",GW-1-41-z,41+i)}
+ let sd="";const e=(S*.74).toFixed(2);for(const c in st){let d="";for(const v of st[c]){const[i,q]=v.split(",");d+=`M${(i*S+S*.13).toFixed(1)} ${(q*S+S*.13).toFixed(1)}l${e} ${e}m0 -${e}l-${e} ${e}`}sd+=`<path d="${d}" stroke="${c=="r"?RED:c=="k"?INK:GC[5]}" stroke-width="${(S*.33).toFixed(2)}" stroke-linecap="round" fill="none"/>`}
+ return{W,H,body:`<rect width="${W}" height="${H}" fill="${PAPER}"/>`+sd+`<g font-family='${FF}' font-weight="500" text-anchor="middle" direction="rtl">${g}</g>`}}
+const readB64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
+// الخط يُضمَّن داخل الصورة، وإلا رسمها المتصفح بخط آخر
+async function treeFont(){let css=await(await fetch("https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@500;700&display=swap")).text();
+ for(const u of new Set(css.match(/https:[^)]+/g)))css=css.split(u).join(await readB64(await(await fetch(u)).blob()));
+ if(!$("treeFont")){const s=document.createElement("style");s.id="treeFont";s.textContent=css;document.head.appendChild(s)}
+ await Promise.all([500,700].map(w=>document.fonts.load(w+' 40px "Scheherazade New"',"مرتجى ﴿")));return css}
+async function treeImage(btn,e){busy(btn,true);e.textContent="";
+ try{const css=await treeFont(),v=treeSVG(TR.list),url=URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${v.W} ${v.H}" width="${v.W}" height="${v.H}"><style>${css}</style>${v.body}</svg>`],{type:"image/svg+xml"}));
+  const im=new Image();im.src=url;await im.decode();await new Promise(r=>setTimeout(r,300));
+  // أكبر مقاس يسمح به الجهاز: الكمبيوتر أوضح من الجوال
+  const phone=/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));let b=null,k=Math.min(1,16000/Math.max(v.W,v.H),Math.sqrt((phone?16e6:15e7)/(v.W*v.H)));
+  for(let n=0;n<4&&!b;n++,k*=.7){const c=document.createElement("canvas");c.width=Math.round(v.W*k);c.height=Math.round(v.H*k);const x=c.getContext("2d");if(!x)continue;x.drawImage(im,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,"image/png"));c.width=c.height=0;if(b&&b.size<2e4)b=null}
+  URL.revokeObjectURL(url);if(!b)throw 0;
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="mortaja-family-tree.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);busy(btn,false)
+ }catch(x){console.error(x);busy(btn,false);e.textContent="تعذّر إنشاء الصورة. يُرجى المحاولة من الكمبيوتر، مع التأكد من الاتصال بالإنترنت."}}
+
 // شريط الحالة في صفحة الدخول
 call("electionBar",[],null,null,b=>{PB=b;if(!token&&!adminToken&&!getSess())drawBar(b)},()=>{});
 // استرجاع الجلسة بعد إعادة تحميل الصفحة
@@ -1272,10 +1575,10 @@ call("electionBar",[],null,null,b=>{PB=b;if(!token&&!adminToken&&!getSess())draw
   const ss=getSess(); if(!ss)return;
   loader(true);
   if(ss.t=="u"){
-    call("getView",[ss.token],null,null,v=>{token=ss.token;V=v;loader(false);show("view");render()},()=>{clearSess();loader(false)});
+    call("getView",[ss.token],null,null,v=>{token=ss.token;V=v;loader(false);show("view");render()},m=>{loader(false);$("err").textContent=m});
   }else if(ss.t=="a"){
     call("adminMe",[ss.token],null,null,me=>{adminToken=ss.token;loader(false);setMe(me);show("admin");tab(ss.tab||"adds");
-      if(ss.tab!="adds"&&canSee("adds"))call("adminList",[ss.token],null,null,renderAdmin)},()=>{clearSess();loader(false)});
+      if(ss.tab!="adds"&&canSee("adds"))call("adminList",[ss.token],null,null,renderAdmin)},m=>{loader(false);$("err").textContent=m});
   }
 })();
 $("aPh").addEventListener("input",phoneFilter);
