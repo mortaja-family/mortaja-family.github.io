@@ -1079,7 +1079,7 @@ function drawBar(b){
   $("barBox").innerHTML=!b?"":`<div class="ebar">${b.t.map(x=>`<div>${esc(x.replace(/(\d)-(?=\d)/g,"$1\u2011"))}</div>`).join("")}${b.how?'<button class="link" onclick="$(\'howBox\').classList.toggle(\'hidden\')">كيف أصوّت؟</button>':""}</div>
    ${b.how?`<div class="card hidden" id="howBox"><div class="card-title">كيف أصوّت؟</div>
     <div class="step"><i>1</i><div><b>ادخل إلى حسابك</b>اكتب رقم هويتك وسنة ميلادك، ثم اضغط «التصويت الآن».</div></div>
-    <div class="step"><i>2</i><div><b>اختر المترشحين</b>${b.how==1?"اختر اسماً واحداً":b.how==2?"اختر اسماً أو اسمين":`اختر من اسم واحد إلى ${b.how} أسماء كحد أقصى`}، ثم اضغط «متابعة».</div></div>
+    <div class="step"><i>2</i><div><b>اختر المترشحين</b>${b.how==1?"اختر اسماً واحداً":b.how==2?"اختر اسماً أو اسمين":`اختر من اسم واحد إلى ${b.how} أسماء كحد أقصى`}، ثم اضغط «متابعة».${b.quota?`<br>${qText(b.quota)}`:""}</div></div>
     <div class="step"><i>3</i><div><b>أكّد برمز الجوال</b>يصلك رمز من 6 أرقام في رسالة SMS. اكتبه، ثم اضغط «تأكيد التصويت».</div></div>
     <div class="note">بعد التصويت يظهر لك رقم إيصال، فاحتفظ به. التصويت سرّي ولمرة واحدة، ولا تعطِ رمز الجوال لأحد.</div>
     <button class="link" onclick="$('howBox').classList.add('hidden')">إغلاق</button></div>`:""}`}
@@ -1115,6 +1115,12 @@ function obSend(b){const type=$("obType").value,who=$("obWho").value.trim().repl
   if(type=="add"){go(null);return}
   rollGet(b,()=>{const i=RL.findIndex(x=>x[0].replace(/\s+/g," ")==who);if(i<0){e.textContent="يُرجى اختيار الاسم من القائمة كما هو في الكشف.";return}go(i)})}
 
+// ===== مقاعد أبناء الخارج =====
+// q: { n عدد المقاعد المخصصة, seats كل المقاعد }
+const abTag=x=>x.ab?' <span class="tag">مقيم في الخارج</span>':"";
+const qSeats=n=>n==1?"مقعد مخصص":n==2?"مقعدان مخصصان":n<11?`${n} مقاعد مخصصة`:`${n} مقعداً مخصصاً`;
+const qText=q=>`مقاعد المجلس ${q.seats}، منها ${qSeats(q.n)} لأبناء العائلة المقيمين خارج فلسطين، ${q.n==1?"لصاحب أعلى الأصوات منهم":q.n==2?"لأعلى اثنين منهم في عدد الأصوات":`لأعلى ${q.n} منهم في عدد الأصوات`}. وباقي المقاعد لأعلى الأصوات من جميع المترشحين. وإذا لم يكتمل عدد أبناء الخارج، يذهب المقعد لصاحب أعلى الأصوات بعدهم.`;
+
 // ===== صفحة المترشحين =====
 function candsCard(c){return `<div class="card cand">${nTitle("المترشحون لمجلس العائلة",c)}<div class="hint">عدد المترشحين المقبولين: <b>${c.cands}</b>.</div>
    ${PC?"":'<button class="edit-btn" onclick="pcLoad(this)">التعرّف على المترشحين</button>'}<div class="err" id="pcErr"></div><div id="pcOut"></div></div>`}
@@ -1122,7 +1128,7 @@ function pcLoad(b){call("councilCands",[token],b,$("pcErr"),r=>{PC=r;b.classList
 const nick=x=>x.nick?` <span class="nk">(${esc(x.nick)})</span>`:"";
 const okPh=p=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p||"")?p:"";
 const phHTML=(p,n)=>okPh(p)?`<img class="ph" src="${p}" alt="">`:`<div class="av">${esc((n||"؟").trim()[0])}</div>`;
-function pcList(){$("pcOut").innerHTML=PC.map(x=>`<div class="pc"><div class="phead">${phHTML(x.ph,x.n)}<div class="name">${esc(x.n)}${nick(x)}</div></div>${x.f.map(f=>`<div class="hint"><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join("")}</div>`).join("")}
+function pcList(){$("pcOut").innerHTML=PC.map(x=>`<div class="pc"><div class="phead">${phHTML(x.ph,x.n)}<div class="name">${esc(x.n)}${nick(x)}${abTag(x)}</div></div>${x.f.map(f=>`<div class="hint"><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join("")}</div>`).join("")}
 // تصغير الصورة على الجهاز إلى 240×240 قبل الإرسال
 function phPick(inp){const f=inp.files[0],e=$("nErr2");inp.value="";if(!f)return;e.textContent="";
   const u=URL.createObjectURL(f),im=new Image(),bad=()=>{URL.revokeObjectURL(u);e.textContent="تعذّر فتح الصورة. يُرجى اختيار صورة أخرى."};
@@ -1180,6 +1186,7 @@ function ncandCard(c){
   if(nMode=="check"&&fails)return box(nTitle("لا يمكن التقدّم بطلب الترشح حالياً",c)+`<div class="hint">شروط الترشح:</div>${checksHTML(d.checks)}${fixBtn(d.checks)}<button class="link" onclick="nGo('')">رجوع</button>`);
   if(nMode=="form"&&!fails)return box(nTitle("نموذج الترشح لعضوية مجلس العائلة",c)+`
     <div class="f" style="margin-top:6px"><small>المترشح</small><b>${esc(V.me.n)} — ${esc(V.me.id)}</b></div>
+    ${d.quota?`<div class="hint" style="margin-top:8px">مكان إقامتك المسجّل: <b>${d.abroad?OUTSIDE:INSIDE}</b>. ${d.abroad?`ستُحسب من المترشحين المقيمين في الخارج، ولهم ${qSeats(d.quota.n)} في المجلس.`:"لن تُحسب من المترشحين المقيمين في الخارج."} يُعتمد مكان الإقامة كما هو وقت تقديم الطلب، فإن كان غير صحيح يُرجى تعديله قبل التقديم.</div>`:""}
     ${d.fields.map(nField).join("")}
     <label>صورة شخصية <span class="hint">(اختياري، تظهر للناخبين)</span></label><label class="filebtn">اختيار صورة<input type="file" accept="image/*" onchange="phPick(this)"></label><div id="phPrev" class="phrow"></div>
     <label style="margin-top:16px">التعهدات <span class="req">*</span></label>
@@ -1205,8 +1212,7 @@ function nFill(){const d=V.council.cand;d.fields.forEach(f=>{const e=$("nf_"+f.k
 function nCandNext(){
   NF=nRead();const d=V.council.cand,e=$("nErr2"),bad=d.fields.find(f=>f.req&&!NF.a[f.k]);
   if(bad){e.textContent=`يُرجى تعبئة خانة «${bad.n}».`;return}
-  const alt=d.fields.find(f=>f.only&&NF.a[f.only[0]]==f.only[1]&&!NF.a[f.k]);
-  if(alt){e.textContent="يُشترط في المترشح الثانوية العامة على الأقل، أو خبرة عملية لا تقل عن عشر سنوات.";return}
+  if(d.fields.some(f=>f.bad&&NF.a[f.k]==f.bad)){e.textContent="يُشترط في المترشح الحصول على الثانوية العامة على الأقل.";return}
   if(NF.p.some(x=>!x)){e.textContent="يُرجى الموافقة على جميع التعهدات.";return}
   nSend("council","otp",$("nNext"))}
 function nApply(){if($("nGoBtn").disabled)return;const code=nCodeOk();if(!code)return;
@@ -1233,10 +1239,11 @@ function rcCopy(b,n){const t=rcShow(rcGet(n)),ok=()=>b.textContent="تم الن�
 
 // النتائج المنشورة والتأكد من الورقة برقم الإيصال
 let BL=null;
-const resRows=q=>q.rows.map((x,i)=>`<div class="row"><span style="color:var(--ink)">${i+1}. ${esc(x.n)} ${x.s?`<span class="tag ${x.s=="فائز"?"done":x.by?"no":"pend"}">${x.s}</span>`:""}${x.by?`<br><small class="hint">قريب من الدرجة الأولى لـ ${esc(x.by)}</small>`:""}</span><span>${x.v}</span></div>`).join("");
+const resRows=q=>q.rows.map((x,i)=>`<div class="row"><span style="color:var(--ink)">${i+1}. ${esc(x.n)}${abTag(x)} ${x.s?`<span class="tag ${x.s=="فائز"?"done":x.by?"no":"pend"}">${x.s}</span>`:""}${x.by?`<br><small class="hint">قريب من الدرجة الأولى لـ ${esc(x.by)}</small>`:""}${x.q?'<br><small class="hint">ضمن المقاعد المخصصة لأبناء الخارج</small>':""}</span><span>${x.v}</span></div>`).join("");
 function resCard(c){
   return `<div class="card cand">${nTitle("نتائج انتخابات مجلس العائلة",c)}
    ${c.results.slice().reverse().map(q=>`${c.results.length>1?`<div class="sec" style="margin-top:12px">${q.n>1?`جولة الإعادة (${q.n})`:"الجولة الأولى"}</div>`:""}<div class="hint">المصوّتون: ${q.voters} من ${q.eligible}، وأوراق التصويت: ${q.ballots}.</div>${resRows(q)}`).join("")}
+   ${c.results[0].quota?`<div class="note">${qText(c.results[0].quota)}</div>`:""}
    <label style="margin-top:16px">تأكّد من صوتك برقم الإيصال</label><input id="rcIn" inputmode="numeric" dir="ltr" maxlength="9" placeholder="0000-0000" style="text-align:center" onkeydown="if(event.key=='Enter')rcFind()">
    <button class="edit-btn" id="rcBtn" onclick="rcFind()">بحث عن ورقتي</button><div class="err" id="rcErr"></div><div id="rcOut"></div>
    <button class="link" id="rcAll" onclick="rcList(this)">عرض كل أوراق التصويت</button><div id="rcAllOut"></div></div>`}
@@ -1256,14 +1263,14 @@ function voteCard(c){
   if(!v.open)return box(nTitle(T,c)+`<div class="hint">يبدأ التصويت في <b>${dmy(v.start)}</b> ويستمر حتى <b>${dmy(v.end)}</b>.</div>`);
   const fails=v.checks.some(x=>!x.ok);
   if(nMode=="vcheck"&&fails)return box(nTitle("لا يمكنك التصويت حالياً",c)+`<div class="hint">شروط التصويت:</div>${checksHTML(v.checks)}${fixBtn(v.checks)}<button class="link" onclick="nGo('')">رجوع</button>`);
-  if(nMode=="list"&&!fails)return box(nTitle(T,c)+`<div class="hint">اختر ${v.max==1?"اسماً واحداً":`من اسم واحد إلى <b>${v.max}</b> أسماء كحد أقصى`}.</div>
+  if(nMode=="list"&&!fails)return box(nTitle(T,c)+`<div class="hint">اختر ${v.max==1?"اسماً واحداً":`من اسم واحد إلى <b>${v.max}</b> أسماء كحد أقصى`}.</div>${v.quota?`<div class="hint">${qText(v.quota)}</div>`:""}
     <div class="vcount" id="vCnt"></div>
-    ${v.list.map((x,i)=>`<div class="vrow"><label class="chk"><input type="checkbox" class="vpick" value="${i}"${NP.includes(i)?" checked":""} onchange="vPick(this)"><span><b>${esc(x.n)}</b>${nick(x)}</span></label>
+    ${v.list.map((x,i)=>`<div class="vrow"><label class="chk"><input type="checkbox" class="vpick" value="${i}"${NP.includes(i)?" checked":""} onchange="vPick(this)"><span><b>${esc(x.n)}</b>${nick(x)}${abTag(x)}</span></label>
       ${x.f.length?`<details><summary>نبذة عن المترشح</summary>${x.f.map(f=>`<div class="hint"><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join("")}</details>`:""}</div>`).join("")}
     <button class="done" id="nNext" onclick="vNext()">متابعة</button><div class="err" id="nErr2"></div>
     <button class="link" onclick="nGo('')">رجوع</button>`);
   if(nMode=="votp"&&!fails&&NP.length)return box(nTitle("تأكيد التصويت",c)+`<div class="hint">الأسماء التي اخترتها (${NP.length}):</div>
-    <ul class="ck">${NP.map(i=>`<li><span>${esc(v.list[i].n)}${nick(v.list[i])}</span></li>`).join("")}</ul>
+    <ul class="ck">${NP.map(i=>`<li><span>${esc(v.list[i].n)}${nick(v.list[i])}${abTag(v.list[i])}</span></li>`).join("")}</ul>
     <div class="note">التصويت سرّي، ولا يمكن تغيير الاختيار بعد التأكيد.</div>`+otpHTML("تأكيد التصويت","list","vSend"));
   return box(nTitle(T,c)+`<div class="hint">التصويت مفتوح حتى <b>${dmy(v.end)}</b>. التصويت سرّي ولمرة واحدة.</div><button onclick="nGo('${fails?"vcheck":"list"}')">التصويت الآن</button>`);
 }
@@ -1306,6 +1313,7 @@ function renderNC(r){
   const state=`<div class="card" style="margin-top:14px"><div class="card-title">انتخابات مجلس العائلة${r.test?' <span class="tag pend">وضع تجريبي</span>':''}</div>
     <div class="row"><span>باب الترشح</span><span>${r.candOpen?"مفتوح":"مغلق"}${per(s.start,s.end)}</span></div>
     <div class="row"><span>${r.round>1?`جولة الإعادة (${r.round})`:"التصويت"}</span><span>${r.over?"انتهى":(r.voteOpen?"مفتوح":"مغلق")+per(s.vStart,s.vEnd)}</span></div>
+    ${r.quota?`<div class="row"><span>مقاعد أبناء الخارج</span><span>${r.quota.n} من ${r.quota.seats}، والمقبولون منهم: ${r.quota.cands}</span></div>`:""}
     ${r.roll?`<div class="row"><span>كشف الناخبين</span><span>${r.roll.n} ${r.roll.frozen?`— نهائي منذ ${dmy(r.roll.frozen.slice(0,10))}`:r.roll.open?`— الاعتراض حتى ${dmy(s.rEnd)}`:""}</span></div>`:""}
     ${r.sup&&s.voteOn&&!r.voteOpen&&!r.over?`<div class="note">${esc(r.voteWhy)}</div>`:""}
     ${r.sup&&s.voteOn&&!r.frozen&&!r.test?'<div class="note">تحديث البيانات ما زال يعمل. يجب إيقافه من صفحة «الإعدادات» ليُفتح التصويت.</div>':""}
@@ -1320,7 +1328,8 @@ function renderNC(r){
   const res=r.results.slice().reverse().map(q=>`<div class="card"><div class="toolbar" style="margin:0"><div class="card-title" style="margin:0">${q.n>1?`نتائج جولة الإعادة (${q.n})`:"النتائج"}</div><button class="dl" onclick="dlNres(${q.n})">تنزيل Excel</button></div>
     <div class="hint" style="margin-top:8px">المصوّتون: <b>${q.voters}</b> من ${q.eligible}، وأوراق التصويت: <b>${q.ballots}</b>${q.voters==q.ballots?" ✓ مطابقة":' <span class="warnTxt">غير مطابقة</span>'}.</div>
     ${resRows(q)}
-    ${q.tie&&q.byKin?`<div class="note">تعادل بين مترشحين من قرابة الدرجة الأولى، ولا يجتمعون في المجلس (المادة 23). يُحسم بجولة إعادة بينهم.</div>`:q.tie?`<div class="note">تعادل ${q.tie} مترشحين على ${q.left==1?"المقعد الأخير":`آخر ${q.left} مقاعد`}، ويُحسم بجولة إعادة بينهم (المادة 24).</div>`:""}</div>`).join("");
+    ${q.tie&&q.byKin?`<div class="note">تعادل بين مترشحين من قرابة الدرجة الأولى، ولا يجتمعون في المجلس (المادة 23). يُحسم بجولة إعادة بينهم.</div>`:q.tie?`<div class="note">تعادل ${q.tie} مترشحين على ${q.byAb?(q.left==1?"مقعد مخصص لأبناء الخارج":"المقاعد المخصصة لأبناء الخارج"):q.quota?(q.left==1?"مقعد واحد":`${q.left} مقاعد`):q.left==1?"المقعد الأخير":`آخر ${q.left} مقاعد`}، ويُحسم بجولة إعادة بينهم (المادة 24).</div>`:""}
+    ${q.quota?`<div class="hint" style="margin-top:8px">${qText(q.quota)}</div>`:""}</div>`).join("");
   const lastR=r.results[r.results.length-1];
   const minutes=r.over&&lastR&&!lastR.tie?`<button class="edit-btn" onclick="nMinutes()">طباعة محضر النتائج</button>`:"";
   const oOne=(x,i)=>`<div class="card"><div>${ctag(x.status)} <span class="hint">رقم ${esc(x.no)} — ${esc(x.at)}</span></div><div class="name">${esc(x.type)}: ${esc(x.who)}</div>
@@ -1338,6 +1347,7 @@ function renderNC(r){
     <label class="sw"><span>تفعيل التصويت</span><input type="checkbox" id="neVOn"${s.voteOn?" checked":""}${r.over?" disabled":""}></label>
     <div class="row2"><div><label>بدء التصويت</label><input type="date" id="neVStart" value="${esc(s.vStart)}"></div><div><label>انتهاء التصويت</label><input type="date" id="neVEnd" value="${esc(s.vEnd)}"></div></div>
     <div class="row2"><div><label>عمر المترشح</label><input id="neAge" inputmode="numeric" maxlength="2" value="${esc(s.minAge)}"${lock}></div><div><label>عدد المقاعد</label><input id="neSeats" inputmode="numeric" maxlength="2" value="${esc(s.seats)}"${lock}></div><div><label>أسماء الناخب</label><input id="neMax" inputmode="numeric" maxlength="2" value="${esc(s.max)}"${lock}></div></div>
+    ${s.quota===undefined?"":`<label>مقاعد أبناء الخارج <span class="hint">(من ضمن المقاعد، و0 لإلغائها)</span></label><input id="neQuota" inputmode="numeric" maxlength="2" value="${esc(s.quota)}"${lock}>`}
     <label class="sw"><span>نشر كشف الناخبين</span><input type="checkbox" id="neRoll"${s.rollOn?" checked":""}${r.roll&&r.roll.frozen||r.started?" disabled":""}></label>
     <div class="row2"><div><label>تاريخ نشر الكشف</label><input type="date" id="neRS" value="${esc(s.rStart||"")}"${r.roll&&r.roll.frozen?" disabled":""}></div><div><label>آخر يوم للاعتراضات وإغلاق الكشف</label><input type="date" id="neRE" value="${esc(s.rEnd||"")}"${r.roll&&r.roll.frozen?" disabled":""}></div></div>
     <div class="hint" id="neRHint"></div>
@@ -1378,10 +1388,10 @@ function nMinutes(){const r=NC,f=r.results[0],l=r.results[r.results.length-1],O=
   const sum=(k,v)=>`<tr><td>${k}</td><td>${v}</td></tr>`,team=(r.team||[]).slice();while(team.length<5)team.push("");
   let m=$("printBox");if(!m){m=document.createElement("div");m.id="printBox";document.body.appendChild(m)}
   m.innerHTML=`<h1>محضر نتائج انتخابات مجلس عائلة مرتجى</h1>${r.test?"<p class='pt'>نتائج تجريبية لا يُعتدّ بها</p>":""}
-   <p>أُجريت الانتخابات إلكترونياً عبر بوابة عائلة مرتجى، بإشراف لجنة الانتخابات، وفق المادتين 24 و25 من النظام الأساسي.</p>
+   <p>أُجريت الانتخابات إلكترونياً عبر بوابة عائلة مرتجى، بإشراف لجنة الانتخابات، وفق المادتين 24 و25 من النظام الأساسي.</p>${f.quota?`<p>${qText(f.quota)}</p>`:""}
    ${r.results.map(q=>`<h2>${q.n>1?`جولة الإعادة (${q.n})`:r.results.length>1?"الجولة الأولى":"نتائج التصويت"}</h2>
     <table class="s">${q.from?sum("مدة التصويت",`من ${dmy(q.from)} حتى ${dmy(q.to)}`):""}${sum("عدد الناخبين",q.eligible)}${sum("عدد المصوّتين",`${q.voters} (${pc(q.voters,q.eligible)}%)`)}${sum("عدد أوراق التصويت",q.ballots)}${q.at?sum("وقت الفرز",esc(q.at)):""}</table>
-    <table><tr><th>م</th><th>المترشح</th><th>الأصوات</th><th>النتيجة</th></tr>${q.rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}</td><td>${x.v}</td><td>${esc(x.s||"—")}${x.by?`<br><small>قريب من الدرجة الأولى لـ ${esc(x.by)} (المادة 23)</small>`:""}</td></tr>`).join("")}</table>`).join("")}
+    <table><tr><th>م</th><th>المترشح</th><th>الأصوات</th><th>النتيجة</th></tr>${q.rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n)}${x.ab?" <small>(مقيم في الخارج)</small>":""}</td><td>${x.v}</td><td>${esc(x.s||"—")}${x.q?"<br><small>ضمن المقاعد المخصصة لأبناء الخارج</small>":""}${x.by?`<br><small>قريب من الدرجة الأولى لـ ${esc(x.by)} (المادة 23)</small>`:""}</td></tr>`).join("")}</table>`).join("")}
    <h2>الفائزون بعضوية المجلس (${win.length})</h2><ol>${win.map(x=>`<li>${esc(x.n)}</li>`).join("")}</ol>
    ${r.roll?`<p>اعتراضات كشف الناخبين: ${O.length}، قُبل منها ${O.filter(x=>x.status=="مقبول").length}، ورُفض ${O.filter(x=>x.status=="مرفوض").length}.</p>`:""}
    <h2>توقيع لجنة الانتخابات</h2><table class="sg"><tr><th>الاسم</th><th>التوقيع</th><th>التاريخ</th></tr>${team.map(n=>`<tr><td>${esc(n)}</td><td></td><td></td></tr>`).join("")}</table>`;
@@ -1391,11 +1401,11 @@ function ncDecide(btn,i,st){const why=st=="مرفوض"?$("nwt"+i).value.trim():"
   if(st=="مرفوض"&&why.length<3){$("nde"+i).textContent="يُرجى كتابة سبب الرفض.";return}
   call("adminCouncilDecide",[adminToken,NC.list[i].id,st,why],btn,$("nde"+i),renderNC)}
 function ncSave(b){call("adminCouncilSettings",[adminToken,{on:$("neOn").checked,start:$("neStart").value,end:$("neEnd").value,voteOn:$("neVOn").checked,vStart:$("neVStart").value,vEnd:$("neVEnd").value,
-  minAge:$("neAge").value.trim(),seats:$("neSeats").value.trim(),max:$("neMax").value.trim(),test:$("neTest").checked,testAge:$("neTAge").value.trim(),testElec:$("neTElec").checked,rollOn:$("neRoll").checked,rStart:$("neRS").value,rEnd:$("neRE").value,candPub:$("neCP").checked}],b,$("neErr"),renderNC)}
+  minAge:$("neAge").value.trim(),seats:$("neSeats").value.trim(),max:$("neMax").value.trim(),test:$("neTest").checked,testAge:$("neTAge").value.trim(),testElec:$("neTElec").checked,rollOn:$("neRoll").checked,rStart:$("neRS").value,rEnd:$("neRE").value,candPub:$("neCP").checked,...($("neQuota")?{quota:$("neQuota").value.trim()||"0"}:{})}],b,$("neErr"),renderNC)}
 function ncSure(b,fn,t){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t;return}call(fn,[adminToken],b,$("ncErr"),renderNC)}
 function dlNC(){dl("mortaja-council-candidates",["الاسم","رقم الهوية","العمر","رقم الجوال","مكان الإقامة",...NC.fields.map(f=>f.n),"وقت التقديم","الحالة","القرار بواسطة","وقت القرار","سبب الرفض"],
   NC.list.map(a=>[a.n,tx(a.id),a.age,tx(a.phone),a.res,...NC.fields.map(f=>a.a[f.k]),a.at,a.status,a.by,a.decAt,a.why]))}
-function dlNres(n){dl("mortaja-council-results-"+n,["الترتيب","الاسم","عدد الأصوات","النتيجة"],NC.results.find(q=>q.n==n).rows.map((x,i)=>[i+1,x.n,x.v,x.s]))}
+function dlNres(n){dl("mortaja-council-results-"+n,["الترتيب","الاسم","عدد الأصوات","النتيجة"],NC.results.find(q=>q.n==n).rows.map((x,i)=>[i+1,x.n,x.v,x.s+(x.q?" (مقعد أبناء الخارج)":"")]))}
 
 // ===== اللجان (الحساب الرئيسي) =====
 let COMS=null;
