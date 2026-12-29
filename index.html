@@ -183,14 +183,14 @@ footer b{color:var(--acc);font-weight:700}
   <div id="login" class="card main">
     <div id="bye" class="hidden"><div class="ok" style="margin:0 0 14px">شكراً لكم، تم حفظ بياناتكم وتسجيل خروجكم بنجاح. يمكنكم الدخول مرة أخرى في أي وقت لتحديث البيانات.</div></div>
     <div class="card-title">تسجيل الدخول</div>
-    <div class="hint" id="lgHint">أدخل رقم هويتك وسنة ميلادك لعرض بياناتك وبيانات أسرتك.</div>
+    <div class="hint">أدخل رقم هويتك، ثم كلمة المرور إذا وصلتك برسالة SMS، أو سنة ميلادك إذا لم تصلك.</div>
     <label for="id">رقم الهوية</label>
     <input id="id" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="أدخل رقم الهوية المكوّن من 9 أرقام">
-    <label for="yr" id="yrL">سنة الميلاد</label>
-    <input id="yr" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="مثال: 1985">
+    <label for="yr">كلمة المرور أو سنة الميلاد</label>
+    <input id="yr" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="12345678 أو 1985">
     <button id="loginBtn" onclick="login()">تسجيل الدخول</button>
     <div class="err" id="err"></div>
-    <button class="link hidden" id="fgBtn" onclick="fgOpen()">نسيت كلمة المرور؟</button>
+    <button class="link" id="fgBtn" onclick="fgOpen()">نسيت كلمة المرور؟</button>
     <div id="fgBox" class="editbox hidden"><b>إرسال كلمة مرور جديدة</b>
       <div class="hint">نرسلها في رسالة SMS إلى رقم جوالك المسجّل، وتتوقف كلمة المرور القديمة. يمكنك طلبها مرتين كحد أقصى.</div>
       <label for="fgYr">سنة الميلاد</label><input id="fgYr" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="مثال: 1985">
@@ -609,15 +609,11 @@ function login(){
   $("bye").classList.add("hidden");
   const id=$("id").value.trim(), yr=$("yr").value.trim(), m=idMsg(id);
   if(m){$("err").textContent=m;return}
-  if(!/^(\d{4}|\d{8})$/.test(yr)){$("err").textContent=PWM?"كلمة المرور 8 أرقام، وسنة الميلاد 4 أرقام. يُرجى التأكد من الرقم.":"يُرجى إدخال سنة الميلاد بأربعة أرقام.";return}
+  if(!/^(\d{4}|\d{8})$/.test(yr)){$("err").textContent="كلمة المرور 8 أرقام، وسنة الميلاد 4 أرقام. يُرجى التأكد من الرقم.";return}
   $("fgOk").classList.add("hidden");
   call("login",[id,yr],$("loginBtn"),$("err"),r=>{token=r.token;V=r.view;$("fgBox").classList.add("hidden");saveSess({t:"u",token});show("view");render()},
-    m=>{setErr($("err"),m);if(/كلمة المرور/.test(m))pwMode()});
+    m=>setErr($("err"),m));
 }
-// الدخول بكلمة المرور لمن يحق لهم التصويت. قبل تفعيلها للجميع تظهر فقط لمن صدرت له كلمة مرور (التجربة)
-let PWM=false;
-function pwMode(){if(PWM)return;PWM=true;$("yrL").textContent="كلمة المرور أو سنة الميلاد";$("yr").placeholder="12345678 أو 1985";
-  $("lgHint").innerHTML="<b>الذكور 18 عاماً فأكثر:</b> رقم الهوية وكلمة المرور المكوّنة من 8 أرقام التي وصلتهم في رسالة SMS.<br><b>النساء ومن هم دون 18 عاماً:</b> رقم الهوية وسنة الميلاد.";$("fgBtn").classList.remove("hidden")}
 function fgOpen(){const m=idMsg($("id").value.trim());if(m){$("err").textContent="أدخل رقم هويتك أولاً. "+m;return}
   $("err").textContent="";$("fgOk").classList.add("hidden");$("fgBox").classList.toggle("hidden")}
 function fgSend(){const id=$("id").value.trim(),y=$("fgYr").value,m=idMsg(id);
@@ -1656,7 +1652,7 @@ async function treeImage(btn,e){busy(btn,true);e.textContent="";
 
 // شريط الحالة في صفحة الدخول
 {const f=b=>{PB=b;if(!token&&!adminToken&&!getSess())drawBar(b)};
-call("loginInfo",[],null,null,r=>{if(r.pw)pwMode();f(r.bar)},()=>call("electionBar",[],null,null,f,()=>{}));}
+call("loginInfo",[],null,null,r=>f(r.bar),()=>call("electionBar",[],null,null,f,()=>{}));}
 // استرجاع الجلسة بعد إعادة تحميل الصفحة
 (function(){
   const ss=getSess(); if(!ss)return;
