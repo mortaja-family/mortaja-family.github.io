@@ -616,7 +616,7 @@ function login(){
 }
 // الدخول بكلمة المرور لمن يحق لهم التصويت. قبل تفعيلها للجميع تظهر فقط لمن صدرت له كلمة مرور (التجربة)
 let PWM=false;
-function pwMode(){if(PWM)return;PWM=true;$("yrL").textContent="كلمة المرور أو سنة الميلاد";$("yr").placeholder="0000-0000 أو 1985";
+function pwMode(){if(PWM)return;PWM=true;$("yrL").textContent="كلمة المرور أو سنة الميلاد";$("yr").placeholder="12345678 أو 1985";
   $("lgHint").innerHTML="<b>الذكور 18 عاماً فأكثر:</b> رقم الهوية وكلمة المرور المكوّنة من 8 أرقام التي وصلتهم في رسالة SMS.<br><b>النساء ومن هم دون 18 عاماً:</b> رقم الهوية وسنة الميلاد.";$("fgBtn").classList.remove("hidden")}
 function fgOpen(){const m=idMsg($("id").value.trim());if(m){$("err").textContent="أدخل رقم هويتك أولاً. "+m;return}
   $("err").textContent="";$("fgOk").classList.add("hidden");$("fgBox").classList.toggle("hidden")}
