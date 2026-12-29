@@ -1118,8 +1118,8 @@ function obSend(b){const type=$("obType").value,who=$("obWho").value.trim().repl
 // ===== مقاعد أبناء الخارج =====
 // q: { n عدد المقاعد المخصصة, seats كل المقاعد }
 const abTag=x=>x.ab?' <span class="tag">مقيم في الخارج</span>':"";
-const qSeats=n=>n==1?"مقعد مخصص":n==2?"مقعدان مخصصان":n<11?`${n} مقاعد مخصصة`:`${n} مقعداً مخصصاً`;
-const qText=q=>`مقاعد المجلس ${q.seats}، منها ${qSeats(q.n)} لأبناء العائلة المقيمين خارج فلسطين، ${q.n==1?"لصاحب أعلى الأصوات منهم":q.n==2?"لأعلى اثنين منهم في عدد الأصوات":`لأعلى ${q.n} منهم في عدد الأصوات`}. وباقي المقاعد لأعلى الأصوات من جميع المترشحين. وإذا لم يكتمل عدد أبناء الخارج، يذهب المقعد لصاحب أعلى الأصوات بعدهم.`;
+const qSeats=n=>n==1?"مقعد واحد":n==2?"مقعدان":n>2&&n<11?`${n} مقاعد`:`${n} مقعداً`;
+const qText=q=>`مقاعد المجلس ${q.seats}: ${qSeats(q.seats-q.n)} لمترشحي الداخل، و${qSeats(q.n)} للمترشحين المقيمين خارج فلسطين. يفوز أصحاب أعلى الأصوات من كل فئة. وإذا لم يكتمل عدد أبناء الخارج، يذهب المقعد لصاحب أعلى الأصوات بعدهم من الداخل.`;
 
 // ===== صفحة المترشحين =====
 function candsCard(c){return `<div class="card cand">${nTitle("المترشحون لمجلس العائلة",c)}<div class="hint">عدد المترشحين المقبولين: <b>${c.cands}</b>.</div>
@@ -1186,7 +1186,7 @@ function ncandCard(c){
   if(nMode=="check"&&fails)return box(nTitle("لا يمكن التقدّم بطلب الترشح حالياً",c)+`<div class="hint">شروط الترشح:</div>${checksHTML(d.checks)}${fixBtn(d.checks)}<button class="link" onclick="nGo('')">رجوع</button>`);
   if(nMode=="form"&&!fails)return box(nTitle("نموذج الترشح لعضوية مجلس العائلة",c)+`
     <div class="f" style="margin-top:6px"><small>المترشح</small><b>${esc(V.me.n)} — ${esc(V.me.id)}</b></div>
-    ${d.quota?`<div class="hint" style="margin-top:8px">مكان إقامتك المسجّل: <b>${d.abroad?OUTSIDE:INSIDE}</b>. ${d.abroad?`ستُحسب من المترشحين المقيمين في الخارج، ولهم ${qSeats(d.quota.n)} في المجلس.`:"لن تُحسب من المترشحين المقيمين في الخارج."} يُعتمد مكان الإقامة كما هو وقت تقديم الطلب، فإن كان غير صحيح يُرجى تعديله قبل التقديم.</div>`:""}
+    ${d.quota?`<div class="hint" style="margin-top:8px">مكان إقامتك المسجّل: <b>${d.abroad?OUTSIDE:INSIDE}</b>. ${d.abroad?`ستُحسب من المترشحين المقيمين في الخارج، ولهم ${qSeats(d.quota.n)} في المجلس.`:`ستُحسب من مترشحي الداخل، ولهم ${qSeats(d.quota.seats-d.quota.n)} في المجلس.`} يُعتمد مكان الإقامة كما هو وقت تقديم الطلب، فإن كان غير صحيح يُرجى تعديله قبل التقديم.</div>`:""}
     ${d.fields.map(nField).join("")}
     <label>صورة شخصية <span class="hint">(اختياري، تظهر للناخبين)</span></label><label class="filebtn">اختيار صورة<input type="file" accept="image/*" onchange="phPick(this)"></label><div id="phPrev" class="phrow"></div>
     <label style="margin-top:16px">التعهدات <span class="req">*</span></label>
