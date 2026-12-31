@@ -563,8 +563,9 @@ function validId(s){if(!/^\d{9}$/.test(s))return false;let t=0;for(let i=0;i<9;i
 function idMsg(s){if(!/^\d{9}$/.test(s))return"يجب أن يتكون رقم الهوية من 9 أرقام فقط.";if(!validId(s))return"رقم الهوية غير صحيح، يُرجى التأكد منه.";return""}
 
 // استدعاء دوال الخادم
+// النص الأصلي يُحفظ مرة واحدة فقط، حتى لا يُحفظ «جاري التحميل…» مكانه
 function busy(btn,on){if(!btn)return;btn.disabled=on;
-  if(on){btn.dataset.t=btn.innerHTML;btn.innerHTML='<span class="spin"></span> جاري التحميل…'}else if(btn.dataset.t){btn.innerHTML=btn.dataset.t}}
+  if(on){if(!btn.querySelector(".spin"))btn.dataset.t=btn.innerHTML;btn.innerHTML='<span class="spin"></span> جاري التحميل…'}else if(btn.dataset.t){btn.innerHTML=btn.dataset.t}}
 // رابط خادم Google Apps Script (Web App)
 const API_URL="https://script.google.com/macros/s/AKfycby83SDt2iqwyNsZbGilQJmDnfPVwzEz_SGcLFNPqnf3YbqORsdX1-LvX884w0Bo2eBw/exec";
 // وقت الضغط: تُعاد المحاولة تلقائياً مع رسالة انتظار. طلبات القراءة تُعاد دائماً، أما طلبات الحفظ فلها رقم (rid)
@@ -575,6 +576,7 @@ let RQ=false,waiting=0;
 function waitBox(d){waiting+=d;$("waitBox").classList.toggle("hidden",!waiting)}
 const rid32=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
 function call(fn,args,btn,errEl,onOk,onFail){
+  if(btn&&btn.disabled)return; // طلب سابق من نفس الزر لم ينتهِ (مثل الضغط على Enter مرتين)
   busy(btn,true); if(errEl)errEl.textContent="";
   const read=READS.has(fn),quiet=fn=="electionBar"||fn=="loginInfo"||fn=="adminCouncilPhotos",sess=args[0]&&(args[0]===token||args[0]===adminToken)?args[0]:null;
   const body=JSON.stringify(read?{fn,args}:{fn,args,rid:rid32()});
