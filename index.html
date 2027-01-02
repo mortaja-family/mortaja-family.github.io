@@ -857,21 +857,24 @@ function doSearch(){
      ${ME.sup?`<div class="editbox"><label>مكان الإقامة</label><select id="rss${esc(p.id)}" onchange="resChange('s${esc(p.id)}',this)">${['',INSIDE,OUTSIDE].map(x=>`<option value="${x}"${x==(p.res||"")?" selected":""}>${x||"— اختر —"}</option>`).join("")}</select>${gazaBlock("s"+esc(p.id),p)}
       <label>رقم الجوال</label><input id="phs${esc(p.id)}" inputmode="tel" dir="ltr" maxlength="17" value="${esc(p.phone)}" oninput="phoneFilter(event)"><div class="hint" id="phhs${esc(p.id)}"></div>
       <button class="edit-btn" onclick="setPhone(this,'${esc(p.id)}')">حفظ الجوال ومكان الإقامة</button><div class="err" id="spe${esc(p.id)}"></div>
-      ${p.pw?`<div id="pws${esc(p.id)}">${pwLine(p.id,p.pw)}</div>`:""}</div>`:""}</div>`).join("")
+      ${p.pw?`<div id="pws${esc(p.id)}">${pwLine(p.id,p.pw,"",p.phone)}</div>`:""}</div>`:""}</div>`).join("")
      ||'<div class="empty">لا توجد نتائج.</div>';
   });
 }
 function setPhone(btn,id){const d=resData("s"+id),m=d.res?resMsg(d):"";if(m){$("spe"+id).textContent=m;return}
-  call("adminSetPhone",[adminToken,id,phoneClean($("phs"+id).value),d.res?d:null],btn,$("spe"+id),r=>{$("phs"+id).value=r.phone;btn.textContent="تم الحفظ ✓";if(r.pw&&$("pws"+id))$("pws"+id).innerHTML=pwLine(id,r.pw)})}
+  call("adminSetPhone",[adminToken,id,phoneClean($("phs"+id).value),d.res?d:null],btn,$("spe"+id),r=>{$("phs"+id).value=r.phone;btn.textContent="تم الحفظ ✓";if(r.pw&&$("pws"+id))$("pws"+id).innerHTML=pwLine(id,r.pw,"",r.phone)})}
 // ===== كلمات مرور الناخبين (الحساب الرئيسي) =====
 const PWY={none:"بلا رقم جوال",bad:"رقم الجوال غير صحيح",shared:"رقمه مشترك مع ناخب آخر"};
-function pwLine(id,t,shown){return `<div class="pwl"><div>كلمة المرور: ${t.has?`<span class="tag done">صدرت</span> <small class="hint">${esc(t.how)}، <span dir="ltr">${esc(t.at.slice(0,16))}</span></small>`:'<span class="tag pend">لم تصدر</span>'}${t.why?` <span class="tag no">${PWY[t.why]}</span>`:""}</div>
+// رقم خارج فلسطين: قد لا تصله رسائل SMS، فيمكن إنشاء الكلمة وإرسالها عبر واتساب
+const pwAbroad=ph=>/^\+(?!97[02])\d{8,15}$/.test(ph||"");
+const pwWa=(ph,pw)=>"https://wa.me/"+ph.slice(1)+"?text="+encodeURIComponent("كلمة مرورك في بوابة عائلة مرتجى:\n"+pw+"\n\nادخل برقم هويتك وكلمة المرور من الرابط:\nhttps://mortaja-family.github.io\n\nلا تعطها لأحد.");
+function pwLine(id,t,shown,ph){const wa=!t.why&&pwAbroad(ph);return `<div class="pwl" data-ph="${esc(ph||"")}"><div>كلمة المرور: ${t.has?`<span class="tag done">صدرت</span> <small class="hint">${esc(t.how)}، <span dir="ltr">${esc(t.at.slice(0,16))}</span></small>`:'<span class="tag pend">لم تصدر</span>'}${t.why?` <span class="tag no">${PWY[t.why]}</span>`:""}</div>
    ${t.moved?'<div class="note">تغيّر رقم الجوال بعد إصدار كلمة المرور. كلمة المرور القديمة ما زالت تعمل حتى ترسل كلمة جديدة.</div>':""}
-   ${shown?`<div class="rc"><small>كلمة المرور الجديدة، وتظهر هذه المرة فقط</small><b dir="ltr">${esc(shown)}</b><button class="edit-btn" onclick="pwCopy(this,'${esc(shown)}')">نسخ</button></div>`
-     :`<button class="edit-btn" onclick="pwOne(this,'${esc(id)}','${t.why?"show":"sms"}')">${t.why?"إنشاء كلمة مرور وعرضها":t.has?"إرسال كلمة مرور جديدة":"إرسال كلمة مرور"}</button>`}<div class="err"></div></div>`}
+   ${shown?`<div class="rc"><small>كلمة المرور الجديدة، وتظهر هذه المرة فقط</small><b dir="ltr">${esc(shown)}</b><button class="edit-btn" onclick="pwCopy(this,'${esc(shown)}')">نسخ</button>${wa?`<a class="sup" href="${esc(pwWa(ph,shown))}" target="_blank" rel="noopener">إرسالها عبر واتساب</a>`:""}</div>`
+     :`<button class="edit-btn" onclick="pwOne(this,'${esc(id)}','${t.why?"show":"sms"}')">${t.why?"إنشاء كلمة مرور وعرضها":t.has?"إرسال كلمة مرور جديدة":"إرسال كلمة مرور"}</button>${wa?`<button class="edit-btn" onclick="pwOne(this,'${esc(id)}','show')">إنشاء كلمة مرور لإرسالها عبر واتساب</button>`:""}`}<div class="err"></div></div>`}
 function pwCopy(b,t){const ok=()=>b.textContent="تم النسخ ✓",no=()=>b.textContent="انسخها يدوياً";navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,no):no()}
 function pwOne(b,id,mode){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=mode=="sms"?"اضغط مرة أخرى للإرسال الآن":"اضغط مرة أخرى للتأكيد";return}
-  const w=b.closest(".pwl").parentNode;call("adminPwOne",[adminToken,id,mode],b,b.parentNode.querySelector(".err"),r=>{w.innerHTML=pwLine(id,r.st,r.pw);if(!r.pw)w.querySelector(".edit-btn").textContent="تم الإرسال ✓"})}
+  const l=b.closest(".pwl"),w=l.parentNode,ph=l.dataset.ph;call("adminPwOne",[adminToken,id,mode],b,b.parentNode.querySelector(".err"),r=>{w.innerHTML=pwLine(id,r.st,r.pw,ph);if(!r.pw)w.querySelector(".edit-btn").textContent="تم الإرسال ✓"})}
 let PW=null;
 function pwLoad(){const b=$("pwBox");if(!b)return;call("adminPw",[adminToken],null,null,renderPw,m=>{b.innerHTML=/غير معروف/.test(m)?"":`<div class="card"><div class="card-title">كلمات مرور الناخبين</div><div class="err">${esc(m)}</div></div>`})}
 function renderPw(r,msg){PW=r;const b=$("pwBox");if(!b)return;const row=(k,v)=>`<div class="row"><span>${k}</span><span>${v}</span></div>`;
@@ -889,7 +892,7 @@ function renderPw(r,msg){PW=r;const b=$("pwBox");if(!b)return;const row=(k,v)=>`
     :r.due?`<button onclick="pwSend(this,'all',${r.due})">إرسال لكل الناخبين وتفعيلها (${r.due})</button>`:`<button onclick="pwOff(this,true)">تفعيلها لكل الناخبين</button>`}
    <div class="hint" id="pwMsg">${msg||""}</div><div class="err" id="pwErr"></div>
    ${r.left.length?`<details class="pwd"><summary>من لا يمكن الإرسال إليهم (${r.left.length})</summary><div class="hint">أصحاب الأرقام المشتركة بين ناخبين، ومن لا رقم لهم. صحّح الرقم من صفحة «بحث»، أو أنشئ كلمة المرور من هنا وسلّمها لصاحبها.</div>
-    ${r.left.map(x=>`<div class="logi"><b>${esc(x.n)}</b> <span class="hint">${esc(x.id)}${x.phone?` — <span dir="ltr">${esc(x.phone)}</span>`:""}</span><div>${pwLine(x.id,x)}</div></div>`).join("")}</details>`:""}</div>`}
+    ${r.left.map(x=>`<div class="logi"><b>${esc(x.n)}</b> <span class="hint">${esc(x.id)}${x.phone?` — <span dir="ltr">${esc(x.phone)}</span>`:""}</span><div>${pwLine(x.id,x,"",x.phone)}</div></div>`).join("")}</details>`:""}</div>`}
 function pwOff(b,on){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط مرة أخرى للتأكيد";return}call("adminPwMode",[adminToken,!!on],b,$("pwErr"),r=>renderPw(r))}
 // الإرسال على دفعات من 10. إذا توقف في الوسط يكمل من حيث وصل عند الضغط مرة أخرى
 function pwSend(b,stage,n){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`اضغط مرة أخرى لإرسال ${n} رسالة الآن`;return}
